@@ -56,13 +56,72 @@ function el(tag, cls, text) {
 function sourceLink(official) {
   try {
     const url = new URL(official.url);
-    if (url.protocol !== 'https:' || url.username || url.password) return null;
+    if (url.protocol !== 'https:' || url.username || url.password || url.port) return null;
     const link = el('a','reading-source',[official.publisher, official.title].filter(Boolean).join(' · ') || url.hostname);
     link.href = url.href;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     return link;
   } catch { return null; }
+}
+
+const encyclopediaPages = {
+  '维基百科': {host:'zh.wikipedia.org',prefix:'/wiki/'},
+  '百度百科': {host:'baike.baidu.com',prefix:'/item/'},
+};
+
+function encyclopediaNotes(references) {
+  if (!Array.isArray(references)) return null;
+  const notes = el('section','reading-encyclopedia');
+  notes.append(el('h3','','百科参考'));
+  const seen = new Set();
+  for (const ref of references) {
+    if (!ref || !Object.hasOwn(encyclopediaPages,ref.publisher) || typeof ref.title !== 'string' || !ref.title.trim() ||
+        typeof ref.excerpt !== 'string' || !ref.excerpt.trim() || seen.has(ref.publisher)) continue;
+    const link = sourceLink(ref);
+    const {host,prefix} = encyclopediaPages[ref.publisher];
+    if (!link || link.hostname !== host || !link.pathname.startsWith(prefix) || link.pathname.length === prefix.length ||
+        link.search || link.hash) continue;
+    seen.add(ref.publisher);
+    const article = el('div','reading-reference');
+    article.append(link,el('blockquote','',ref.excerpt));
+    if (ref.publisher === '维基百科') {
+      const credit = el('small','reading-attribution','摘自维基百科贡献者 · ');
+      const license = el('a','','CC BY-SA 4.0');
+      license.href = 'https://creativecommons.org/licenses/by-sa/4.0/';
+      license.target = '_blank';
+      license.rel = 'noopener noreferrer';
+      credit.append(license);
+      article.append(credit);
+    }
+    notes.append(article);
+  }
+  return seen.size ? {section:notes,publishers:seen} : null;
+}
+
+const searchEngines = [
+  ['百度','https://www.baidu.com/s','wd'],
+  ['Google','https://www.google.com/search','q'],
+  ['维基百科','https://zh.wikipedia.org/w/index.php','search'],
+];
+
+function manualSearch(name) {
+  const group = el('div','reading-search-actions');
+  group.setAttribute('role','group');
+  group.setAttribute('aria-label','手动搜索「'+name+'」');
+  group.append(el('span','','手动查词'));
+  for (const [label,base,param] of searchEngines) {
+    const button = el('button','',label);
+    button.type = 'button';
+    button.setAttribute('aria-label','在'+label+'搜索「'+name+'」（新标签页）');
+    button.addEventListener('click',()=>{
+      const url = new URL(base);
+      url.searchParams.set(param,name);
+      window.open(url.href,'_blank','noopener,noreferrer');
+    });
+    group.append(button);
+  }
+  return group;
 }
 
 function contextLine(text, term) {
@@ -94,9 +153,19 @@ function termRow(term,text,open) {
   }
   const plain = el('section','reading-plain');
   plain.append(el('h3','','大白话解释'),el('p','',term.plain));
+  const references = encyclopediaNotes(term.references);
+  if (Array.isArray(term.explainedWith)) {
+    const used = [...new Set(term.explainedWith.filter(name => typeof name === 'string' &&
+      (references?.publishers.has(name) || (link && term.official.definition && name === term.official.publisher))))];
+    if (used.length) plain.append(el('small','reading-attribution','释义参考 · '+used.join('、')));
+  }
   body.append(definition,plain);
+  if (references) body.append(references.section);
   const quote = contextLine(text,term);
   if (quote) body.append(quote);
+  if (typeof term.name === 'string' && term.name.trim() && term.name.length <= 200 && text.includes(term.name)) {
+    body.append(manualSearch(term.name));
+  }
   row.append(body);
   return row;
 }
@@ -159,7 +228,8 @@ export function initReading(root,{selection,openSettings}) {
     submit.textContent = request ? (request.type === 'photo' ? '正在识别…' : '正在解读…') : pendingPhoto ? '识别照片文字' : '解读原文';
     online.disabled = !!request;
     privacy.textContent = pendingPhoto ? '点击识别会将照片发送给 DeepSeek。识别文字将追加到原文，可先校对。' :
-      online.checked ? '原文由所选模型解读，仅将候选术语名发给 DeepSeek 检索出处。' : '原文由所选模型解读，术语定义只核对已收录的官方资料。';
+      online.checked ? '原文由所选模型解读。查证只发送词名，可查维基百科，配置 DeepSeek 后还会检索官方资料和百度百科。' :
+        '原文由所选模型解读。词条只核对已收录的官方资料，你也可以在结果中手动查词。';
     if (report) $('.reading-stale').hidden = text.value.trim() === report.text.trim();
   }
   function dropPhoto() {

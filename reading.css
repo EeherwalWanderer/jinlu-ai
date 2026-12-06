@@ -57,6 +57,15 @@
 .reading-word-body h3{font-size:12px;letter-spacing:.045em;margin-bottom:2px;color:#49614f}
 .reading-word-body p,.reading-passage p{font-size:15px;white-space:pre-line}
 .reading-source{display:inline-block;max-width:100%;font-size:13px;margin-top:4px;text-underline-offset:3px}
+.reading-reference+.reading-reference{margin-top:8px}
+.reading-reference .reading-source{margin:0}
+.reading-reference blockquote{margin:3px 0;font-size:14px;color:#435349}
+.reading-attribution{display:block;color:var(--muted);font-size:12px}
+.reading-attribution a{text-underline-offset:2px}
+.reading-search-actions{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding-top:6px;border-top:1px solid var(--reader-line)}
+.reading-search-actions span{color:var(--muted);font-size:12px}
+.reading-search-actions button{padding:5px 7px;font-size:13px;border-radius:5px;color:var(--reader-green);text-underline-offset:3px}
+.reading-search-actions button:hover,.reading-search-actions button:focus-visible{background:var(--reader-pale);text-decoration:underline}
 .reading-unverified,.reading-note{color:var(--muted)}
 .reading-note{display:block;font-size:12px}
 .reading-quote,.reading-original blockquote{margin:0;padding:7px 12px;border-left:2px solid #b6c6b8;color:#535c55;font-size:14px}
