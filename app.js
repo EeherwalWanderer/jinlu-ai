@@ -1,4 +1,4 @@
-import { executionTool, initWorkbench, plannerSelection, readyPlannerSelection, renderCatalog, renderToolChoice, setToolPreference, toolPreference } from "./workbench.js";
+import { executionTool, initWorkbench, openModelSettings, plannerSelection, readyPlannerSelection, renderCatalog, renderToolChoice, setToolPreference, toolPreference } from "./workbench.js";
 import { initVision } from "./vision.js";
 import { initPractice, visibleReview } from "./practice.js";
 import { initGoalExamples } from "./goal-examples.js";
@@ -826,6 +826,26 @@ function renderHistory() {
   showStorageWarning("#history-view");
 }
 
+let readingModule;
+function openReading() {
+  if (readingModule) return;
+  const root = $("#reading-view");
+  readingModule = import("./reading.js").then(({initReading}) => {
+    const focus = root.contains(document.activeElement);
+    initReading(root,{selection:readyPlannerSelection,openSettings:openModelSettings});
+    if (focus && !root.hidden) {
+      const heading = root.querySelector("h1");
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+    }
+  }).catch(() => {
+    readingModule = null;
+    const retry = el("button","secondary","重新载入");
+    retry.onclick = openReading;
+    root.replaceChildren(el("h1","","读懂原文"),el("p","","阅读模块加载失败，请重试。"),retry);
+  });
+}
+
 let decisionModule;
 function openDecision() {
   if (decisionModule) return;
@@ -863,7 +883,7 @@ function renderRoute(moveFocus = true) {
   const route = location.hash.slice(1);
   currentId = route.startsWith("path/") ? route.slice(5) : null;
   const row = currentId && records.find(item => item.id === currentId);
-  currentView = row ? "result" : ["catalog","decision","history"].includes(route) ? route : currentId ? "history" : "new";
+  currentView = row ? "result" : ["catalog","decision","reading","history"].includes(route) ? route : currentId ? "history" : "new";
   document.body.dataset.view = currentView;
   if (currentView !== "new" && $("#examples-picker").open) $("#examples-picker").close();
   if (currentId && !row) {
@@ -873,9 +893,9 @@ function renderRoute(moveFocus = true) {
   } else if (currentView !== "history") {
     $("#history-status").textContent = "";
   }
-  $("#page-label").textContent = {new: "路径规划", decision:"决策推演", catalog:"AI 能力库", history: "路径记录", result: "我的行动路径"}[currentView];
+  $("#page-label").textContent = {new: "路径规划", decision:"决策推演", reading:"读懂原文", catalog:"AI 能力库", history: "路径记录", result: "我的行动路径"}[currentView];
   document.title = $("#page-label").textContent + " · 近路 AI";
-  for (const name of ["new", "decision", "catalog", "history", "result"]) $("#" + name + "-view").hidden = currentView !== name;
+  for (const name of ["new", "decision", "reading", "catalog", "history", "result"]) $("#" + name + "-view").hidden = currentView !== name;
   for (const button of $$("[data-nav]")) {
     const active = button.dataset.nav === (currentView === "result" ? "history" : currentView);
     button.classList.toggle("active", active);
@@ -885,6 +905,7 @@ function renderRoute(moveFocus = true) {
   }
   if (row) renderResult(row);
   if (currentView === "decision") openDecision();
+  if (currentView === "reading") openReading();
   if (currentView === "catalog") renderCatalog();
   if (currentView === "new") renderResume();
   if (currentView === "history") renderHistory();

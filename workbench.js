@@ -8,6 +8,7 @@ let providers = [];
 let tools = [];
 let active = null;
 let initialModels;
+export let openModelSettings;
 let preferred = "";
 let selectedCategory = "";
 const comparison = new Map(); // Product ID -> capability entry used for comparison and handoff.
@@ -139,7 +140,7 @@ function initSettings() {
     for (const control of byId("model-form").querySelectorAll("select,input,button")) control.disabled = locked;
     if (!locked) showCustom();
   }
-  byId("model-settings").addEventListener("click", async () => {
+  openModelSettings = async (providerHint) => {
     const opening = ++epoch;
     byId("provider-key").value = "";
     byId("settings-status").textContent = "正在读取模型设置…";
@@ -149,12 +150,14 @@ function initSettings() {
       await refreshProviders();
       if (!dialog.open || opening !== epoch) return;
       options(byId("provider-picker"), providers.map(p => ({id:p.id,name:p.name})));
-      byId("provider-picker").value = active.provider;
-      modelFields(active.model);
+      const provider = providers.find(p => p.id === providerHint)?.id || active.provider;
+      byId("provider-picker").value = provider;
+      modelFields(provider === active.provider ? active.model : null);
       byId("settings-status").textContent = "";
       lock(false);
     } catch { if (opening === epoch) byId("settings-status").textContent = "模型列表载入失败，请刷新页面重试。"; }
-  });
+  };
+  byId("model-settings").addEventListener("click", () => openModelSettings());
   dialog.addEventListener("close", () => { epoch++; byId("provider-key").value = ""; });
   dialog.addEventListener("cancel", event => { if (saving) event.preventDefault(); });
   byId("provider-picker").addEventListener("change", () => {

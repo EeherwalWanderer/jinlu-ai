@@ -6,4 +6,6 @@
 
 Windows 下载后请全部解压，再双击「启动近路AI.cmd」。
 
-版本 3.5.0 · [下载文件校验值](downloads/SHA256SUMS.txt)
+[读懂原文](https://eeherwalwanderer.github.io/jinlu-ai/#reading)支持粘贴文章和照片转写，按词核对定义，再看逐段解读和全文意思。文字使用所选模型，照片识别使用 DeepSeek。
+
+版本 3.6.0 · [下载文件校验值](downloads/SHA256SUMS.txt)

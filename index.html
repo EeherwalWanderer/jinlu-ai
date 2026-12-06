@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./planner.css">
   <link rel="stylesheet" href="./path-visual.css">
   <link rel="stylesheet" href="./result.css">
+  <link rel="stylesheet" href="./reading.css">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.deepseek.com https://dashscope.aliyuncs.com https://api.moonshot.cn; object-src 'none'; base-uri 'none'; form-action 'self'">
   <link rel="stylesheet" href="./access.css">
@@ -49,6 +50,7 @@
         <nav class="nav" aria-label="主导航">
           <button class="nav-item active" data-nav="new" aria-current="page"><svg class="icon"><use href="#i-grid"/></svg>规划台</button>
           <button class="nav-item" data-nav="decision"><svg class="icon"><use href="#i-decision"/></svg>决策推演</button>
+          <button class="nav-item" data-nav="reading"><svg class="icon"><use href="#i-book"/></svg>读懂原文</button>
           <button class="nav-item" data-nav="catalog"><svg class="icon"><use href="#i-globe"/></svg>AI 能力库</button>
           <button class="nav-item" data-nav="history"><svg class="icon"><use href="#i-history"/></svg>路径记录<span id="history-count" class="side-count">0</span></button>
         </nav>
@@ -154,6 +156,7 @@
         </div>
       </section>
       <section id="decision-view" aria-label="决策推演" hidden><h1 tabindex="-1">决策推演</h1><p role="status">正在打开推演台…</p></section>
+      <section id="reading-view" hidden><h1 tabindex="-1">读懂原文</h1></section>
       <section id="catalog-view" hidden>
         <header class="catalog-head"><div><h1 tabindex="-1">AI 能力库</h1><p>按交付物找工具，对比适合的场景、使用条件和官方依据。</p></div><span id="catalog-date"></span></header>
         <div class="catalog-controls"><label class="catalog-search"><span>输入要做的事，或搜索工具名</span><input type="search" id="catalog-search" maxlength="1000" placeholder="例如，给室内效果图加软装，或查 GPT Image"></label><div id="category-filter" role="group" aria-label="按领域筛选"></div></div>
