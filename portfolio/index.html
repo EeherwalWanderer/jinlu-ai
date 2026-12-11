@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#22211f">
+  <title>漫游者的作品手记 · EeherwalWanderer</title>
+  <meta name="description" content="EeherwalWanderer 的个人作品集。走进像素工作室，看近路 AI 如何把学习和工作的目标变成下一步行动。">
+  <meta property="og:title" content="漫游者的作品手记 · EeherwalWanderer">
+  <meta property="og:description" content="从像素工作室出发，翻看近路 AI 的作品档案与真实界面。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://eeherwalwanderer.github.io/jinlu-ai/portfolio/assets/workroom.png">
+  <link rel="icon" href="./assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="./portfolio.css">
+  <script src="./atelier.js" defer></script>
+  <script src="./portfolio.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#works">跳到作品</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#top" aria-label="EeherwalWanderer，回到封面">
+        <img src="./assets/mark.png" alt="" width="38" height="38">
+        <span>WANDERER<span class="brand-period">.</span></span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="#works">作品</a><a href="#notes">关于</a>
+        <a class="github" href="https://github.com/EeherwalWanderer" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="cover wrap" aria-labelledby="cover-title">
+      <div class="intro">
+        <p class="overline"><span class="signal" aria-hidden="true"></span> EEHERWALWANDERER <span class="slash">/</span> PORTFOLIO</p>
+        <h1 id="cover-title">漫游者的<br><em>作品手记</em><span class="spark" aria-hidden="true"></span></h1>
+        <p class="intro-text">你好，我是 <strong>EeherwalWanderer</strong>。<br>我做了「近路 AI」，帮你从一个目标找到下一步行动。</p>
+        <div class="hero-actions"><a class="btn primary" href="#works"><span class="play" aria-hidden="true"></span> 浏览作品</a><a class="quiet-link" href="#notes">关于我 <span aria-hidden="true">↘</span></a></div>
+      </div>
+      <div class="machine">
+        <div class="machine-bar"><div><i class="window-icon" aria-hidden="true"></i> WANDERER.STUDIO</div><span class="status-lights" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="scene-picture" role="img" aria-label="像素工作室。夕阳透过窗户洒在书桌上，桌上有一台显示项目草图的复古电脑。">
+          <img src="./assets/workroom.png" width="704" height="480" alt="" fetchpriority="high">
+          <canvas id="atelier" width="704" height="480" aria-hidden="true"></canvas>
+        </div>
+        <div class="machine-controls"><span class="scene-name"><i aria-hidden="true"></i><span id="scene-name" aria-live="polite">工作台 · 路径规划</span></span>
+          <div class="scene-switch" hidden><button type="button" id="scene-prev" aria-label="切换到上一个工作台画面">←</button><span id="scene-count" aria-hidden="true">1 / 3</span><button type="button" id="scene-next" aria-label="切换到下一个工作台画面">→</button></div>
+        </div>
+      </div>
+    </section>
+    <section class="work-section" id="works" aria-labelledby="work-title">
+      <div class="wrap">
+        <header class="section-heading"><div><p class="overline"><span class="folder-icon" aria-hidden="true"></span> PROJECT ARCHIVE</p><h2 id="work-title">代表作品</h2></div><span class="section-aside">个人作品集 <span>/</span> 2026</span></header>
+        <article class="case-file" aria-labelledby="jinlu-title">
+          <div class="case-intro">
+            <div><p class="case-kicker"><i aria-hidden="true"></i> AI 应用 <span>·</span> 网页 / Windows</p><h3 id="jinlu-title">近路 <span>AI</span></h3><p>从「我想做什么」出发，找到合适的工具、执行指令和验收方法。</p></div>
+            <a class="btn light" href="../#new" data-product="new">打开近路 AI <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="case-body">
+            <div class="tabstrip" aria-label="作品界面"><a id="tab-plan" href="#case-plan">路径规划</a><a id="tab-decision" href="#case-decision">决策推演</a><a id="tab-reading" href="#case-reading">读懂原文</a></div>
+            <section class="case-panel" id="case-plan" aria-labelledby="tab-plan">
+              <div class="case-note"><p class="overline">PATH PLANNER</p><h4>把目标交给<br>合适的工具。</h4><p>比如，明早要交一张卧室 CAD 图。近路会整理出能交给本机 Codex 的制图指令，并列出图纸格式、保存路径和关键尺寸等验收项。在网页版选择「免密钥体验」，就能看到这份交接单。</p><a class="text-action" href="../#new" data-product="new">进入规划台 <span aria-hidden="true">↗</span></a></div>
+              <figure class="capture"><img src="./assets/plan.webp" width="1280" height="810" loading="lazy" alt="卧室 CAD 制图的交接结果，含复制给本机 Codex 的按钮与图纸验收标准"><figcaption><span>交付示例 / 卧室 CAD 图的指令与验收标准</span><button type="button" class="enlarge" hidden aria-label="放大路径规划截图">放大 <span aria-hidden="true">⛶</span></button></figcaption></figure>
+            </section>
+            <section class="case-panel" id="case-decision" aria-labelledby="tab-decision">
+              <div class="case-note"><p class="overline">DECISION MAP</p><h4>看见选择之后<br>的连锁反应。</h4><p>写下正在犹豫的决定，沿着不同分支查看可能的后果、条件和应对建议。点选事件时，关系图跟着聚焦，方便逐项衡量。概率用于比较情景，是模型给出的估计。</p><a class="text-action" href="../#decision" data-product="decision">进入决策推演 <span aria-hidden="true">↗</span></a></div>
+              <figure class="capture"><img src="./assets/decision.webp" width="1280" height="810" loading="lazy" alt="推演台中填入了把团队周会改为异步更新的决定"><figcaption><span>推演示例 / 把团队周会改成异步更新</span><button type="button" class="enlarge" hidden aria-label="放大决策推演截图">放大 <span aria-hidden="true">⛶</span></button></figcaption></figure>
+            </section>
+            <section class="case-panel" id="case-reading" aria-labelledby="tab-reading">
+              <div class="case-note"><p class="overline">READING DESK</p><h4>先读懂词，<br>再读懂整段话。</h4><p>遇到每个字都认识、连起来却看不懂的材料，可以粘贴原文或上传照片。近路会摘出术语，列出定义和白话解释，再回到上下文，梳理整段话想表达什么。</p><a class="text-action" href="../#reading" data-product="reading">进入读懂原文 <span aria-hidden="true">↗</span></a></div>
+              <figure class="capture"><img src="./assets/reading.webp" width="1280" height="810" loading="lazy" alt="读懂原文中填入了一段关于居民消费价格指数的材料"><figcaption><span>阅读示例 / 理解居民消费价格指数</span><button type="button" class="enlarge" hidden aria-label="放大读懂原文截图">放大 <span aria-hidden="true">⛶</span></button></figcaption></figure>
+            </section>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="notes" class="about wrap" aria-labelledby="about-title">
+      <div class="about-heading"><p class="overline"><span class="pencil-icon" aria-hidden="true">✎</span> FIELD NOTES</p><h2 id="about-title">关于我</h2></div>
+      <div class="about-copy"><p class="signature">EeherwalWanderer</p><p>做近路时，我反复追问一件事。如果一个人只需要一张图，为什么要先学会一整套软件？这个问题，也成了我选择功能的起点。</p><p>这本手记记录了我的尝试。你可以打开作品亲自试一遍，也可以在 GitHub 找到我。</p><a class="text-action" href="https://github.com/EeherwalWanderer" target="_blank" rel="noopener">访问我的 GitHub <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+  <footer><div class="wrap foot-inner"><span>© 2026 EeherwalWanderer</span><div><button type="button" id="share" hidden>复制作品集链接</button><a href="#top">回到顶部 ↑</a></div></div></footer>
+  <dialog id="viewer" aria-labelledby="viewer-title"><div class="viewer-head"><strong id="viewer-title"></strong><div class="viewer-tools"><button type="button" id="zoom" aria-pressed="false">原始大小</button><button type="button" id="close-viewer" aria-label="关闭截图">关闭 ×</button></div></div><div class="viewer-scroll" tabindex="0" aria-label="截图，可滚动查看"><img id="viewer-img" alt=""></div></dialog>
+  <div id="message" role="status" aria-live="polite"></div>
+</body>
+</html>
