@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一款武夷水仙，三次开汤。沿茶席看汤色、翻叶底，用出汤钟亲手泡一巡。">
+  <meta name="theme-color" content="#f1ebdb">
+  <title>一席三巡 · Three Steeps</title>
+  <link rel="icon" href="./art/seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./tea.css">
+  <script src="./tea.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#counter">跳到品茶席</a>
+  <header class="mast wrap">
+    <a class="brand" href="#top" aria-label="三巡茶室，回到封面"><img src="./art/seal.svg" alt="" width="34" height="34"><span>三巡茶室</span></a>
+    <nav aria-label="页面导航"><a href="#counter">品茶席</a><a href="#clock">出汤钟</a><a class="back" href="../#studies">作品选集 <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="title">
+      <p class="kicker latin"><span class="red-rule"></span> A WUYI TEA JOURNAL</p>
+      <div class="hanging">
+        <h1 id="title"><span>一席</span><span>三巡</span></h1>
+        <i class="title-seal" aria-hidden="true">茶<br>記</i>
+        <figure class="cover">
+          <div class="hero-image">
+            <img id="cover-gaiwan" src="../assets/tea-cover.webp" alt="牛皮纸上的象牙色盖碗，斜搭的碗盖下露出琥珀茶汤" width="720" height="850" fetchpriority="high">
+            <img id="cover-cup" width="850" height="663" alt="" hidden>
+            <span class="pour-note" id="pour-note" role="status">点选一巡，试看汤色</span>
+          </div>
+          <figcaption>
+            <span class="print-caption"><i lang="en" id="cover-plate">Plate I.</i>　<span id="cover-label">席上茶器</span></span>
+            <span class="pour-choices" role="group" aria-label="翻看茶器与三巡茶汤"><button type="button" aria-pressed="true" data-pour="0">茶器</button><button type="button" aria-pressed="false" data-pour="1">头巡</button><button type="button" aria-pressed="false" data-pour="2">二巡</button><button type="button" aria-pressed="false" data-pour="3">三巡</button></span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="hero-colophon">
+        <p class="eng-title" lang="en">Three Steeps</p>
+        <p class="lead">同一撮武夷水仙，泡三次。<br>从第一缕焙火香，到最后一口回甘。</p>
+        <a class="enter" href="#counter">入席品茶 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <section id="counter" class="counter" aria-labelledby="counter-title">
+      <header class="section-head wrap">
+        <div><p class="kicker latin"><span class="red-rule"></span> THE TASTING COUNTER</p><h2 id="counter-title">三巡茶谱</h2></div>
+        <p>沿席往下读，或点选一巡。<br>翻看杯里的汤色与泡开的叶底。</p>
+      </header>
+      <div class="reader wrap">
+        <aside class="specimen" aria-label="茶汤与叶底图鉴">
+          <nav class="chapters" aria-label="跳到指定茶巡"><a href="#first" aria-current="step">头巡</a><a href="#second">二巡</a><a href="#third">三巡</a></nav>
+          <figure class="specimen-fig">
+            <div class="specimen-art"><img id="specimen-img" src="./art/liquor-1.webp" width="850" height="663" alt="头巡的琥珀金茶汤，杯缘浮着细小的茶沫"><span id="specimen-number" class="plate-num" aria-hidden="true">I.</span></div>
+            <figcaption><div class="switch" role="group" aria-label="选择观察对象"><button type="button" data-view="liquor" aria-pressed="true">观汤色</button><button type="button" data-view="leaf" aria-pressed="false">翻叶底</button></div><span id="plate-caption">琥珀金</span></figcaption>
+          </figure>
+        </aside>
+        <div class="courses">
+          <article class="course" id="first" aria-labelledby="first-title">
+            <p class="ordinal"><span>壹</span><i lang="en">First steep</i></p><h3 id="first-title">初醒</h3><p class="flavor"><span></span>焙火 · 熟栗</p>
+            <p>揭开碗盖，先闻到热栗壳的香。杯沿的一圈金光很薄，轻轻一晃，火香就跟着热气散开。</p>
+            <dl><div><dt>汤色</dt><dd>琥珀金</dd></div><div><dt>叶底</dt><dd>条索微舒</dd></div><div><dt>席上浸泡</dt><dd>10 秒</dd></div></dl>
+            <a class="brew-link" href="#clock" data-brew="0">计时泡头巡 <span aria-hidden="true">↘</span></a>
+          </article>
+          <article class="course" id="second" aria-labelledby="second-title">
+            <p class="ordinal"><span>贰</span><i lang="en">Second steep</i></p><h3 id="second-title">入木</h3><p class="flavor"><span></span>兰香 · 湿木</p>
+            <p>第二回出汤，铜红色沉进杯底。趁热啜一小口，焙香退到后面，木头与兰花的气息才慢慢分得开。</p>
+            <dl><div><dt>汤色</dt><dd>赤铜色</dd></div><div><dt>叶底</dt><dd>叶缘渐展</dd></div><div><dt>席上浸泡</dt><dd>15 秒</dd></div></dl>
+            <a class="brew-link" href="#clock" data-brew="1">计时泡二巡 <span aria-hidden="true">↘</span></a>
+          </article>
+          <article class="course" id="third" aria-labelledby="third-title">
+            <p class="ordinal"><span>叁</span><i lang="en">Third steep</i></p><h3 id="third-title">回甘</h3><p class="flavor"><span></span>甘蔗 · 青苔</p>
+            <p>汤色浅了一层，叶片已经摊开。咽下去再等一会儿，舌根像嚼过一节甘蔗，清甜留得比热气久。</p>
+            <dl><div><dt>汤色</dt><dd>浅蜜色</dd></div><div><dt>叶底</dt><dd>叶脉显露</dd></div><div><dt>席上浸泡</dt><dd>25 秒</dd></div></dl>
+            <a class="brew-link" href="#clock" data-brew="2">计时泡三巡 <span aria-hidden="true">↘</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="clock" class="clock" aria-labelledby="clock-title">
+      <div class="clock-inner wrap">
+        <div><p class="kicker latin"><span class="red-rule"></span> BREWING CLOCK</p><h2 id="clock-title">出汤钟</h2><p class="clock-help">选好茶巡，注水时按下开始。</p>
+          <label for="brew-course">这一泡</label><select id="brew-course"><option value="0">头巡 · 初醒　10 秒</option><option value="1">二巡 · 入木　15 秒</option><option value="2">三巡 · 回甘　25 秒</option></select>
+        </div>
+        <div class="clock-face"><div id="countdown" role="timer" aria-label="剩余时间">00:10</div><p id="status" role="status">待注水</p><div class="timer-actions"><button id="start" type="button">开始计时</button><button id="reset" type="button" disabled>重置</button></div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot wrap"><span>一席三巡 <i lang="en">Three Steeps</i></span><p>自主概念作品　·　灵感参考 <a href="https://www.scrolltide.co/templates/tabiji" lang="en">TABIJI ↗</a></p><a href="../#studies">返回作品选集 ↗</a></footer>
+</body>
+</html>

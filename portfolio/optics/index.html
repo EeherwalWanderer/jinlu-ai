@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dcea50"><meta name="description" content="离轴是一间可操作的光学解剖室。拆开一支虚构的定焦镜头，旋转镜组，改变光圈，观察光的通路。">
+  <title>离轴 OFF AXIS · 漫游者的作品手记</title>
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./optics.css"><script defer src="./lens.js"></script><script defer src="./optics.js"></script>
+</head>
+<body>
+<a class="skip" href="#controls">跳到镜头控制</a>
+<main>
+  <section class="travel" id="table" aria-labelledby="title">
+    <div class="sticky">
+      <header><div class="signature"><img src="./mark.svg" alt="" width="33" height="33"><b>离轴光学</b><span>OFF AXIS LAB</span></div><a href="../#studies">↖ &nbsp;作品选集</a></header>
+      <div class="stage">
+        <div class="stage-heading"><div><span class="eyebrow"><i></i> OPTICAL ANATOMY</span><h1 id="title">定焦镜头解剖室</h1></div><span class="serial">OA—50<br><b>50 MM PRIME</b></span></div>
+        <div class="wordmark" aria-hidden="true">OFF AXIS</div>
+        <div class="shadow"></div>
+        <canvas tabindex="0" id="model" role="img" aria-label="可旋转的定焦镜头爆炸图。聚焦画布后，按方向键旋转，按 Home 复位。" aria-describedby="hint">可调节分解程度与光圈的定焦镜头模型。</canvas>
+        <div class="stage-foot"><p id="hint"><span aria-hidden="true">⤢</span> 拖动或用方向键旋转</p><a href="#notes">查看拆解手记 <span aria-hidden="true">↘</span></a></div>
+      </div>
+      <div class="controls" id="controls">
+        <div class="spread"><label for="spread"><b>镜组间距</b><span>EXPLODE</span></label><div><input type="range" id="spread" min="0" max="100" value="68"><output for="spread" id="spread-out">68%</output></div></div>
+        <div class="aperture"><label for="stop"><b>光圈</b><span>IRIS</span></label><select id="stop" aria-label="光圈"><option>f/2.8</option><option selected>f/5.6</option><option>f/11</option><option>f/16</option></select></div>
+        <button type="button" id="reset">↶ &nbsp;复位</button>
+        <span class="scroll-note"><i aria-hidden="true"></i> 滚动拆解 <b>↓</b></span>
+      </div>
+    </div>
+  </section>
+  <section class="notes" id="notes" aria-labelledby="notes-title">
+    <div class="notes-head"><span class="eyebrow"><i></i> ASSEMBLY NOTES</span><span class="notes-code">OA—50 / SECTION VIEW</span></div>
+    <div class="notes-grid">
+      <div><h2 id="notes-title">一束光，<br><em>六道关口。</em></h2><p class="lead">沿镜头前端向内读，观察镜片、叶片和卡口各自做了什么。</p>
+        <div class="tabs" role="group" aria-label="选择要观察的部件">
+          <button type="button" data-index="5" aria-pressed="true">01 前镜组</button><button type="button" data-index="4" aria-pressed="false">02 校正片</button>
+          <button type="button" data-index="3" aria-pressed="false">03 对焦筒</button><button type="button" data-index="2" aria-pressed="false">04 光圈组</button>
+          <button type="button" data-index="1" aria-pressed="false">05 后镜组</button><button type="button" data-index="0" aria-pressed="false">06 卡口</button>
+        </div>
+      </div>
+      <figure><div class="diagram"><span class="drawing-id">SECTION / OA—50</span><canvas id="section" role="img" aria-label="镜头剖面图，高亮所选部件。"></canvas></div><figcaption aria-live="polite"><small id="term">FRONT ELEMENT</small><h3 id="part">前镜组</h3><p id="explain">最先接住入射光的凸面镜片。弧面决定光线进入镜筒时的偏折，镀膜压低表面的反光。</p></figcaption></figure>
+    </div>
+  </section>
+</main>
+<footer><div><b>OFF AXIS</b><p>离轴 · 自主概念作品</p></div><div><a href="https://www.scrolltide.co/templates/sterna" target="_blank" rel="noopener noreferrer">空间叙事参考 · Sterna ↗</a><a href="../#studies">返回作品选集 ↖</a></div></footer>
+</body></html>

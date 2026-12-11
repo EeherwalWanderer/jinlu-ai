@@ -389,7 +389,7 @@
     A:["010","101","111","101","101"], C:["011","100","100","100","011"],
     D:["110","101","101","101","110"], E:["111","100","110","100","111"],
     F:["111","100","110","100","100"], I:["111","010","010","010","111"],
-    L:["100","100","100","100","111"], N:["101","111","111","111","101"],
+    L:["100","100","100","100","111"], M:["101","111","111","101","101"], N:["101","111","111","111","101"],
     O:["010","101","101","101","010"], P:["110","101","110","100","100"],
     R:["110","101","110","101","101"], S:["011","100","010","001","110"],
     T:["111","010","010","010","010"]
@@ -400,13 +400,27 @@
       x+=4;
     }
   }
-  let scene="plan";
+  const titles = {loom:"LOOM",rain:"RAIN",tea:"TEA",optics:"OPTICS",plan:"PLAN",decision:"DECIDE",reading:"READ"};
+  const slideIndex = {loom:0, rain:1, tea:2};
+  const slides = new Image();
+  let scene="loom";
   function screen(tick) {
     bevel(71,96,70,40,3,"#516b61");
     rect("#5e7b69",73,98,66,8);
-    rect("#a4ba91",75,100,3,3); label(({plan:"PLAN",decision:"DECIDE",reading:"READ"})[scene],81,99);
+    rect("#a4ba91",75,100,3,3); label(titles[scene],81,99);
     rect("#90a581",129,102,3); rect("#aabd96",134,100,3,3); dot("#657d69",135,101);
-    if (scene==="plan") {
+    if (Object.hasOwn(slideIndex, scene)) {
+      if (slides.naturalWidth) ctx.drawImage(slides,slideIndex[scene]*62,0,62,24,75,108,62,24);
+    } else if (scene==="optics") {
+      rect("#485655",75,108,62,24);
+      line("#b49363",79,127,133,113);
+      for (let i=0;i<4;i++) {
+        const x=86+i*13, y=125-i*3;
+        oval("#273d41",x,y,3,7);
+        oval(i===2?"#c48b57":"#a8bc98",x+1,y-1,3,6);
+        oval("#456463",x+1,y-1,2,4);
+      }
+    } else if (scene==="plan") {
       for(let i=0;i<3;i++) {
         const y=110+i*7;
         rect("#adbf94",77,y,5,5); rect("#526f61",78,y+1,3,3);
@@ -454,7 +468,7 @@
     }
   }
   window.addEventListener("atelier:scene",event=>{
-    if (["plan","decision","reading"].includes(event.detail)) {
+    if (Object.hasOwn(titles, event.detail)) {
       scene=event.detail; render(motion.matches ? 0 : tick);
     }
   });
@@ -466,5 +480,7 @@
   } else { visible=true; }
   document.addEventListener("visibilitychange",updateAnimation);
   motion.addEventListener("change",updateAnimation);
+  slides.onload = () => render(motion.matches ? 0 : tick);
+  slides.src = "./assets/exhibit-slides.png";
   updateAnimation();
 })();

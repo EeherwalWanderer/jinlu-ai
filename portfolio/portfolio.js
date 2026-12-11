@@ -1,8 +1,12 @@
 (() => {
   const scenes = [
-    {id: 'plan', title: '工作台 · 路径规划'},
-    {id: 'decision', title: '工作台 · 决策推演'},
-    {id: 'reading', title: '工作台 · 读懂原文'}
+    {id: 'loom', title: '进入梭间', href: './loom/'},
+    {id: 'rain', title: '进入候雨', href: './rain/'},
+    {id: 'tea', title: '进入一席三巡', href: './tea/'},
+    {id: 'optics', title: '进入离轴', href: './optics/'},
+    {id: 'plan', title: '近路 AI · 路径规划', href: '#case-plan'},
+    {id: 'decision', title: '近路 AI · 决策推演', href: '#case-decision'},
+    {id: 'reading', title: '近路 AI · 读懂原文', href: '#case-reading'}
   ];
   const publicSite = 'https://eeherwalwanderer.github.io/jinlu-ai/';
   const sceneName = document.querySelector('#scene-name');
@@ -11,6 +15,7 @@
   function showScene(index) {
     scene = (index + scenes.length) % scenes.length;
     sceneName.textContent = scenes[scene].title;
+    document.querySelector('#scene-link').href = scenes[scene].href;
     sceneCount.textContent = (scene + 1) + ' / ' + scenes.length;
     window.dispatchEvent(new CustomEvent('atelier:scene', {detail: scenes[scene].id}));
   }
@@ -55,7 +60,10 @@
   }
   function selectFromAddress() {
     const index = tabs.findIndex(tab => tab.hash === location.hash);
-    if (index >= 0) selectTab(index, false);
+    if (index >= 0) {
+      selectTab(index, false);
+      strip.scrollIntoView({block: 'start'});
+    }
   }
   selectTab(0, false);
   selectFromAddress();
@@ -103,7 +111,7 @@
   share.hidden = false;
   share.addEventListener('click', async () => {
     const url = new URL('portfolio/', publicSite);
-    if (tabs.some(tab => tab.hash === location.hash)) url.hash = location.hash;
+    if (['#studies', '#works', '#notes', ...tabs.map(tab => tab.hash)].includes(location.hash)) url.hash = location.hash;
     try {
       await navigator.clipboard.writeText(url.href);
       message.textContent = '作品集链接已复制';
