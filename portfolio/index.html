@@ -5,21 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#22211f">
   <title>漫游者的作品手记 · EeherwalWanderer</title>
-  <meta name="description" content="EeherwalWanderer 的个人作品集。拆解一枚镜头、试织布样、调雨和品茶，也可以体验学习与工作的工具近路 AI。">
+  <meta name="description" content="EeherwalWanderer 的个人作品集。走进像素工作室，看近路 AI 如何把学习和工作的目标变成下一步行动。">
   <meta property="og:title" content="漫游者的作品手记 · EeherwalWanderer">
-  <meta property="og:description" content="四件可亲手体验的交互设计作品，以及近路 AI 的产品档案。">
+  <meta property="og:description" content="从像素工作室出发，翻看近路 AI 的作品档案与真实界面。">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://eeherwalwanderer.github.io/jinlu-ai/portfolio/previews/collection.jpg">
-  <meta property="og:image:alt" content="离轴镜头、梭间织物、山谷雨景和三巡茶席的真实交互画面">
+  <meta property="og:image" content="https://eeherwalwanderer.github.io/jinlu-ai/portfolio/assets/workroom.png">
   <link rel="icon" href="./assets/mark.png" type="image/png">
   <link rel="stylesheet" href="./portfolio.css">
-  <link rel="stylesheet" href="./collection.css">
-  <script src="./screening.js" defer></script>
-  <script src="./atelier.js" defer></script>
-  <script src="./portfolio.js" defer></script>
+  <script src="./atelier.js?v=jinlu" defer></script>
+  <script src="./portfolio.js?v=jinlu" defer></script>
 </head>
 <body>
-  <a class="skip" href="#studies">跳到作品</a>
+  <a class="skip" href="#works">跳到作品</a>
   <header class="mast">
     <div class="wrap mast-inner">
       <a class="brand" href="#top" aria-label="EeherwalWanderer，回到封面">
@@ -27,85 +24,33 @@
         <span>WANDERER<span class="brand-period">.</span></span>
       </a>
       <nav aria-label="主导航">
-        <a href="#studies">选集</a><a href="#works">近路 AI</a><a href="#studio">工作室</a>
+        <a href="#works">作品</a><a href="#notes">关于</a>
         <a class="github" href="https://github.com/EeherwalWanderer" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
   <main id="top">
-    <section class="collection" id="studies" aria-labelledby="studies-title">
-      <div class="wrap">
-        <header class="collection-head">
-          <div><p class="overline"><span class="gallery-symbol" aria-hidden="true"></span> EEHERWALWANDERER / SELECTED WORK</p><h1 id="studies-title">交互作品<em>放映室</em></h1></div>
-          <p>四件自主概念作品。<br>看一段实录，或点画面亲自体验。</p>
-        </header>
-        <div class="exhibits">
-          <article class="film" data-film="optics">
-            <a class="exhibit" href="./optics/" aria-labelledby="exhibit-optics" aria-describedby="explain-optics">
-              <div class="film-screen"><img src="./previews/optics.webp" width="960" height="540" alt="" fetchpriority="high"><video muted loop playsinline preload="none" data-src="./previews/optics.webm" aria-hidden="true"></video></div>
-              <div class="exhibit-title"><h2 id="exhibit-optics">离轴 <i lang="en">OFF AXIS</i></h2><span class="open-exhibit" aria-hidden="true">↗</span></div>
-              <p id="explain-optics">拖动镜筒，沿光轴拆开镜组，再看光圈怎样收拢。</p>
-            </a>
-            <div class="film-tools"><span class="film-kind">光学器物</span><button type="button" class="preview-toggle" aria-label="播放《离轴》的动态预览" aria-pressed="false" hidden>▶ 预览</button></div>
-          </article>
-          <article class="film" data-film="loom">
-            <a class="exhibit" href="./loom/" aria-labelledby="exhibit-loom" aria-describedby="explain-loom">
-              <div class="film-screen"><img src="./previews/loom.webp" width="960" height="540" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="./previews/loom.webm" aria-hidden="true"></video></div>
-              <div class="exhibit-title"><h2 id="exhibit-loom">梭间 <i lang="en">Selvedge</i></h2><span class="open-exhibit" aria-hidden="true">↗</span></div>
-              <p id="explain-loom">交换经纬线的颜色，试织并带走自己的布样。</p>
-            </a>
-            <div class="film-tools"><span class="film-kind">纺织实验</span><button type="button" class="preview-toggle" aria-label="播放《梭间》的动态预览" aria-pressed="false" hidden>▶ 预览</button></div>
-          </article>
-          <article class="film" data-film="rain">
-            <a class="exhibit" href="./rain/" aria-labelledby="exhibit-rain" aria-describedby="explain-rain">
-              <div class="film-screen"><img src="./previews/rain.webp" width="960" height="540" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="./previews/rain.webm" aria-hidden="true"></video></div>
-              <div class="exhibit-title"><h2 id="exhibit-rain">候雨 <i lang="en">Rain Room</i></h2><span class="open-exhibit" aria-hidden="true">↗</span></div>
-              <p id="explain-rain">决定雨势，切换听音位置，听水面与山谷的距离。</p>
-            </a>
-            <div class="film-tools"><span class="film-kind">交互声景</span><button type="button" class="preview-toggle" aria-label="播放《候雨》的动态预览" aria-pressed="false" hidden>▶ 预览</button></div>
-          </article>
-          <article class="film" data-film="tea">
-            <a class="exhibit" href="./tea/" aria-labelledby="exhibit-tea" aria-describedby="explain-tea">
-              <div class="film-screen"><img src="./previews/tea.webp" width="960" height="540" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="./previews/tea.webm" aria-hidden="true"></video></div>
-              <div class="exhibit-title"><h2 id="exhibit-tea">一席三巡 <i lang="en">Three Steeps</i></h2><span class="open-exhibit" aria-hidden="true">↗</span></div>
-              <p id="explain-tea">翻开三巡茶汤，为手中的那一泡单独计时。</p>
-            </a>
-            <div class="film-tools"><span class="film-kind">数字茶席</span><button type="button" class="preview-toggle" aria-label="播放《一席三巡》的动态预览" aria-pressed="false" hidden>▶ 预览</button></div>
-          </article>
-        </div>
-        <details class="collection-notes">
-          <summary>策展手记与灵感出处</summary>
-          <dl>
-            <dt><a href="https://www.scrolltide.co/templates/sterna" target="_blank" rel="noopener">Sterna ↗</a></dt><dd>把机舱展开，就能理解座位的空间关系。「离轴」把剖视的思路用在镜头上，把镜组、光阑和镜筒沿同一根轴展开。</dd>
-            <dt><a href="https://www.scrolltide.co/templates/etoffe" target="_blank" rel="noopener">ÉTOFFE ↗</a></dt><dd>吸引我的是它让材质决定画面。在「梭间」，访客可以改动每组经纬线，比较织纹，再把成品带走。</dd>
-            <dt><a href="https://www.scrolltide.co/templates/hushfall" target="_blank" rel="noopener">Hushfall ↗</a></dt><dd>它让天气牵动整座山谷。「候雨」把这种联系延伸到声音，让一场雨从山谷、林缘和水面传来。</dd>
-            <dt><a href="https://www.scrolltide.co/templates/tabiji" target="_blank" rel="noopener">TABIJI ↗</a></dt><dd>它用上菜的节奏组织浏览。「一席三巡」把节奏放慢，围绕同一款茶，让人逐泡观察、计时和品尝。</dd>
-          </dl>
-          <p>展片录自本页的四件交互作品。织物、雨湾与盖碗的创作素材含 AI 生成图像。</p>
-        </details>
-      </div>
-    </section>
     <section id="studio" class="cover wrap" aria-labelledby="cover-title">
       <div class="intro">
         <p class="overline"><span class="signal" aria-hidden="true"></span> EEHERWALWANDERER <span class="slash">/</span> PORTFOLIO</p>
-        <h2 class="studio-title" id="cover-title">漫游者的<br><em>作品手记</em><span class="spark" aria-hidden="true"></span></h2>
-        <p class="intro-text">你好，我是 <strong>EeherwalWanderer</strong>。<br>这里有我做的工具，也有可以用手指和耳朵探索的网页。</p>
-        <div class="hero-actions"><a class="btn primary" href="#studies"><span class="play" aria-hidden="true"></span> 浏览作品</a><a class="quiet-link" href="#works">体验近路 AI <span aria-hidden="true">↘</span></a></div>
+        <h1 id="cover-title">漫游者的<br><em>作品手记</em><span class="spark" aria-hidden="true"></span></h1>
+        <p class="intro-text">你好，我是 <strong>EeherwalWanderer</strong>。<br>我做了「近路 AI」，帮你从一个目标找到下一步行动。</p>
+        <div class="hero-actions"><a class="btn primary" href="#works"><span class="play" aria-hidden="true"></span> 浏览作品</a><a class="quiet-link" href="#notes">关于我 <span aria-hidden="true">↘</span></a></div>
       </div>
       <div class="machine">
         <div class="machine-bar"><div><i class="window-icon" aria-hidden="true"></i> WANDERER.STUDIO</div><span class="status-lights" aria-hidden="true"><i></i><i></i><i></i></span></div>
-        <div class="scene-picture" role="img" aria-label="像素工作室。夕阳洒在书桌上，复古电脑里放映着所选作品。">
-          <img src="./assets/workroom.png" width="704" height="480" alt="" fetchpriority="high">
+        <div class="scene-picture" role="img" aria-label="像素工作室。夕阳透过窗户洒在书桌上，桌上有一台显示项目草图的复古电脑。">
+          <img src="./assets/workroom.png?v=jinlu" width="704" height="480" alt="" fetchpriority="high">
           <canvas id="atelier" width="704" height="480" aria-hidden="true"></canvas>
         </div>
-        <div class="machine-controls"><a id="scene-link" class="scene-name" href="./loom/"><i aria-hidden="true"></i><span id="scene-name" aria-live="polite">进入梭间</span><span aria-hidden="true">↗</span></a>
-          <div class="scene-switch" hidden><button type="button" id="scene-prev" aria-label="切换到上一个工作台画面">←</button><span id="scene-count" aria-hidden="true">1 / 7</span><button type="button" id="scene-next" aria-label="切换到下一个工作台画面">→</button></div>
+        <div class="machine-controls"><a id="scene-link" class="scene-name" href="#case-plan"><i aria-hidden="true"></i><span id="scene-name" aria-live="polite">近路 AI · 路径规划</span><span aria-hidden="true">↗</span></a>
+          <div class="scene-switch" hidden><button type="button" id="scene-prev" aria-label="切换到上一个工作台画面">←</button><span id="scene-count" aria-hidden="true">1 / 3</span><button type="button" id="scene-next" aria-label="切换到下一个工作台画面">→</button></div>
         </div>
       </div>
     </section>
     <section class="work-section" id="works" aria-labelledby="work-title">
       <div class="wrap">
-        <header class="section-heading"><div><p class="overline"><span class="folder-icon" aria-hidden="true"></span> PROJECT ARCHIVE</p><h2 id="work-title">产品档案</h2></div></header>
+        <header class="section-heading"><div><p class="overline"><span class="folder-icon" aria-hidden="true"></span> PROJECT ARCHIVE</p><h2 id="work-title">代表作品</h2></div><span class="section-aside">个人作品集 <span>/</span> 2026</span></header>
         <article class="case-file" aria-labelledby="jinlu-title">
           <div class="case-intro">
             <div><p class="case-kicker"><i aria-hidden="true"></i> AI 应用 <span>·</span> 网页 / Windows</p><h3 id="jinlu-title">近路 <span>AI</span></h3><p>从「我想做什么」出发，找到合适的工具、执行指令和验收方法。</p></div>
