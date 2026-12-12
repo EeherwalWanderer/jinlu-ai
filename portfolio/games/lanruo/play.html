@@ -1,0 +1,2466 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1919">
+  <title>聊斋志异 · 聂小倩</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CjxyZWN0IHdpZHRoPSI0NiIgaGVpZ2h0PSI0NiIgeD0iMSIgeT0iMSIgcng9IjgiIGZpbGw9IiNhZjJiMjAiLz4KPHJlY3Qgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiB4PSI1IiB5PSI1IiByeD0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlNWJhIi8+Cjx0ZXh0IGZvbnQtZmFtaWx5PSJLYWlUaSxzZXJpZiIgeD0iMjQiIHk9IjM1IiBmb250LXNpemU9IjMyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmMmQ0Ij7mlos8L3RleHQ+Cjwvc3ZnPgo=">
+  <link rel="preload" as="image" href="art/title.webp">
+  <link rel="preload" as="image" href="art/logo.webp">
+  <style>
+* { box-sizing:border-box }
+:root {
+  color-scheme:dark;
+  --ink:#0a1919;
+  --gold:#e5c285;
+  --ivory:#f9edd5;
+  --dim:#c6b798;
+  --line:rgba(224,190,130,.42);
+  --kai:"STKaiti","KaiTi","Kaiti SC","华文楷体","楷体","FangSong",serif;
+  --song:"Songti SC","STSong","华文宋体","SimSun","Noto Serif CJK SC",serif;
+  --pad:clamp(16px,3vw,60px);
+  font-family:var(--kai);
+  background:var(--ink);
+  color:var(--ivory);
+  -webkit-text-size-adjust:100%;
+}
+body { margin:0;overflow:hidden; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent }
+h1,h2,h3,p,figure { margin:0;font-weight:normal }
+body, #game {width:100%;height:100vh;height:100dvh}
+#game {position:relative;overflow:hidden;isolation:isolate}
+button {border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;transition:color .2s,background .2s,border .2s,transform .2s,filter .2s}
+button:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
+button:disabled {cursor:default}
+button svg,button span {pointer-events:none}
+button:hover:not(:disabled){color:#fff4ce}
+.icon {width:1.25em;height:1.25em;display:block;flex-shrink:0}
+#landscape,.shade,#screen {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#landscape {z-index:-3}
+.shade {z-index:-2;background:linear-gradient(90deg,rgba(4,14,16,.26),transparent 55%),radial-gradient(ellipse at 59% 43%,transparent 48%,rgba(0,8,12,.3) 100%)}
+#screen>* {pointer-events:auto}
+#toolbar {position:absolute;top:max(3.8vh,env(safe-area-inset-top,0px));right:max(var(--pad),env(safe-area-inset-right,0px));display:flex;gap:clamp(10px,1.2vw,22px);align-items:center;z-index:2}
+.round {display:inline-grid;place-items:center;position:relative;width:clamp(38px,3.15vw,54px);aspect-ratio:1;border:1px solid #e7ce977f;border-radius:50%;background:#07171883;color:#f2d8a2;backdrop-filter:blur(6px);font-size:clamp(16px,1.35vw,24px);box-shadow:0 1px 9px #0003;flex-shrink:0}
+.round::before {content:"";border:1px solid #edd19a1c;position:absolute;inset:3px;border-radius:inherit}
+.round:hover,.round:focus-visible {background:#142a28d9;transform:translateY(-2px);border-color:var(--gold)}
+/* Title screen */
+.cover {display:flex;align-items:center;flex-direction:column;position:absolute;width:min(42vw,78vh);left:26%;top:49.3%;transform:translate(-50%,-50%);text-align:center}
+h1 {width:100%;font-size:0;filter:drop-shadow(0 3px 7px #0006)}
+h1 img {width:100%;max-height:26vh;object-fit:contain}
+.subtitle,.main-nav button,.ornament {display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.wing {width:3em;display:block;flex-shrink:0}
+.wing:last-child {transform:scaleX(-1)}
+.subtitle {font-size:clamp(26px,min(2.6vw,4.8vh),62px);color:#f0cf90;gap:.54em;margin-top:1vh;line-height:1.1;filter:drop-shadow(0 2px 4px #020b0d)}
+.subtitle span {letter-spacing:.41em;text-indent:.41em}
+.subtitle .wing {width:clamp(70px,7.7vw,172px)}
+.main-nav {margin-top:clamp(30px,8vh,110px);display:grid;justify-items:center;gap:clamp(5px,1.1vh,19px)}
+.main-nav button {position:relative;font-size:clamp(20px,min(1.7vw,3.15vh),36px);height:clamp(45px,6.6vh,78px);width:clamp(230px,min(25vw,46vh),496px);color:#efdfbe;text-shadow:0 2px 5px #020e14;gap:.6em}
+.main-nav button span {letter-spacing:.3em;text-indent:.3em}
+.main-nav .wing {color:var(--gold);width:2.35em;opacity:.74;transition:transform .25s,opacity .25s}
+.main-nav button:hover .wing {transform:translateX(-.28em);opacity:1}
+.main-nav button:hover .wing:last-child {transform:scaleX(-1) translateX(-.28em)}
+.main-nav button:hover {filter:brightness(1.19) drop-shadow(0 0 6px #dea45855)}
+.main-nav .start {background:center / 100% 100% url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MjAiIGhlaWdodD0iOTQiIHZpZXdCb3g9IjAgMCA0MjAgOTQiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJpbmsiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM3ZDE3MTQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNDYiIHN0b3AtY29sb3I9IiNiYjM1MjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjODMxNjExIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ0aXAiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9Ii4wNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii4xOCIgc3RvcC1jb2xvcj0iIzAwMCIgc3RvcC1vcGFjaXR5PSIuODciLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuMzkiIHN0b3AtY29sb3I9IiMwMDAiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjc1IiBzdG9wLWNvbG9yPSIjMDAwIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iLjA1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPG1hc2sgaWQ9ImZhZGUiIG1hc2stdHlwZT0iYWxwaGEiIHN0eWxlPSJtYXNrLXR5cGU6YWxwaGEiPjxwYXRoIGZpbGw9InVybCgjdGlwKSIgZD0iTTAgMEg0MjBWOTRIMHoiLz48L21hc2s+CiAgICA8ZmlsdGVyIGlkPSJlZGdlIiB4PSItNSUiIHk9Ii0yMCUiIHdpZHRoPSIxMTAlIiBoZWlnaHQ9IjE0MCUiPgogICAgICA8ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii4wODQgLjQ5IiBudW1PY3RhdmVzPSIzIiB0eXBlPSJmcmFjdGFsTm9pc2UiIHJlc3VsdD0iZ3JhaW4iLz4KICAgICAgPGZlRGlzcGxhY2VtZW50TWFwIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9ImdyYWluIiBzY2FsZT0iMTMiIHhDaGFubmVsU2VsZWN0b3I9IlIiIHlDaGFubmVsU2VsZWN0b3I9IkciLz4KICAgIDwvZmlsdGVyPgogICAgPGZpbHRlciBpZD0iZHJ5Ij48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii4xNCAuNTUiIHR5cGU9ImZyYWN0YWxOb2lzZSIgbnVtT2N0YXZlcz0iNCIgc3RpdGNoVGlsZXM9InN0aXRjaCIvPjwvZmlsdGVyPgogICAgPGNsaXBQYXRoIGlkPSJjbGlwIj4KICAgICAgPHBhdGggZD0iTTE2IDIzTDcyIDE1IDQ2IDExUTIwNiA0IDM5MyAxMkwzNjggMTYgNDA2IDIwIDM4NSAyNSA0MTggMjcgMzg4IDMyIDQwMiAzNSAzODIgNDAgNDEwIDQ0IDM5MSA0OCA0MTcgNTMgNDAwIDU1IDQwNyA1OCAzNzggNjUgMzk4IDcwIDM0NSA3OSAzODQgODJRMjI4IDg2IDMyIDgxTDYxIDc2IDIyIDc2IDQ0IDY5IDEzIDY1IDQwIDU5IDcgNTcgMjcgNTAgNCA0OCAzNiA0MSAxMiAzNyAzMiAzNCAxIDMyIDQ1IDI2WiIvPgogICAgPC9jbGlwUGF0aD4KICA8L2RlZnM+CiAgPGcgbWFzaz0idXJsKCNmYWRlKSIgZmlsdGVyPSJ1cmwoI2VkZ2UpIj4KICAgIDxwYXRoIGQ9Ik0wIDMwUTQ3IDMgMjY1IDZMMzg0IDggMzcwIDI0IDQxOCAyNiAzNTkgNTYgNDEwIDU3IDMzNCA4NiA2IDc4IDQ3IDcwIDIgNTkgMzQgNDdaIiBmaWxsPSIjYWYyOTFkIiBvcGFjaXR5PSIuNjIiLz4KICAgIDxnIGNsaXAtcGF0aD0idXJsKCNjbGlwKSI+CiAgICAgIDxwYXRoIGZpbGw9InVybCgjaW5rKSIgZD0iTTAgMEg0MjBWOTRIMHoiLz4KICAgICAgPHBhdGggZD0iTS0zMCAxMDBRMTk4IDE4IDQzNiAyOUw0MDAgMEgwIiBmaWxsPSIjNjIwODA4IiBvcGFjaXR5PSIuMTgiLz4KICAgICAgPHBhdGggZmlsdGVyPSJ1cmwoI2RyeSkiIGQ9Ik0wIDBINDIwVjk0SDB6IiBvcGFjaXR5PSIuMjgiIHN0eWxlPSJtaXgtYmxlbmQtbW9kZTpvdmVybGF5Ii8+CiAgICA8L2c+CiAgICA8cGF0aCBkPSJNMCAyM1ExODAgLTEzIDQyMSAxNk0yNCA4Nkw0MTAgODFNMCA1NEwxMTcgNTVNMTUgNzJMOTMgNjlNMzY1IDIyTDQxMCAyMU0zMzMgNjVMNDE3IDYwIiBzdHJva2U9IiNjNjNiMjYiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHBhdGggZD0iTTAgNDhMNTcgNDBNMCAzMkw4NCAyOE0xIDc2TDU0IDY0TTM1NSA2NEw0MTIgNTdNMzQ3IDc3TDQxOCA3Nk0zNDcgMzFMNDE4IDI4IiBzdHJva2U9IiM0YzE0MTMiIGZpbGw9Im5vbmUiIG9wYWNpdHk9Ii41NCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPC9nPgo8L3N2Zz4K) no-repeat;font-size:clamp(23px,min(2.05vw,3.85vh),46px);height:clamp(60px,9.7vh,116px);color:#fff1d5;text-shadow:0 1px 4px #4f0704;filter:drop-shadow(0 3px 6px #0004)}
+.main-nav .start .wing {width:1.96em;opacity:1;color:#ffdf98}
+.main-nav button:active {transform:scale(.97)}
+.cover.resume {top:50%}
+.resume .main-nav {margin-top:4.5vh;gap:.5vh}
+.cover>* {animation:appear .7s ease-out both}
+.cover .subtitle {animation-delay:.08s}
+.cover nav {animation-delay:.15s}
+@keyframes appear {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade {from{opacity:0}to{opacity:1}}
+#toast {position:absolute;z-index:6;top:17%;left:50%;transform:translate(-50%,-6px);opacity:0;transition:all .35s;color:#ffe1a6;background:linear-gradient(90deg,transparent,#07140ff0 16% 84%,transparent);padding:12px 48px;font-size:clamp(16px,1.4vw,25px);white-space:nowrap;pointer-events:none;letter-spacing:.1em}
+#toast.live {opacity:1;transform:translate(-50%,0)}
+/* Popups */
+dialog {color:var(--ivory);position:fixed;width:min(92vw,568px);padding:0;max-width:none;max-height:none;border:1px solid #bc955b99;background:radial-gradient(ellipse at top,#1c3633ef,transparent 88%),#0b1919f7;box-shadow:0 16px 90px #000a,0 0 0 4px #091819b0,0 0 0 5px #b79d654d;overflow:visible}
+dialog[open]{animation:appear .25s ease-out}
+dialog::backdrop {background:#020d10a8;backdrop-filter:blur(8px)}
+dialog::before,dialog::after,.panel::before,.panel::after {content:"";width:20px;height:20px;border:1px solid #dfc38d;pointer-events:none;position:absolute}
+dialog::before {left:5px;top:5px;border-bottom:none;border-right:none}
+dialog::after {bottom:5px;right:5px;border-top:none;border-left:none}
+.panel::before {top:5px;right:5px;border-left:none;border-bottom:none}
+.panel::after {bottom:5px;left:5px;border-right:none;border-top:none}
+.panel {padding:clamp(18px,4.3vh,36px) clamp(22px,3.5vw,48px);max-height:88vh;max-height:88dvh;overflow:auto;scrollbar-width:thin;scrollbar-color:#967c52 transparent;overscroll-behavior:contain}
+.ornament {color:var(--gold);font-size:clamp(23px,2.2vw,34px);gap:.4em;margin-bottom:clamp(16px,3vh,30px);text-align:center}
+.ornament span{letter-spacing:.15em;text-indent:.15em}
+.ornament .wing {width:2em;}
+.dismiss {position:absolute;right:12px;top:12px;display:grid;place-items:center;width:36px;height:36px;color:var(--dim);font-size:17px;z-index:1}
+.dismiss:hover {transform:rotate(90deg)}
+.panel h3 {font-size:21px;letter-spacing:.09em;color:var(--gold)}
+.panel p {font-family:var(--song);font-size:17px;line-height:1.85;letter-spacing:.04em}
+.panel p+p,.panel section+section {margin-top:1em}
+.panel section p {margin-top:4px}
+.panel .note {font-family:var(--kai);font-size:16px;color:var(--dim);text-align:center}
+.panel .attribution {border-top:1px solid var(--line);padding-top:17px;margin-top:22px}
+.setting {display:flex;align-items:center;justify-content:space-between;font-size:20px;padding:15px 4px;gap:16px}
+.setting+.setting {border-top:1px solid #dcc59b24}
+.toggle {position:relative;border:1px solid #827963;background:#080f11;width:52px;height:26px;border-radius:20px}
+.toggle::after {content:"";position:absolute;left:4px;top:3px;width:18px;height:18px;border-radius:50%;background:#b1ab98;transition:transform .2s}
+.toggle[aria-checked=true]{background:#88291d;border-color:#e0b471}
+.toggle[aria-checked=true]::after {transform:translateX(24px);background:#f9e2b0}
+.actions {display:flex;gap:14px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.btn {padding:.54em 1.22em;border:1px solid var(--line);background:#0d1e1c94;color:#f4dcb5;font-size:19px;letter-spacing:.09em;line-height:1.35;text-align:center;min-width:6.3em;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
+.btn.red {background:linear-gradient(110deg,#781f18,#a33526,#751e19);color:#fff1cf;border-color:#d29054}
+.btn:hover:not(:disabled) {border-color:var(--gold);background-color:#29403b;filter:brightness(1.16)}
+.btn:active:not(:disabled) {transform:scale(.97)}
+.btn:disabled {opacity:.42}
+@media (max-aspect-ratio:7/5) and (min-aspect-ratio:1/1) {
+  .cover {width:47vw;left:26%}
+  .title .shade {background:linear-gradient(90deg,#00101599,transparent 64%)}
+  .main-nav button {width:clamp(260px,33vw,384px)}
+}
+@media (max-aspect-ratio: 1/1) {
+  .title .shade {background:linear-gradient(0deg,#061416f5,#041417a8 35%,transparent 73%),linear-gradient(65deg,#03161988 25%,transparent 60%)}
+  .cover,.cover.resume {width:min(82vw,49vh);left:50%;bottom:max(6dvh,env(safe-area-inset-bottom,0px));top:auto;transform:translateX(-50%)}
+  .cover h1 {width:100%;filter:drop-shadow(0 1px 9px #001016)}
+  .subtitle {font-size:clamp(22px,3.5vh,38px);margin-top:.3vh}
+  .subtitle .wing {width:18vw}
+  .main-nav,.resume .main-nav {margin-top:4vh;gap:.7vh}
+  .main-nav button {width:min(74vw,35vh);min-width:230px;font-size:clamp(19px,2.6vh,27px);height:5.7vh;min-height:38px}
+  .main-nav .start {font-size:clamp(22px,3vh,34px);height:8.3vh}
+  .cover.resume {bottom:3dvh}
+  .resume .main-nav {margin-top:2vh;gap:.3vh}
+  .resume h1 {width:89%}
+  #toolbar {top:max(18px,env(safe-area-inset-top));gap:10px}
+}
+@media (max-height: 550px) and (orientation:landscape) {
+  .cover {width:min(41vw,73vh)}
+  .subtitle {font-size:5.2vh}
+  .main-nav {margin-top:5.2vh;gap:.7vh}
+  .main-nav button {height:9vh;font-size:4.7vh;width:54vh}
+  .main-nav .start {height:12vh;font-size:5.45vh}
+  .resume .main-nav {margin-top:3vh}
+  .round {width:34px;font-size:14px}
+}
+@media (max-width:520px) {
+  .panel {padding:26px 21px}
+  .panel p {font-size:16px}
+  .ornament .wing {width:1.5em}
+  .dismiss {top:9px;right:9px}
+  .btn {font-size:17px;min-width:0;padding:.65em 1em}
+}
+body.still *,body.still *::before,body.still *::after {animation:none!important;transition:none!important}
+
+
+.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* The upper rail and scene */
+#game:not(.title) .shade {background:linear-gradient(180deg,#010909bc,transparent 23%,transparent 55%,#010c0fd6 94%,#020c10ed)}
+.location {position:absolute;left:var(--pad);top:max(3.75vh,env(safe-area-inset-top));display:flex;gap:.78em;align-items:center;text-shadow:0 2px 6px #000;animation:fade .45s}
+.location div {background:#8c201be8;writing-mode:vertical-rl;letter-spacing:.08em;font-size:clamp(14px,1.23vw,21px);padding:.28em .13em;box-shadow:inset 0 0 0 1px #f4d39591,0 0 0 2px #842018;color:#ffebc4;line-height:1.15}
+.location h2 {font-size:clamp(23px,min(2.38vw,4.2vh),44px);line-height:1.25;letter-spacing:.14em}
+.journal,.rewind {display:flex;flex-shrink:0;align-items:center;gap:.42em;font-size:clamp(17px,1.42vw,26px);letter-spacing:.11em;color:#f4d79f;text-shadow:0 1px 5px #000}
+.journal {margin-right:.45em;min-height:38px}
+.hotspots {position:absolute;pointer-events:none!important}
+.point {position:absolute;transform:translate(-50%,-23px);display:flex;flex-direction:column;align-items:center;pointer-events:auto;padding:5px 14px 15px;gap:.68em;font-size:clamp(18px,1.45vw,26px);white-space:nowrap;animation:appear-point .68s ease both}
+@keyframes appear-point{from{opacity:0;transform:translate(-50%,-15px)}to{opacity:1;transform:translate(-50%,-23px)}}
+.marker {width:34px;height:34px;transform:rotate(45deg);border:1px solid #ffe0a9;box-shadow:0 0 12px #fac7647a,0 0 4px #140a05, inset 0 0 11px #e6ad5c69;background:#081b19d1;display:grid;place-items:center;position:relative;transition:transform .3s}
+.marker::before {content:"";position:absolute;inset:4px;border:1px solid #e5bd7870}
+.marker::after {content:"";position:absolute;inset:-1px;border:1px solid #ffdfa1;box-shadow:0 0 6px #eec1778c;animation:ping 2.2s infinite}
+@keyframes ping {from{opacity:.65;transform:scale(.92)}to{opacity:0;transform:scale(1.75)}}
+.marker i {width:9px;height:9px;background:#ffe9af;box-shadow:0 0 9px 1px #f6b35e}
+.marker .icon {transform:rotate(-45deg);height:20px;width:20px;stroke-width:2}
+.point .tag {padding:.23em .82em .26em .96em;color:#ffebc6;letter-spacing:.14em;line-height:1.2;text-shadow:0 1px 3px #000;background:#051614ce;box-shadow:0 0 10px #0003;border-block:1px solid var(--line);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,7px 100%,0 50%)}
+.point.way .marker,.point:hover .marker,.point:focus-visible .marker {background:#912b20ee;border-color:#ffedbc}
+.point:hover .marker,.point:focus-visible .marker {transform:rotate(45deg) scale(1.13)}
+.point.way .tag {background:linear-gradient(90deg,#541510ec,#8d251cef,#541510ec);border-color:#e2ad78}
+.point.seen .marker {background:#183635da;border-color:#acceb5;color:#cbf4d8;box-shadow:0 0 9px #122}
+.point.seen .marker::after {display:none}
+.point.seen .tag {color:#bcd7c5}
+.point.seen:hover .marker {background:#1e564e}
+/* Narration and choices */
+.story {position:absolute;bottom:0;left:0;width:100%;padding:max(6.3vh,25px) var(--pad) max(5.6vh,env(safe-area-inset-bottom));background:linear-gradient(transparent,#031314ab 26%,#041517ea);pointer-events:none!important}
+.story-wrap {width:min(80vw,1190px);margin:auto;animation:appear .36s ease-out both}
+.story button {pointer-events:auto}
+.line {display:flex;align-items:center;gap:1.2em;margin-bottom:1.7vh;color:var(--gold)}
+.line h3 {display:flex;align-items:center;gap:.52em;font-size:clamp(21px,1.85vw,33px);letter-spacing:.12em;text-shadow:0 1px 4px #000}
+.line i {height:1px;background:linear-gradient(90deg,#e6c27ab0,#ebcf990e);flex:1;position:relative}
+.line i::before {content:"";width:6px;height:6px;border:1px solid var(--gold);position:absolute;left:-2px;top:-3px;transform:rotate(45deg);background:#765734}
+.rewind {font-size:clamp(16px,1.25vw,22px);color:#e1cfaa}
+.story p,.result p {font-size:clamp(19px,1.65vw,31px);letter-spacing:.058em;line-height:1.8;white-space:pre-line;text-shadow:0 1px 5px #000;text-wrap:pretty}
+.talk .story {background:linear-gradient(transparent,rgba(3,15,17,.8) 22%,#031011e8 70%,#071617f7);padding-top:9vh;padding-bottom:4.8vh}
+.talk .line h3 {font-size:clamp(22px,2.1vw,38px)}
+.choices {display:flex;flex-wrap:wrap;justify-content:center;gap:1.3em;margin-top:3vh}
+.choice {display:flex;align-items:center;font-size:clamp(18px,1.45vw,26px);justify-content:center;min-height:2.78em;gap:.55em;flex:1;padding:.6em .8em .6em 1em;letter-spacing:.075em;line-height:1.4;border-block:1px solid #d4ae6866;background:linear-gradient(90deg,transparent,#b38f5124 7% 93%,transparent);color:#fae2b1;position:relative}
+.choice::before,.choice::after {content:"";position:absolute;width:.33em;height:.33em;border:1px solid #e8bf77;transform:rotate(45deg);top:calc(50% - .2em);left:0}
+.choice::after {left:auto;right:0}
+.choice .icon {width:.93em;height:.93em;transition:transform .25s}
+.choice:hover,.choice:focus-visible {background:linear-gradient(90deg,transparent,#82221de8 9%,#9f3026e8,#82221de8 91%,transparent);border-color:#d4ae68}
+.choice:hover .icon {transform:translateX(4px)}
+.choices.one {justify-content:flex-end}
+.one .choice {flex:none;min-width:10em}
+.ending .shade {background:linear-gradient(90deg,#021211f7,#061817c7 32%,transparent 75%)!important}
+.result {position:absolute;left:8vw;top:52%;width:min(39vw,680px);transform:translateY(-50%);text-shadow:0 1px 6px #051012;animation:fade .8s ease both}
+.result .ornament {justify-content:flex-start;font-size:clamp(19px,1.7vw,30px);margin-bottom:1vh}
+.result h2 {color:#ffebbf;font-size:clamp(42px,5.2vw,100px);letter-spacing:.18em;margin:0 0 3.8vh}
+.result p {font-size:clamp(18px,1.56vw,28px)}
+.result p+p {margin-top:.85em}
+.result .actions {justify-content:flex-start;margin-top:5vh;gap:12px}
+.result .btn {font-size:clamp(17px,1.27vw,23px);min-width:auto}
+/* Album and bell */
+.shelf {display:grid;gap:10px;margin:15px 0}
+.entry {display:flex;align-items:center;text-align:left;gap:1em;border:1px solid #dec79e30;padding:6px 14px 6px 6px;font-size:clamp(17px,2vw,22px);color:#bba989;background:#0414125e;letter-spacing:.09em}
+.entry.known {color:var(--ivory);border-color:var(--line)}
+.entry:hover {border-color:var(--gold);background:#20312c}
+.entry small {display:block;margin-bottom:.25em;font-size:.66em;color:var(--gold)}
+.thumb {display:grid;place-items:center;width:29%;height:clamp(50px,8vh,80px);background:radial-gradient(#20332e,#10201f);background-size:cover;background-position:center;color:#a29171}
+.entry>.icon {margin-left:auto;width:.9em}
+.memory {display:block;width:100%;max-height:30vh;object-fit:cover;margin-bottom:18px}
+.hint-text {text-align:center;color:var(--ivory)}
+.inscription {text-align:center;padding:18px 0;margin:1.2em 0;border-block:1px solid var(--line)}
+.panel .inscription p {font-family:var(--kai);letter-spacing:.12em;color:#efcb8c;font-size:clamp(18px,1.8vw,25px);margin:0}
+.patterns,.sequence {display:flex;gap:min(2.5vw,16px);justify-content:center;align-items:center}
+.tile {flex:1;display:grid;place-items:center;gap:.55em;font-size:20px;color:var(--gold);border:1px solid var(--line);background:radial-gradient(ellipse,#28453c,#0a1a17);padding:1em .1em;max-width:90px;box-shadow:inset 0 0 0 4px #071b18,inset 0 0 0 5px #897c5644}
+.tile .icon {width:clamp(27px,4vw,44px);height:auto;stroke-width:1.25}
+.tile:hover:not(:disabled) {border-color:var(--gold);filter:brightness(1.24);transform:translateY(-2px)}
+.tile:disabled {opacity:.35}
+.sequence {margin:22px auto 14px}
+.sequence span {width:2em;height:2em;font-size:21px;display:grid;place-items:center;color:#ffd38b;border-bottom:1px solid var(--line)}
+.sequence.failed span {color:#e98769;border-color:#cb6b54}
+.solved .tile:disabled {opacity:1;background:radial-gradient(#6d4c1f,#17261e);border-color:#f4d58d}
+.solved .tile .icon,.solved .sequence span {color:#fff3c0;filter:drop-shadow(0 0 8px #ffcc6eaa)}
+.solved .patterns {animation:resonate .88s ease both}
+.solved .mirror-plate {animation:resonate .66s .25s ease both}
+.solved .mirror-guide,.solved #advice {color:#fff1be}
+@keyframes resonate {
+  0% {filter:drop-shadow(0 0 2px #ecbe6930)}
+  60% {filter:drop-shadow(0 0 19px #efbe6b88) brightness(1.6);transform:scale(1.035)}
+  100% {filter:drop-shadow(0 0 6px #f8c17266) brightness(1.17)}
+}
+@media (1/1 < aspect-ratio <= 7/5) {
+  .story-wrap {width:88vw}
+  .result {width:50vw}
+}
+@media(max-width:920px) {
+  .story-wrap {width:91vw}
+  .choices {gap:14px}
+  .choice {font-size:17px;padding:.57em .7em;letter-spacing:.03em}
+  .line {gap:.85em}
+  .story p {font-size:18px}
+}
+@media(max-aspect-ratio:1/1) {
+  #game:not(.title) .shade {background:linear-gradient(#0310149e,transparent 21%,transparent 38%,#031013eb 88%)}
+  .story,.talk .story {padding:30px var(--pad) max(5vh,env(safe-area-inset-bottom))}
+  .story-wrap {width:100%}
+  .story p {font-size:clamp(17px,2.85vw,23px);line-height:1.75}
+  .line h3,.talk .line h3 {font-size:clamp(19px,3.3vw,26px);letter-spacing:.06em}
+  .line h3 .icon {width:1em}
+  .line {gap:.68em}
+  .choices {flex-direction:column;gap:1.25vh;margin-top:2.3vh}
+  .choice {font-size:clamp(17px,2.7vw,22px);min-height:44px}
+  .result {bottom:6vh;top:auto;left:7%;width:86%;transform:none}
+  .ending .shade {background:linear-gradient(0deg,#021211 0%,#021211df 36%,transparent 85%)!important}
+  .result h2 {margin-bottom:2vh}
+  .result .actions {margin-top:4vh}
+  .result .btn {padding:.6em .75em}
+  .result p {font-size:clamp(18px,2.7vw,24px)}
+}
+@media(max-width:640px) {
+  .location {top:max(20px,env(safe-area-inset-top));gap:8px}
+  .location h2 {font-size:19px;letter-spacing:.05em}
+  .location div {font-size:12px}
+  #game:not(.title) #toolbar {gap:7px}
+  #game:not(.title) .round {width:34px;font-size:14px}
+  .journal {margin:0;font-size:15px;letter-spacing:0;gap:4px}
+  .point {font-size:16px;gap:9px;padding:8px}
+  .marker {width:28px;height:28px}
+  .point .tag {padding:.27em .7em .27em .8em}
+  .rewind {font-size:15px}
+  .entry {gap:.9em}
+  #toast {font-size:15px}
+}
+@media(max-width:370px) {
+  .journal span {display:none}
+  .location h2 {font-size:17px}
+  .story p {font-size:16px;line-height:1.6}
+  .line h3 {font-size:17px}
+  .result .actions {gap:6px}
+  .result .btn {font-size:16px}
+}
+@media(max-height:600px) and (orientation:landscape) {
+  .location h2 {font-size:19px}
+  .location div {font-size:12px}
+  .journal,.rewind {font-size:15px}
+  .story,.talk .story {padding:16px var(--pad) 3vh}
+  .story-wrap {width:100%}
+  .story p {font-size:clamp(15px,3.6vh,18px);line-height:1.55;white-space:normal}
+  .line {margin-bottom:1vh}
+  .line h3,.talk .line h3 {font-size:18px}
+  .point {font-size:15px;gap:6px;padding:10px 0}
+  .marker {width:25px;height:25px}
+  .choices {margin-top:1.5vh}
+  .choice {min-height:auto;font-size:16px;padding:.45em .5em}
+  .result {left:5%;width:57vw}
+  .result h2 {font-size:32px;margin:0 0 2vh}
+  .result p {font-size:16px;line-height:1.5}
+  .result .actions {gap:8px;margin-top:2.6vh}
+  .result .btn {font-size:15px;min-width:0;padding:.55em .78em}
+}
+
+
+/* Interactive film controls */
+.trailer-link {position:absolute;bottom:max(4.5vh,env(safe-area-inset-bottom));left:max(3.35vw,env(safe-area-inset-left));display:flex;gap:.75em;align-items:center;letter-spacing:.16em;font-size:clamp(17px,1.32vw,24px);color:#ead3a5;text-shadow:0 1px 4px #001;min-height:42px}
+.trailer-link i {display:grid;place-items:center;width:1.78em;height:1.78em;border-radius:100%;border:1px solid #dbb977b0;box-shadow:0 0 0 3px #06110d66,0 0 0 4px #dfca8c38;background-color:#101e1a89;transition:background-color .3s}
+.trailer-link i::after {content:"";margin-left:.15em;border-left:.5em solid currentColor;border-top:.31em solid transparent;border-bottom:.31em solid transparent}
+.trailer-link:hover i {background-color:#8e281d}
+dialog.wide {width:min(94vw,130vh,1360px)}
+.wide .panel {padding:20px}
+.wide video {display:block;width:100%;aspect-ratio:16/9;background:#000}
+.wide .ornament {font-size:clamp(20px,2.9vh,27px);margin-bottom:16px}
+.film-shelf {display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
+.reel {display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 3px;text-align:left;font-size:18px;color:#f4d9a0;border:1px solid #c6a05c5c;background:#07161473;padding:6px 6px 10px}
+.reel:hover {border-color:var(--gold);background:#142f2d}
+.reel .preview {grid-column:1/-1;aspect-ratio:16/8;display:grid;place-items:center;background-position:center 39%;background-size:cover;box-shadow:inset 0 0 30px #00101444}
+.reel span+span {margin-left:4px;letter-spacing:.05em}
+.reel .icon {background:#050c0f80;border:1px solid #f1ddad9c;padding:.38em;width:2em;height:2em;border-radius:50%;transition:transform .23s}
+.reel:hover .icon {transform:scale(1.13);background:#7c241dd9}
+.reel small {color:var(--dim);font-size:14px;margin-right:4px}
+@media(max-width:480px) {
+  .film-shelf {gap:8px}
+  .reel {font-size:16px;gap:6px 0}
+  .reel small {display:none}
+}
+.cinematic .shade {background:radial-gradient(ellipse at center,transparent 50%,#01060865)!important}
+#screen .letterbox {position:absolute;inset:0;pointer-events:none;border-block:6vh solid #030709;animation:fade .33s ease}
+#cineline {position:absolute;bottom:5.65vh;text-align:center;width:100%;font-size:clamp(23px,2.15vw,43px);letter-spacing:.18em;text-shadow:0 2px 7px #000,0 0 12px #000,0 1px 20px #000;color:#fff3d9}
+#cineprogress {position:absolute;bottom:0;left:0;right:0;height:2px;background:#dab474ba;transform:scaleX(0);transform-origin:left}
+.skip {display:flex;align-items:center;gap:.4em;padding:.58em .68em .58em 1em;font-size:clamp(16px,1.37vw,25px);letter-spacing:.15em;text-shadow:0 2px 3px #000b;border:1px solid #e6b4815c;color:#f2debc;background:#091817ad}
+.skip .icon {width:.92em;height:.92em}
+@media(max-aspect-ratio:1/1) {
+  .trailer-link {left:18px;top:max(16px,env(safe-area-inset-top));bottom:auto;font-size:15px;gap:.56em;letter-spacing:.08em}
+  #cineline {padding-inline:16px;line-height:1.7;font-size:20px}
+  .wide .panel {padding:18px 8px}
+}
+@media(orientation:landscape) and (max-height:530px){
+  .trailer-link {font-size:14px;bottom:2.6vh}
+  dialog.wide {width:min(92vw,146vh)}
+  .wide .panel {padding:8px}
+  .wide .dismiss {background:#000a;border-radius:50%;top:10px;right:10px}
+  .wide .ornament {display:none}
+}
+
+
+</style>
+  <style>
+.mirror-game {
+  display:flex;
+  width:100%;
+  flex-direction:column;
+  gap:9px;
+  align-items:center;
+  text-align:center;
+  color:#f6ead5;
+  font-size:clamp(15px,2.2vw,18px);
+  letter-spacing:.04em;
+  line-height:1.45;
+}
+.mirror-plate {
+  display:block;
+  width:min(100%,280px, max(218px,39vh));
+  height:auto;
+  overflow:visible;
+  filter:drop-shadow(0 5px 8px #0009);
+  pointer-events:none;
+}
+.mirror-band {
+  transform-origin:center;
+  transform-box:fill-box;
+  transition:transform .32s cubic-bezier(.27,.84,.35,1);
+}
+.mirror-target {
+  pointer-events:stroke;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.mirror-wash {opacity:0;transition:opacity .18s}
+.mirror-lit .mirror-wash {opacity:.13}
+.mirror-done .mirror-target {pointer-events:none;cursor:default}
+.mirror-done .mirror-wash {opacity:.26}
+.mirror-turns {
+  display:flex;
+  justify-content:center;
+  gap:clamp(6px,2vw,16px);
+  width:100%;
+}
+.mirror-turn {
+  flex:0 1 95px;
+  border:1px solid #d4b47a99;
+  padding-left:.2em;
+  height:42px;
+  letter-spacing:.2em;
+  font-size:18px;
+  color:#ffdfaa;
+  background:linear-gradient(#d2b3721e,#d2b37208);
+  box-shadow:inset 0 0 0 3px #112121,inset 0 0 0 4px #9c89584d;
+}
+.mirror-turn:hover,.mirror-turn:focus-visible,.mirror-next {
+  border-color:#efce94;
+  background:#803022;
+  box-shadow:inset 0 0 0 3px #79291c,inset 0 0 0 4px #e6c28966;
+}
+.mirror-turn:active {transform:translateY(1px)}
+.mirror-guide {color:#dec9a4;font-size:.94em}
+.mirror-utilities {
+  display:flex;
+  align-items:center;
+  margin-top:-5px;
+  color:#e5c285;
+  font-size:16px;
+}
+.mirror-utilities span {width:4px;height:4px;background:#a78d64;transform:rotate(45deg)}
+.mirror-utilities button {width:88px;height:36px;letter-spacing:.12em;padding-left:.12em}
+.mirror-hint[aria-pressed=true] {color:#fffcdb;text-decoration:underline;text-underline-offset:5px}
+@media(prefers-reduced-motion:reduce){
+  .mirror-band,.mirror-wash {transition:none}
+}
+
+</style>
+
+
+
+
+
+
+
+
+</head>
+<body>
+  <main id="game" class="title">
+    <canvas id="landscape" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+    <div id="screen"></div>
+    <div id="toolbar"></div>
+    <div id="toast" role="status"></div>
+    <noscript>请在浏览器中启用 JavaScript，进入兰若寺。</noscript>
+  </main>
+  <dialog id="overlay" aria-labelledby="modal-title"></dialog>
+<script>
+const artwork = key => 'art/' + key + '.webp';
+const lanruoTrailer = () => 'trailer.mp4';
+</script>
+<script>
+// 兰若寺夜曲 · 只在第一次交互后启动，所有音色均在本地合成。
+(() => {
+  'use strict';
+
+  // D 羽调式。每行八拍，音符依次为起拍、与 D3 的半音差、气声延音秒数（留空为拨弦）。
+  const phrases = {
+    moon:  [[0, 0], [1.5, 7], [2, 10], [3, 12, 2.1], [6, 7]],
+    water: [[0, 5], [1, 12], [1.75, 15], [2, 17], [4, 15, 1.6], [6, 10]],
+    reed:  [[0, 7], [1.5, 10], [2, 15, 1.5], [4, 12, 2.5], [5.5, 5]],
+    home:  [[0, 3], [.75, 5], [1.5, 7], [3, 0], [5, 12]],
+    bell:  [[0, 0], [.7, 12], [3, 7], [5, 5]],
+    pine:  [[0, -5], [1.5, 5], [3, 7, 2.3], [6, 0]],
+    fog:   [[0, -2], [2.5, 5], [4, 3], [6, -5]],
+    night: [[0, -12], [1, 0], [4, -5], [4.5, 7]],
+    sun:   [[0, 3], [1, 7], [1.5, 10], [2.5, 15, 1.6], [4.5, 19, 2], [6, 10]],
+    sky:   [[0, 10], [1, 15], [2.5, 17], [3, 15], [4, 7], [5, 3]],
+  };
+  // 拍长、风声、虫鸣概率、乐句顺序。
+  const scores = {
+    title:     [1.10, .048, .32, ['moon', 'water', 'reed', 'home']],
+    gate:      [1.24, .079, .53, ['bell', 'pine', 'moon', 'home']],
+    hall:      [1.30, .024, .08, ['pine', 'home', 'bell', 'night']],
+    courtyard: [1.12, .052, .80, ['water', 'reed', 'moon', 'bell']],
+    grave:     [1.39, .097, .30, ['fog', 'night', 'pine', 'bell']],
+    dawn:      [ .96, .036, .00, ['sun', 'sky', 'water', 'home']],
+    shadow:    [ .83, .132, .00, ['night', 'fog', 'night', 'pine']],
+    ending:    [1.18, .035, .20, ['home', 'moon', 'reed', 'bell']],
+  };
+
+  let ctx, output, space, wind, breeze, noise, music;
+  let enabled = true, unlocked = false, failed = false, location = 'title';
+  let timer, muteTimer, nextNote, nextCricket, bar, step;
+  const recent = new Map();
+  const pitch = n => 146.83238 * 2 ** (n / 12);
+
+  function gain(parent, level) {
+    const node = ctx.createGain();
+    node.gain.value = level;
+    node.connect(parent);
+    return node;
+  }
+
+  // 用独立的衰减包络模拟不同泛音的余韵。每个音源都自行结束。
+  function tone(bus, t, hz, amount, length, attack = .009, bend = 0) {
+    const env = gain(bus, 0);
+    const osc = ctx.createOscillator();
+    osc.frequency.value = hz;
+    if (bend) {
+      osc.detune.setValueAtTime(bend, t);
+      osc.detune.setTargetAtTime(0, t + attack, .075);
+    }
+    env.gain.setValueAtTime(0, t);
+    env.gain.linearRampToValueAtTime(amount, t + attack);
+    env.gain.exponentialRampToValueAtTime(.00001, t + length);
+    osc.connect(env);
+    osc.start(t);
+    osc.stop(t + length + .02);
+    return osc;
+  }
+
+  function air(bus, t, hz, volume, length, attack, q = 1.3) {
+    const env = gain(bus, 0);
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = hz;
+    filter.Q.value = q;
+    const source = ctx.createBufferSource();
+    source.buffer = noise;
+    source.loop = true;
+    source.connect(filter);
+    filter.connect(env);
+    env.gain.setValueAtTime(0, t);
+    env.gain.linearRampToValueAtTime(volume, t + attack);
+    env.gain.exponentialRampToValueAtTime(.00001, t + length);
+    source.start(t, Math.random() * 3);
+    source.stop(t + length + .01);
+  }
+
+  function pluck(bus, t, n, v = .107) {
+    const hz = pitch(n);
+    tone(bus, t, hz, v, 4.3, .009, 12);
+    tone(bus, t, hz * 2.001, v * .47, 2.35, .007, 13);
+    tone(bus, t, hz * 3.008, v * .25, 1.22, .004, 9);
+    tone(bus, t, hz * 5.024, v * .10, .59, .003, 6);
+    air(bus, t, 1450, v * .54, .09, .004);
+  }
+
+  function flute(t, n, length) {
+    const hz = pitch(n);
+    const env = gain(music, 0);
+    env.gain.setValueAtTime(0, t);
+    env.gain.linearRampToValueAtTime(.074, t + .29);
+    env.gain.linearRampToValueAtTime(.041, t + length * .68);
+    env.gain.exponentialRampToValueAtTime(.0001, t + length + .24);
+    const osc = ctx.createOscillator();
+    osc.frequency.value = hz;
+    osc.detune.setValueAtTime(-48, t);
+    osc.detune.setTargetAtTime(0, t + .03, .078);
+    const vibrato = ctx.createOscillator();
+    vibrato.frequency.value = 4.7;
+    vibrato.connect(gain(osc.detune, 8));
+    osc.connect(env);
+    for (const source of [osc, vibrato]) {
+      source.start(t);
+      source.stop(t + length + .28);
+    }
+    tone(music, t, hz * 2, .012, length, .23, -21);
+    air(music, t, hz * 3, .047, length, .3, 4);
+  }
+
+  function chime(t, n, v) {
+    const hz = pitch(n);
+    tone(space, t, hz, v, 4.8);
+    tone(space, t, hz * 1.005, v * .46, 3.3);
+    tone(space, t, hz * 2.72, v * .14, 1.95);
+    tone(space, t, hz * 4.12, v * .04, .9);
+  }
+
+  function tick() {
+    if (!enabled || document.hidden || ctx.state !== 'running') return;
+    const now = ctx.currentTime;
+    const [beat, , crickets, order] = scores[location];
+    if (nextNote < now) nextNote = now + .03;
+    // 只预排即将响起的音符，切场景时不会接着播上一段。
+    while (nextNote < now + .16) {
+      let phrase = phrases[order[bar]];
+      const [at, note, sustain] = phrase[step];
+      if (sustain) flute(nextNote, note, sustain);
+      else pluck(music, nextNote, note, .093 + Math.random() * .02);
+      if (++step === phrase.length) {
+        step = 0;
+        bar = (bar + 1) % order.length;
+        nextNote += (8 - at) * beat;
+      } else nextNote += (phrase[step][0] - at) * beat;
+    }
+    if (now >= nextCricket) {
+      nextCricket = now + 3 + Math.random() * 5;
+      if (Math.random() < crickets) {
+        const hz = 2840 + Math.random() * 500;
+        for (let i = 0; i < 4; i++)
+          tone(music, now + .02 + i * .108, hz, .003, .093, .023, -96);
+      }
+    }
+  }
+
+  function startScore() {
+    const t = ctx.currentTime;
+    if (music) music.gain.setTargetAtTime(0, t, .24);
+    music = gain(space, 0);
+    music.gain.setTargetAtTime(1, t, .28);
+    wind.gain.setTargetAtTime(scores[location][1], t, 1);
+    breeze.frequency.setTargetAtTime(location === 'shadow' ? 280 : 490, t, .8);
+    step = bar = 0;
+    nextNote = t + .52;
+    nextCricket = t + 2.4;
+  }
+
+  function init() {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    ctx = new Audio();
+    output = gain(ctx.destination, 0);
+    space = gain(output, .75);
+    const rate = ctx.sampleRate;
+    const reverb = ctx.createConvolver();
+    const impulse = ctx.createBuffer(2, Math.floor(rate * 2.6), rate);
+    for (let channel = 0; channel < 2; channel++) {
+      const samples = impulse.getChannelData(channel);
+      for (let i = Math.floor(rate * .027); i < samples.length; i++)
+        samples[i] = (Math.random() * 2 - 1) * (1 - i / samples.length) ** 3;
+    }
+    reverb.buffer = impulse;
+    space.connect(reverb);
+    reverb.connect(gain(output, .37));
+    noise = ctx.createBuffer(1, rate * 4, rate);
+    const samples = noise.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+    wind = gain(output, 0);
+    breeze = ctx.createBiquadFilter();
+    breeze.type = 'bandpass';
+    breeze.Q.value = .8;
+    breeze.connect(wind);
+    const source = ctx.createBufferSource();
+    source.buffer = noise;
+    source.loop = true;
+    source.connect(breeze);
+    source.start();
+    const gust = ctx.createOscillator();
+    gust.frequency.value = .082;
+    gust.connect(gain(breeze.frequency, 165));
+    gust.start();
+    startScore();
+  }
+
+  function sync() {
+    if (!unlocked || failed) return;
+    clearTimeout(muteTimer);
+    clearInterval(timer);
+    if (!enabled || document.hidden) {
+      if (!ctx) return;
+      output.gain.setTargetAtTime(0, ctx.currentTime, .018);
+      const pause = () => ctx.suspend().catch(() => {});
+      if (document.hidden) pause();
+      else muteTimer = setTimeout(pause, 120);
+      return;
+    }
+    try {
+      if (!ctx) init();
+      if (ctx.state !== 'running') ctx.resume().catch(() => {});
+      output.gain.setTargetAtTime(.81, ctx.currentTime, .065);
+      timer = setInterval(tick, 80);
+    } catch {
+      failed = true;
+      if (ctx) ctx.close().catch(() => {});
+    }
+  }
+
+  function play(id) {
+    if (!ctx || failed || !enabled || document.hidden) return;
+    const t = ctx.currentTime + .012;
+    const gap = id === 'hover' ? .19 : id === 'click' ? .07 : .26;
+    if (t - (recent.get(id) ?? -1) < gap) return;
+    recent.set(id, t);
+    switch (id) {
+      case 'hover': tone(space, t, pitch(19), .024, .28, .013, -40); break;
+      case 'click':
+        tone(space, t, pitch(12), .075, .28, .004, 35);
+        air(space, t, 1030, .11, .116, .003);
+        break;
+      case 'open':
+      case 'close':
+        air(space, t, 862, .15, .61, .078);
+        pluck(space, t + .035, id === 'open' ? 10 : 3, .068);
+        break;
+      case 'reveal': pluck(space, t, 7); chime(t + .21, 19, .067); break;
+      case 'choice': pluck(space, t, 5); pluck(space, t + .15, 12, .078); break;
+      case 'transition': air(space, t, 390, .23, 1.37, .29); break;
+      case 'good':
+        [3, 7, 10, 15].forEach((n, i) => pluck(space, t + .22 * i, n));
+        chime(t + 1.05, 22, .053);
+        break;
+      case 'bad': tone(space, t, pitch(-12), .18, 4.7, .13, 121); chime(t, -5, .12); break;
+      case 'light': air(space, t, 1640, .1, .48, .022); chime(t + .07, 24, .052); break;
+      case 'bell': chime(t, 0, .13); break;
+      case 'bell-bird': chime(t, 12, .105); break;
+      case 'bell-mountain': chime(t, 3, .123); break;
+      case 'bell-moon': chime(t, 7, .112); break;
+      case 'bell-water': chime(t, 0, .134); break;
+      case 'rain':
+        air(space,t,1750,.135,4.1,.37,.42);
+        air(space,t,120,.48,3.6,.45,.86);
+        tone(space,t+.5,448,.07,.54,.01,-740);
+        break;
+      case 'footsteps':
+        for(let i=0;i<3;i++){
+          const at=t+i*.56;
+          tone(space,at,104,.056,.34,.015,345);
+          air(space,at,1126,.16,.46,.027,.53);
+        }
+        break;
+      case 'knock':
+        for(const delay of [0,.52,1.16]){
+          for(const [f,v] of [[156,.133],[257,.095],[376,.07],[619,.04]])
+            tone(space,t+delay,f,v,.46,.004,87);
+          air(space,t+delay,655,.32,.23,.002);
+        }
+        break;
+      case 'door':
+        air(space,t+.75,347,.39,2.2,.28);
+        tone(space,t+.79,146,.065,1.6,.35,385);
+        chime(t+1.5,12,.067);
+        break;
+      case 'hush': air(space,t+.1,2400,.1,1.23,.13,.7); break;
+      case 'wing':
+        for(let n=0;n<6;n++) air(space,t+n*.175,687,.19,.42,.052,.54);
+        break;
+      case 'pulse':
+        for(const d of [0,.24,1.05,1.29])tone(space,t+d,58,.21,.39,.019,460);
+        break;
+      case 'gold':
+        for(const [i,d] of [0,.22,.36,.79,1.13,1.65].entries()){
+          const hz=879+i*104;
+          tone(space,t+d,hz,.064-i*.006,1.02,.004,-4);
+          tone(space,t+d,hz*2.34,.021,.67,.003,2);
+          air(space,t+d,2300,.09,.08,.012);
+        }
+        break;
+      case 'roar':
+        tone(space,t,43,.16,3.8,.09,577);
+        air(space,t,125,.83,3.2,.14,.68);air(space,t,724,.18,2.35,.23);
+        break;
+      case 'suction':
+        tone(space,t,63,.19,2.7,.07,-960);
+        for(let i=0;i<6;i++){
+          air(space,t+i*.41,920-i*123,.44,1.32-i*.085,.22,.92);
+        }
+        tone(space,t+2.78,64,.22,.69,.014,550);
+        break;
+      case 'silver':
+        chime(t,-5,.075);
+        air(space,t+.74,986,.28,1.83,.61,.81);
+        [0,7,12,19].forEach((n,i)=>chime(t+1.4+i*.16,n,.074));
+        break;
+      case 'thread':
+        [0,3,7,10,12,15,19].forEach((n,i)=>pluck(space,t+.21+i*.39,n,.078));
+        chime(t+3.1,15,.062);
+        break;
+      case 'water': chime(t,.7,.055);chime(t+.16,12,.06);chime(t+.33,19,.045);break;
+      case 'dawn': pluck(space,t,12,.073);chime(t+.43,19,.068);break;
+    }
+  }
+
+  document.addEventListener('visibilitychange', sync);
+  window.LiaoSound = {
+    unlock() {
+      if (unlocked && ctx?.state === 'running') return;
+      unlocked = true;
+      sync();
+    },
+    setEnabled(value) {
+      enabled = !!value;
+      sync();
+    },
+    scene(id) {
+      if (location === id || !Object.prototype.hasOwnProperty.call(scores, id)) return;
+      location = id;
+      if (ctx && !failed) startScore();
+    },
+    play,
+  };
+})();
+
+</script>
+<script>
+// 井中照影。每一格为八分之一周，零位对月。
+(() => {
+  const start = [6, 3, 2];
+  const names = ['外环', '中环', '内环'];
+  const numbers = '零一二三四五六七';
+  const repeat = (n, draw) => Array.from({ length: n }, (_, i) =>
+    `<g transform="rotate(${360 * i / n})">${draw(i)}</g>`).join('');
+
+  // 环上的云纹随盘而动，月牙、镜心和外沿固定。
+  function band(r, i) {
+    return `<g class="mirror-band" data-ring="${i}">
+      <circle r="${r}" fill="none" stroke="url(#mirror-patina)" stroke-width="34"/>
+      <circle class="mirror-wash" r="${r}" fill="none" stroke="#ffcb6c" stroke-width="32"/>
+      <g stroke="url(#mirror-gold)" fill="none">
+        <circle r="${r - 15}" stroke-width="1.6"/>
+        <circle r="${r + 15}" stroke-width="1.6"/>
+        <circle r="${r - 12.5}" stroke-width=".55" opacity=".65"/>
+        <circle r="${r + 12.5}" stroke-width=".55" opacity=".65"/>
+      </g>
+      ${repeat(8, n => `
+        <g transform="rotate(22.5) translate(0 -${r})">
+          <path d="M0 -10L3 0L0 10L-3 0Z" fill="none" stroke="#cfaf72" opacity=".66"/>
+          <circle r="1.35" fill="#f1ce88"/>
+        </g>
+        ${n ? `<g transform="translate(0 -${r}) scale(${r / 90} 1)">
+          <path d="M -27 5 Q -14 -8 -11 1 T 2 3 C 10 -10 -5 -11 -5 -4 A 3 3 0 0 0 1 -4
+            M 27 5 C 23 -2 11 -7 10 -1 Q 8 5 15 3 Q 18 2 15 0
+            M -24 7 Q -18 2 -14 6 M 22 7 Q 11 3 5 8"
+            fill="none" stroke="#c9aa67" stroke-width="1.15" opacity=".69" stroke-linecap="round"/>
+        </g>` : `<use href="#mirror-star" y="-${r}"/>`}`)}
+      <circle class="mirror-target" r="${r}" stroke="transparent" fill="none" stroke-width="34"/>
+    </g>`;
+  }
+
+  const plate = `<svg class="mirror-plate" viewBox="-148 -166 296 314" aria-hidden="true">
+    <defs>
+      <linearGradient id="mirror-gold" x2=".75" y2="1">
+        <stop stop-color="#806243"/><stop offset=".24" stop-color="#ffe1a3"/>
+        <stop offset=".51" stop-color="#957744"/><stop offset=".8" stop-color="#e0bf75"/>
+        <stop offset="1" stop-color="#735337"/>
+      </linearGradient>
+      <linearGradient id="mirror-patina" x2="1" y2=".85">
+        <stop stop-color="#0e201c"/><stop offset=".25" stop-color="#315049"/>
+        <stop offset=".6" stop-color="#132d29"/><stop offset="1" stop-color="#100f0a"/>
+      </linearGradient>
+      <radialGradient id="mirror-glow">
+        <stop stop-color="#fffaac"/><stop offset=".45" stop-color="#ffb540" stop-opacity=".54"/>
+        <stop offset="1" stop-color="#ffa938" stop-opacity="0"/>
+      </radialGradient>
+      <g id="mirror-star">
+        <circle r="17" fill="url(#mirror-glow)"/>
+        <path d="M0 -15L10 0L0 15L-10 0Z" fill="#a45320" stroke="#ffe3a2"/>
+        <path d="M0 -14L4 -4L14 0L4 4L0 14L-4 4L-14 0L-4 -4Z" fill="#ffcf60"/>
+        <path d="M0 -10L4 0L0 10L-4 0Z" fill="#fffada"/>
+      </g>
+    </defs>
+    <circle r="144" fill="#1c221b" stroke="url(#mirror-gold)" stroke-width="3"/>
+    <circle r="140" fill="#071512" stroke="#c8a966" stroke-dasharray=".8 3.78" stroke-width="4"/>
+    ${repeat(16, () => '<circle cy="-140" r="2.5" stroke="#171c15" fill="url(#mirror-gold)"/>')}
+    ${[118, 84, 50].map(band).join('')}
+    <circle r="31" stroke="url(#mirror-gold)" stroke-width="1.5" fill="url(#mirror-patina)"/>
+    ${repeat(8, () => `<path d="M0 0 Q-13 -12 0 -27 Q13 -12 0 0 M0 0V-21"
+      fill="#123934" stroke="#d1b47b" stroke-width=".8"/>`)}
+    <circle r="16" fill="url(#mirror-glow)"/>
+    <circle r="6" fill="url(#mirror-gold)"/>
+    <path d="M-39 -140Q-19 -144 0 -126Q19 -144 39 -140Q19 -145 0 -153Q-19 -145 -39 -140"
+      fill="#1c211a" stroke="#ccb277"/>
+    <circle cy="-147" r="16" fill="#922f25" stroke="#fed593" stroke-width="1.6"/>
+    <path d="M4 -157A11 11 0 1 0 10 -144A10 10 0 0 1 4 -157" fill="#ffedbc"/>
+  </svg>`;
+
+  window.mountMirror = (container, { onSolve, onChange, play, initial }) => {
+    const valid = Array.isArray(initial) && initial.length === 3 &&
+      initial.every(n => Number.isInteger(n) && n >= 0 && n < 8);
+    const turns = valid ? [...initial] : [...start];
+    const root = document.createElement('div');
+    root.className = 'mirror-game';
+    root.innerHTML = `<div>转动三环，让金星对准上方弯月。</div>
+      ${plate}
+      <div class="mirror-turns">${names.map((name, i) => `
+        <button class="mirror-turn" type="button" data-ring="${i}">${name}</button>`).join('')}
+      </div>
+      <div class="mirror-guide" role="status"></div>
+      <div class="mirror-utilities">
+        <button type="button" class="mirror-reset">重置</button>
+        <span aria-hidden="true"></span>
+        <button type="button" class="mirror-hint" aria-pressed="false">提示</button>
+      </div>`;
+    container.replaceChildren(root);
+    const bands = root.querySelectorAll('.mirror-band');
+    const buttons = root.querySelectorAll('.mirror-turn');
+    const hint = root.querySelector('.mirror-hint');
+    const guide = root.querySelector('.mirror-guide');
+    let solved = false;
+
+    function draw() {
+      const remaining = turns.map(n => (8 - n % 8) % 8);
+      const first = remaining.findIndex(n => n !== 0);
+      const isHint = hint.getAttribute('aria-pressed') === 'true';
+      bands.forEach((band, i) => {
+        band.style.transform = `rotate(${turns[i] * 45}deg)`;
+        buttons[i].classList.toggle('mirror-next', isHint && first === i);
+        buttons[i].setAttribute('aria-description', remaining[i]
+          ? `顺时针还差${numbers[remaining[i]]}格` : '已对准');
+      });
+      guide.textContent = isHint && first !== -1
+        ? `将${names[first]}再转${numbers[remaining[first]]}次，对准弯月。`
+        : '外环带动中环，中环带动内环。';
+      if (first !== -1) return;
+      solved = true;
+      root.classList.add('mirror-done');
+      root.querySelectorAll('button').forEach(button => { button.disabled = true; });
+      guide.textContent = '三星对月，井水澄明。';
+    }
+
+    function change(ring) {
+      if (solved) return;
+      if (ring === -1) {
+        start.forEach((n, i) => { turns[i] = n; });
+      } else {
+        // 保留累计角度，跨过十二点时也沿顺时针转动。
+        turns[ring]++;
+        if (ring < 2) turns[ring + 1]++;
+      }
+      draw();
+      play?.(solved ? 'reveal' : 'click');
+      onChange?.(turns.map(n => n % 8));
+      if (solved) onSolve();
+    }
+
+    root.querySelectorAll('[data-ring]').forEach(el => {
+      const i = Number(el.dataset.ring);
+      const highlight = active => bands[i].classList.toggle('mirror-lit', active);
+      el.addEventListener('click', () => change(i));
+      el.addEventListener('pointerenter', () => highlight(true));
+      el.addEventListener('pointerleave', () => highlight(false));
+      if (el === buttons[i]) {
+        el.addEventListener('focus', () => highlight(true));
+        el.addEventListener('blur', () => highlight(false));
+      }
+    });
+    root.querySelector('.mirror-reset').addEventListener('click', () => change(-1));
+    hint.addEventListener('click', () => {
+      hint.setAttribute('aria-pressed', String(hint.getAttribute('aria-pressed') !== 'true'));
+      play?.('light');
+      draw();
+    });
+    draw();
+    if (solved) onSolve();
+  };
+})();
+
+</script>
+<script>
+/* 一次行动只写入一个剧情节点和它带来的新线索。所有分支均可回溯。 */
+const Story = (() => {
+  const chapters = {
+    gate: ['初更','兰若山门'], hall: ['二更','寺中客舍'], qian: ['二更','红灯夜访'],
+    courtyard: ['三更','月下空庭'], grave: ['四更','寺北荒冢'], shadow: ['五更','长夜将明'],
+    blind: ['五更','古井重逢'], bridge: ['破晓','山道尽头']
+  };
+  const notes = {
+    stone:['山门残碑','钟铭上篇写着「孤雁先飞，越过青山」。下半截断了，或许寺里还有拓本。'],
+    thread:['红绳','从石狮口中解下的双钱结，一端绣着一个「聂」字。'],
+    page:['半幅拓本','客舍书页间的钟铭下篇写着「山巅月出，照入寒水」。'],
+    pouch:['旧革囊','燕赤霞所赠。若有东西在身后唤我，须背对着它张开囊口，切不可回头。'],
+    bond:['双钱结','小倩认出了母亲编的红绳。她将绳子一分为二，我们各执一半。'],
+    vow:['迁骨之约','小倩被妖物拘在寺中。她托我寻到白杨树上的乌鸦巢，将树下的骨坛迁往故乡。'],
+    mirror:['照影镜','从古井中取得的铜镜，能看破幻象。镜中有棵白杨，枝上一个乌巢，树下埋着白瓷坛。'],
+    bell:['四象钟','雁、山、月、水。钟声散尽，月洞门外显出一条小路，直通寺北。'],
+    urn:['白瓷坛','白杨树下，乌巢正对的地方。坛底刻着「金华聂氏小倩」。']
+  };
+  const endings = {
+    gold:{name:'一枕黄金',art:'dream',hint:'她掌心的金子，够你一生衣食无忧。',lines:[
+      '你把金锭藏进枕下，一夜梦尽了富贵荣华。',
+      '醒来时，窗外的白杨已枯了三回。你成了门上的一道影子，每逢有人借宿，便要捧出一锭金子。']},
+    leave:{name:'山外过客',art:'wayfarer',hint:'遇见一个求你相救的人，你也可以不答应。',lines:[
+      '天刚亮，你便下了山。后来你中了举，修了一座能容百人歇脚的客舍。',
+      '每逢大雨，门前总留着一盏红灯。你从不许人去吹熄它。']},
+    lost:{name:'兰若新魂',art:'haunted',hint:'荒冢与夜路，哪一声呼唤可以相信？',lines:[
+      '那个声音终于笑了。四下的树影合拢来，你再也没有走出兰若寺。',
+      '来年又有书生借宿。夜半，他听见一个男人隔窗劝他，莫信身后人。']},
+    peace:{name:'一诺千里',art:'poplars',good:true,hint:'迁骨归乡，送她一程。',lines:[
+      '你将小倩安葬在故乡的河边。填上最后一抔土时，风里有人轻轻道了声谢。',
+      '此后每年清明，坟头总有一枝新折的白杨。你去得再早，也没遇见过折枝的人。']},
+    home:{name:'人间灯火',art:'dawn',good:true,hint:'一根红绳，两个人的牵挂。',lines:[
+      '过桥时，你腕上的红绳忽然一紧。小倩提着灯追来，晨曦里，青石板上头一回有了她的影子。',
+      '「这回，我想自己选个去处。」她牵起你的手。河对岸，千家正升起炊烟。']}
+  };
+  const go = (label,to,give) => ({label,to,give});
+  const point = (x,y,label,to,mark,give,path=false) => ({x,y,label,to,mark,give,path});
+  const explore = (art,text,goal,points) => ({art,text,goal,points});
+  const talk = (art,who,text,...options) => ({art,who,text,options});
+  function read(id, items) {
+    const has = key => items.includes(key);
+    const again = go('再看看','grave');
+    const free = has('pouch') || has('mirror');
+    switch(id){
+      case 'gate': return explore('gate',
+        '你是书生宁采臣。夜雨未歇，金华城门已闭。这荒废多年的兰若寺，今夜竟点着两盏灯。',
+        '探看山门，入寺借宿',[
+          point(19,48,'残碑','stone','stone','stone'),
+          point(52,46,'入寺','hall',null,null,true),
+          point(78,56,'石狮',has('thread')?'lionDone':'lion','thread')
+        ]);
+      case 'stone': return talk('gate','山门残碑','拂去青苔，石上刻着几行钟铭。「四纹依次叩，夜雾自开。孤雁先飞，越过青山……」下半截已不知去向。',go('记下钟铭','gate'));
+      case 'lion': return talk('gate','宁采臣','石狮嘴里咬着一截红绳，绳结上绣着个「聂」字。奇怪，刚下过雨，这绳子却是干的。',go('解下红绳，留待失主','lionDone','thread'),go('留在原处','gate'));
+      case 'lionDone': return talk('gate','宁采臣','这双钱结编得真细密。母亲也曾替我编过一个，说是出门在外，系着它就记得回家。',go('回到山门','gate'));
+      case 'hall': return explore('hall','你才搁下书箧，纸窗上便映出一个女子的侧影。窗边那位客人将手指按在唇上。','探问异响，看看门外是谁',[
+        point(21,65,'旧书','page','page','page'),
+        point(40,39,'应门','visitor',null,null,true),
+        point(73,50,has('pouch')?'燕赤霞':'客人',has('pouch')?'yan2':'yan','pouch')
+      ]);
+      case 'page': return talk('hall','书中拓本','书页里夹着半幅拓本，边缘的裂口像极了山门那块断碑。末行尚能认出八字——「山巅月出，照入寒水」。',go('收起拓本','hall'));
+      case 'yan': return talk('hall','燕赤霞','在下燕赤霞。前日有两位客商宿在这里，一位枕下藏金，另一位追着人声进了林子。都没回来。',go('请教避祸之法','yan2','pouch'));
+      case 'yan2': return talk('hall','燕赤霞','这只旧革囊，借你一夜。若听见身后有人唤你，只管背向它，张开囊口。记住，千万莫回头。',go('谢过燕兄','hall'));
+      case 'visitor': return talk('qian','白衣女子','「公子赶路辛苦，这点盘缠，留着明日用吧。」\n她把一锭金子托在掌心。灯火一晃，你瞧见她腕上一圈勒痕，细得像根红线。',go('收下金锭','takeGold'),go('婉拒，问她来意','name'),...(has('thread')?[go('取出红绳，问可是她的','ribbon','bond')]:[]));
+      case 'takeGold': return talk('qian','宁采臣','这金子暖得烫手，掌心里竟传来一下一下的心跳。她别过脸去，轻声说：「放在枕下，便能做个好梦。」',go('依她所言','end:gold'),go('把金子退还给她','name'));
+      case 'ribbon': return talk('qian','白衣女子','「我把它留在山门，盼着有人拾到，肯问一问我的姓名。」\n她将红绳拆成两股，一股系回腕间，一股轻轻缠在你手上。',go('问她姓名','name'));
+      case 'name': return talk('qian','聂小倩','我叫聂小倩，十八岁便死了，葬在寺北。那妖物拘着我的骨殖，逼我拿金子害人。公子不贪这锭金，可肯再听我一句？',go('听她说下去','ask'),go('此事凶险，闭门谢客','end:leave'));
+      case 'ask': return talk('qian','聂小倩','白杨树上有个乌鸦巢，巢下就是我的坟。若能葬回乡里，我便自由了。后院的钟能散雾，井里的镜子……能叫你看清谁在说谎。',go('答应迁骨，前往后院','courtyard','vow'),go('不敢相许，天亮就走','end:leave'));
+      case 'courtyard': return explore('courtyard',has('bell')?'四声钟响，飞鸟惊起。月洞门外，薄雾间浮出一条通往寺北的路。':'月洞门外，路走不到头。你折下一枝草插在路边，再往前走十步，那枝草竟又到了脚边。',
+        has('bell')?'穿过月门，前往寺北':'叩响古钟，破除迷雾',[
+          point(25,60,'古井',has('mirror')?'glint':'@mirror','mirror'),
+          point(50,48,has('bell')?'寺北':'月门',has('bell')?'grave':'mist',null,null,true),
+          point(84,42,'古钟',has('bell')?'rung':'@bell','bell')
+        ]);
+      case 'mist': return talk('courtyard','宁采臣','我又回到了井边。那口钟上刻着四样图纹。小倩说过，要先敲响古钟，雾才会散。',go('查看古钟','@bell'),go('回到庭院','courtyard'));
+      case 'rung': return talk('courtyard','四象钟','雁越青山，月照寒水。钟声已歇，通往寺北的小径就在眼前。',go('回到庭院','courtyard'));
+      case 'glint': return talk('courtyard','照影镜','井水映出一轮明月。一面小铜镜浮上水来，镜中一闪而过的，是白杨上的乌巢，和树下的一只白瓷坛。',go('收好铜镜','courtyard'));
+      case 'grave': return explore('grave','三座坟前的碑文都被人磨去了。风过林梢，三个一模一样的声音齐声叫道：「宁公子，我在这儿。」','依小倩所言，辨认真冢',[
+        point(19,61,'松下冢',has('mirror')?'illusion':'pine'),
+        point(50,60,'杨下冢','poplar'),
+        point(78,61,'花间冢',has('mirror')?'illusion':'flowers')
+      ]);
+      case 'pine': return talk('grave','松下低语','「乌鸦早就飞散了。你瞧，松针底下有我的金子。」一只细白的手从草里探出，摊开掌心。',go('握住她的手','end:lost'),again);
+      case 'flowers': return talk('grave','花间低语','「当年我娘就爱这花，你折一朵来，我好认你。」花丛里，有什么东西悄悄缠上了你的靴子。',go('俯身折花','end:lost'),again);
+      case 'illusion': return talk('grave','照影镜','镜中哪有什么女子！几条枯藤在碑后蜿蜒，藤梢生着一张嘴，仍在一遍遍叫你的名字。',again);
+      case 'poplar': return talk('grave','宁采臣','白杨树，乌鸦巢。巢底还垂着几寸褪了色的红线。你在树下拨开浮土，果然看见一只白瓷坛。',go('捧起骨坛','danger','urn'),again);
+      case 'danger': return talk('shadow','身后的声音','黑风卷地而起，古树竟睁开了眼睛。身后传来小倩的哭声：「宁郎，回头看看我，只看一眼就好！」',
+        ...(has('pouch')?[go('背向哭声，解开革囊','bag')]:[]),
+        ...(has('mirror')?[go('举镜照向身后','reflect')]:[]),
+        go('回头寻找小倩','end:lost'),
+        ...(!free?[go('抱紧骨坛，闭目直行',has('bond')?'cord':'blind')]:[]));
+      case 'bag': return talk('shadow','宁采臣','囊口才开，狂风便倒灌进去。身后的哭声细成一线，落进囊底，变成一截干枯的树根。山下，第一声鸡啼响了。',go('带小倩离开','bridge'));
+      case 'reflect': return talk('shadow','照影镜','镜中，哭泣的女子只是一团盘根错节的树影。你迎着月光一转镜面，千万条枯藤便缩回土中，天边露出了鱼肚白。',go('带小倩离开','bridge'));
+      case 'cord': return talk('shadow','聂小倩','腕上一紧，一个极细的声音贴着手心传来。「闭着眼，跟着线走。」你数到第七步时，脚下已是桥头的青石。',go('走上石桥','bridge'));
+      case 'blind': return talk('courtyard','宁采臣','你抱紧骨坛，闭目疾行，膝头忽然撞上冰冷的井栏。追你的树根爬过了月门。井里，三重铜环正映着月光微微转动。',go('俯身转动镜环','@mirror'),go('再往林中闯一次','end:lost'));
+      case 'bridge': return talk('bridge','宁采臣',has('bond')?'快到天明了。腕上那半股红绳缓缓飘起，仿佛有人在另一头等你。':'山间的雾淡了。你想起答应小倩的事，抱着骨坛，一步一步走向山下。',
+        ...(has('bond')?[go('系紧红绳，等她同行','end:home')]:[]),go('依约安葬，送她入轮回','end:peace'));
+    }
+    throw Error('未知剧情节点 '+id);
+  }
+  return {read,chapters,notes,endings};
+})();
+
+</script>
+<script>
+/* Shared line drawings and ornaments. */
+const Art = (() => {
+  const shapes = {
+    music:'<path d="M9 17V6l11-3v11M9 9l11-3"/><ellipse cx="5.7" cy="17.8" rx="3.3" ry="2.4" transform="rotate(-22 5.7 17.8)"/><ellipse cx="16.7" cy="14.8" rx="3.3" ry="2.4" transform="rotate(-22 16.7 14.8)"/>',
+    mute:'<path d="M4 4l16 16M9 17V9m0-3 11-3v11M12 8l8-2"/><ellipse cx="5.7" cy="17.8" rx="3.3" ry="2.4" transform="rotate(-22 5.7 17.8)"/>',
+    expand:'<path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/>',
+    shrink:'<path d="M8 3v6H2m20 0h-6V3M2 15h6v6m8 0v-6h6"/>',
+    settings:'<path d="m10 2-.5 2.1-2.2 1.3-2.1-.6-2 3.5 1.6 1.6v3.8l-1.6 1.7 2 3.6 2.2-.6 2 1.3.6 2.3h4l.6-2.3 2-1.3 2.2.6 2-3.6-1.5-1.7V10l1.5-1.7-2-3.5-2.1.6-2.2-1.3L14 2z"/><circle cx="12" cy="12" r="3.5"/>',
+    book:'<path d="M2 4q5-1 10 2 5-3 10-2v15q-5-1-10 2-5-3-10-2V4zm10 2v15M5 8l4 1m6 0 4-1m-4 4 4-1m-14 0 4 1"/>',
+    close:'<path d="M5 5l14 14M19 5 5 19"/>',
+    home:'<path d="M2 10q6-2 10-8 4 6 10 8l-4-1v11H6V9zM3 13h18m-11 7v-4h4v4"/>',
+    next:'<path d="m9 5 7 7-7 7"/>',
+    play:'<path d="M6 4v16l13-8z" fill="currentColor"/>',
+    pause:'<path d="M8 5v14m8-14v14" stroke-width="3.8"/>',
+    back:'<path d="m14 5-7 7 7 7"/>',
+    undo:'<path d="M4 11a8 8 0 1 1 2 7M4 5v6h6M12 7v5l3 2"/>',
+    check:'<path d="m4 13 5 5L20 6"/>',
+    lock:'<rect x="5" y="10" width="14" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>',
+    lantern:'<path d="M8 3h8M8 17h8M12 1v2m0 14v5M9 19v2m6-2v2M9 3C1 5 1 15 9 17M15 3c8 2 8 12 0 14M10 3Q6 10 10 17M14 3q4 7 0 14"/>',
+    moon:'<path d="M18.7 16A8 8 0 0 1 9 4a8.5 8.5 0 1 0 9.7 12Z"/><path d="m16 3 .8 3.2L20 7l-3.2.8L16 11l-.8-3.2L12 7l3.2-.8Z"/>',
+    mountain:'<path d="m1 18 8-13 4 7 3-4 7 10H1Zm8-13 1 7 2-2m1 2-3 6m6-10 1 7 2-2M4 21h14"/>',
+    bird:'<path d="m2 7 7 3 4 4 2-6 7-4-5 6-1 7-5 1 1-2-5-5Z"/><path d="m3 16 3 1 2 3 1-4 1-1"/>',
+    water:'<path d="M1 8q4-4 10 0t12 0M1 13q4-4 10 0t12 0M1 18q4-4 10 0t12 0"/>',
+    pin:'<path d="m12 1 10 11-10 11L2 12 12 1Zm0 6 4 5-4 5-4-5 4-5Z"/>',
+  };
+  const icon = k => '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">'+shapes[k]+'</svg>';
+  const wing = `<svg class="wing" viewBox="0 0 120 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round">
+    <path d="M0 13 85 12 91 13 85 14Z" fill="currentColor" stroke="none"/>
+    <path d="m42 13 6-3 6 3-6 3Zm42 0c5 0 13-2 17-7-2 5-5 6-8 7 3 1 6 2 8 7-4-5-12-7-17-7ZM95 13q8 0 13-7 5 7 12 7-7 0-12 7-5-7-13-7Z"/>
+    <path d="m105 13 3-3 3 3-3 3Z" fill="currentColor"/>
+    <path d="M72 13q12-2 18-7M72 13q12 2 18 7" opacity=".7"/>
+  </svg>`;
+  const decorated = label => wing + '<span>'+label+'</span>' + wing;
+  return {icon,decorated};
+})();
+
+</script>
+<script>
+/* Painted eyelids are hinged on the line between the corners of each eye.
+   A blink lasts about a fifth of a second. Do not distort the face texture. */
+const Portrait=(()=>{
+  const {sin,cos,PI,pow}=Math;
+  const faces={
+    // inner contour ends, iris highlight, ambient skin in shadow and light
+    qian:[
+      [919,310,970,304,950,298,'#68463a','#a58170'],
+      [1020,287,1075,261,1044,269,'#714539','#a07a68']
+    ],
+    title:[
+      [1140,295,1158,295,1153,293,'#5f392f','#926959'],
+      [1177,282,1208,261,1193,269,'#50392e','#795849']
+    ],
+    confession:[
+      [820,269,855,272,842,261,'#554749','#867477'],
+      [903,275,969,280,933,265,'#5b4043','#997376']
+    ],
+    yan:[
+      [993,317,1041,333,1018,319,'#392310','#785331'],
+      [1102,339,1163,333,1136,330,'#432715','#755134']
+    ],
+    ning:[
+      [758,280,817,282,793,272,'#493020','#8d6244'],
+      [873,281,914,276,900,270,'#492a1c','#905e46']
+    ]
+  };
+  const hair={
+    qian:[[945,100,830,166,915,297,871,374],[903,139,785,261,896,211,791,338],[1092,168,1087,334,1158,289,1116,437],[1172,214,1233,386,1346,410,1519,387]],
+    title:[[1133,181,1072,218,1120,346,1076,386],[1202,165,1182,306,1290,285,1258,391],[1355,193,1496,329,1544,103,1710,259]],
+    confession:[[902,86,820,180,828,284,693,337],[998,118,1060,163,936,366,923,434],[1046,226,1036,322,942,408,995,520],[1214,421,1490,681,1388,381,1625,610]],
+    yan:[[1136,146,1218,201,1164,322,1231,374],[1014,156,901,333,984,274,887,488]],
+    ning:[[792,99,674,169,768,359,656,399],[869,93,950,164,984,259,956,328],[650,134,528,308,391,258,352,408]],
+    approach:[[840,475,816,516,784,483,757,523]]
+  };
+  function blink(g,eye,f,i,woman,glow,t) {
+    const [x,y,b,c,hx,hy,deep,skin]=eye;
+    if(f<.035){
+      glow(g,hx,hy,2.2,'#fff0cf',.23+.18*sin(t*3));
+      return;
+    }
+    g.save();g.translate(x,y);g.rotate(Math.atan2(c-y,b-x));
+    const length=Math.hypot(c-y,b-x);
+    g.scale(length/56,Math.max(.52,Math.min(1.23,length/56)));
+    const upper=woman?-23:-17,lower=woman?16:9;
+    const curve=upper+(lower-upper)*f;
+    const grad=g.createLinearGradient(0,-21,0,11);
+    grad.addColorStop(0,skin+'08');grad.addColorStop(.28,deep+'c0');
+    grad.addColorStop(.55,skin);grad.addColorStop(.99,deep);
+    g.globalAlpha=Math.min(1,f*4);
+    g.fillStyle=grad;
+    g.beginPath();g.moveTo(-2,0);
+    g.bezierCurveTo(6,-24,48,-25,58,0);
+    g.quadraticCurveTo(28,curve+2,-2,0);g.fill();
+    g.lineWidth=2.8;g.lineCap='round';g.strokeStyle=woman?'#311d19':'#241710';
+    g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(28,curve,56,0);g.stroke();
+    if(woman){
+      g.lineWidth=1.05;
+      for(let k=0;k<9;k++){
+        const u=i?1-k/17:k/17;
+        const a=56*u,dy=2*curve*u*(1-u);
+        g.beginPath();g.moveTo(a,dy);
+        g.quadraticCurveTo(a+(i?4:-4),dy+2,a+(i?7:-7),dy+f*4.8-.5);g.stroke();
+      }
+    }
+    g.restore();
+  }
+  function strands(g,key,t){
+    const paths=hair[key];if(!paths)return;
+    g.save();g.lineCap='round';
+    paths.forEach(([x,y,a,b,c,d,e,h],i)=>{
+      const k=key==='ning'?1.8:1;
+      const wave=sin(t*1.9*k+i*1.7)*.7+.3*cos(t*3.8*k+i*.75);
+      for(let j=0;j<4;j++){
+        g.beginPath();g.moveTo(x+j*2,y);
+        g.bezierCurveTo(a+4*wave+j*4,b+2*j,c+25*wave+j*7,d+9*sin(t*1.7*k+i+j*.6),e+32*sin(t*1.6*k-.5+j*.18+i)+5*j,h+cos(t*2.1*k+j*.38)*17+j*3);
+        g.lineWidth=j===1?1.16:.74;
+        g.strokeStyle=j===2?'#dce9e562':'#11151a94';g.stroke();
+      }
+    });
+    g.restore();
+  }
+  function silk(g,key,t) {
+    const config={qian:[1137,124,411,132],title:[1311,190,429,21],confession:[1208,219,559,111],grave:[994,361,161,83],approach:[837,487,-102,21],ning:[602,131,-643,266]};
+    const v=config[key];if(!v)return;
+    const [x,y,w,h]=v;
+    const black=w<0;
+    const speed=key==='ning'?4:2.8;
+    g.save();g.translate(x,y);
+    const point=(p,side)=>{
+      const phase=t*speed-7*p;
+      const width=(.8+.72*sin(phase*.9))*(1-.71*p);
+      const spread=Math.min(1,Math.abs(w)/350);
+      const dy=sin(phase)*38+sin(t*1.63-p*4)*37;
+      return [p*w+13*p*sin(phase),p*h+dy*p*spread+side*(black?6:4)*width];
+    };
+    g.beginPath();g.moveTo(0,0);
+    for(let i=0;i<=42;i++)g.lineTo(...point(i/42,-1));
+    for(let i=42;i>=0;i--)g.lineTo(...point(i/42,1));
+    const grad=g.createLinearGradient(0,0,w,h);
+    grad.addColorStop(0,black?'#16222b61':'#7915158f');
+    grad.addColorStop(.43,black?'#0f1821e6':'#bc2721bd');
+    grad.addColorStop(1,black?'#2233412a':'#cd4a3436');
+    g.fillStyle=grad;g.fill();
+    g.strokeStyle=black?'#bccfd82b':'#f071524e';g.lineWidth=.79;g.stroke();g.restore();
+  }
+  function draw(g,key,t,glow){
+    if(faces[key]){
+      const u=t%9.8;
+      const blinkAt=u<3?1.84:u<6?4.96:8.32;
+      const distance=u-blinkAt;
+      const f=distance<0?Math.max(0,1+distance/.085):Math.max(0,1-distance/.16);
+      faces[key].forEach((eye,i)=>blink(g,eye,Math.min(1,f*1.28),i,key!=='yan'&&key!=='ning',glow,t));
+      if(key==='confession'){
+        const p=(t%6.5)/6.5,drop=Math.max(0,p-.19)/.81;
+        const x=944-36*drop*drop,y=313+125*drop**2;
+        glow(g,x,y,4,'#fffbf6',.83*(1-p),1.65);
+        if(p>.19){
+          g.save();g.globalAlpha=(1-p)*.33;g.strokeStyle='#b1cdd6';g.lineWidth=1.25;g.beginPath();
+          g.moveTo(944,313);g.quadraticCurveTo(944,311+(y-313)*.42,x,y);g.stroke();g.restore();
+        }
+      }
+    }
+    strands(g,key,t);silk(g,key,t);
+  }
+  return {draw};
+})();
+
+</script>
+<script>
+/* All coordinates are in the painting's space. The film and the game use the
+   same deterministic clock, so dust, water and breathing light survive cuts. */
+const InkMotion = (() => {
+  const {sin,cos,PI,abs,exp,max,min,pow}=Math, tau=PI*2;
+  const fract=x=>x-Math.floor(x);
+  const hash=i=>fract(sin(i*12.9898+71.71)*43758.5453123);
+  const clamp=x=>max(0,min(1,x));
+  function smooth(x){x=clamp(x);return x*x*(3-2*x);}
+  const motes=Array.from({length:320},(_,i)=>[hash(i),hash(767+i),hash(i+1721),hash(7777+i)]);
+  function glow(g,x,y,r,color,strength,stretch=1) {
+    if(strength<=0)return;
+    const a=g.globalAlpha;
+    g.save();
+    g.globalAlpha=a*clamp(strength);
+    g.translate(x,y);g.scale(1,stretch);
+    const grad=g.createRadialGradient(0,0,0,0,0,r);
+    grad.addColorStop(0,color);grad.addColorStop(.26,color+'88');
+    grad.addColorStop(.65,color+'1d');grad.addColorStop(1,color+'00');
+    g.fillStyle=grad;g.fillRect(-r,-r,2*r,2*r);g.restore();
+  }
+  const lamps={
+    title:[[960,673,163],[816,383,27],[909,403,20]],
+    approach:[[891,660,90],[1130,290,40],[1241,285,36],[1185,480,36]],
+    footfall:[[357,205,79],[521,206,58],[504,661,77],[745,658,75]],
+    gate:[[706,338,95],[1055,338,95],[810,550,39],[959,550,39]],
+    'gate-tall':[[363,743,90],[586,743,90]],
+    hall:[[171,484,223],[637,295,209]],
+    'hall-tall':[[110,814,176],[432,711,157]],
+    yan:[[101,417,317]],ribbon:[[313,227,219],[856,516,98]],
+    qian:[[302,287,211],[836,561,78]],
+    courtyard:[[41,375,85],[202,423,36]],'courtyard-tall':[[35,691,71],[151,754,47]],
+    bridge:[[1344,687,120],[558,416,42]],
+    dawn:[[1396,506,97],[1240,172,355],[642,598,111]],
+    shadow:[[1135,295,77],[1165,284,80],[931,634,290]],
+    ning:[[1519,477,480],[1021,260,263]],
+    dream:[[1639,323,164],[1204,574,99],[1314,201,259]],
+    wayfarer:[[1160,388,155],[1436,419,94],[1595,427,94],[1180,839,90]],
+    haunted:[[1508,357,117],[814,390,42]],
+    vortex:[[1265,261,61],[1291,250,61],[122,419,82],[210,452,51]],
+    threadway:[[1014,311,47],[1151,294,36],[1227,294,33],[1256,216,137]]
+  };
+  function flicker(g,key,t) {
+    const warm=lamps[key]||[];
+    g.save();g.globalCompositeOperation='screen';
+    warm.forEach(([x,y,r],i)=>{
+      const red=key==='shadow'||key==='ning';
+      const s=t+2.13*i;
+      const a=.48+.24*sin(4.8*s)+.12*sin(s*13.4)+.09*sin(2.9*s+.55)+.06*sin(20*s);
+      glow(g,x,y,r*(1+a*.4),red?'#ff270c':'#ff6b23',.13+.36*a);
+      glow(g,x+sin(9*s)*3,y-6,r*.37,red?'#ff6542':'#ffba42',.12+.27*a);
+      if(key==='shadow'&&i<2)glow(g,x,y,8,'#ffedc2',a*.94);
+    });
+    if(key==='qian'||key==='ribbon'||key==='confession'||key==='dream'){
+      const [x,y]=key==='qian'?[800,538]:key==='ribbon'?[844,563]:key==='dream'?[1264,568]:[944,313];
+      const a=pow(.5+.5*sin(t*2.21),7);
+      glow(g,x,y,18,'#ffdc9a',a);
+      glow(g,x,y,65,'#fff0ca',.58*a,.026);
+      glow(g,x,y,27,'#fffefa',.72*a,.053);
+      glow(g,x,y,1.8,'#ffffff',a,10);
+    }
+    if(key==='hall'||key==='hall-tall'){
+      const [x,y]=key==='hall'?[169,505]:[110,825];
+      g.translate(x,y);g.scale(.9+.13*cos(t*12),.88+.15*sin(t*11.8));
+      g.beginPath();g.moveTo(0,3);g.bezierCurveTo(-15,2,-6,-18,6*sin(8*t),-37);
+      g.bezierCurveTo(3,-16,14,3,0,3);g.fillStyle='#ffde888a';g.fill();
+    }
+    g.restore();
+  }
+
+  // A periodic fractal density field avoids the mechanical look of sliding bands.
+  let cloud;
+  function fogMap(){
+    if(cloud)return cloud;
+    const c=document.createElement('canvas');c.width=512;c.height=128;
+    const z=c.getContext('2d'),img=z.createImageData(c.width,c.height);
+    function field(x,y,f){
+      x=x*f;y=y*f*.63;
+      const u=smooth(fract(x)),v=smooth(fract(y)),i=Math.floor(x),j=Math.floor(y);
+      const v0=(i,j)=>hash((i%f)+j*691+f*71);
+      return (v0(i,j)*(1-u)+v0(i+1,j)*u)*(1-v)+(v0(i,j+1)*(1-u)+v0(i+1,j+1)*u)*v;
+    }
+    for(let x=0;x<512;x++)for(let y=0;y<128;y++){
+      let d=0,a=1;
+      for(let n=4;n<=256;n*=2){d+=field(x/512,y/128,n)*a;a*=.58;}
+      const p=(y*512+x)*4;
+      img.data[p]=176;img.data[p+1]=216;img.data[p+2]=215;
+      img.data[p+3]=Math.round(240*pow(clamp(d-.65),1.8)*pow(sin(PI*y/128),2.2));
+    }
+    z.putImageData(img,0,0);cloud=c;return c;
+  }
+  const mistRows={
+    gate:[[.49,.26,.48],[.81,.32,.31]],'gate-tall':[[.48,.18,.51],[.71,.17,.37]],
+    approach:[[.38,.29,.55],[.57,.39,.31],[.87,.25,.31]],footfall:[[.36,.24,.21]],
+    courtyard:[[.47,.27,.53],[.63,.29,.47]],'courtyard-tall':[[.48,.2,.44],[.58,.16,.4]],
+    grave:[[.46,.27,.44],[.66,.34,.62],[.86,.24,.55]],
+    'grave-tall':[[.4,.31,.36],[.58,.2,.53],[.7,.26,.35]],
+    title:[[.24,.27,.26],[.68,.39,.27]],qian:[[.47,.22,.23]],
+    shadow:[[.55,.5,.19],[.8,.39,.36]],bridge:[[.39,.32,.32],[.6,.23,.5]],
+    dawn:[[.52,.35,.42],[.69,.2,.29]],confession:[[.56,.26,.34]],
+    ning:[[.47,.3,.14]],ribbon:[[.48,.24,.13]],
+    haunted:[[.56,.35,.21],[.77,.26,.54],[.9,.26,.44]],
+    dream:[[.54,.29,.17]],wayfarer:[[.48,.28,.43],[.77,.21,.26]],
+    poplars:[[.37,.16,.18],[.53,.23,.19]],threadway:[[.39,.23,.29],[.60,.29,.15]]
+  };
+  function mist(g,key,t,w,h) {
+    const rows=mistRows[key];if(!rows)return;
+    g.save();
+    if(['title','qian','confession','ning','ribbon'].includes(key)){
+      g.beginPath();g.ellipse(w*.01,h*.48,w*.4,h*.61,0,0,tau);g.clip();
+    }
+    rows.forEach(([b,d,alpha],i)=>{
+      const l=w*(1.05+.26*i),ax=fract(.15+i*.33+t*(i%2?-1:1)*.029*(key==='shadow'?2.6:1));
+      const x=-ax*l,y=h*(b-.5*d+.028*sin(t*.74+i*2));
+      g.globalAlpha=alpha*(.78+.22*sin(.91*t+i));
+      g.drawImage(fogMap(),x,y,l,h*d);g.drawImage(cloud,x+l-.5,y,l,h*d);
+    });
+    g.restore();
+  }
+  function ripple(g,x,y,r,phase,flat=0.24,fade=1) {
+    if(phase>=1||phase<0)return;
+    g.save();g.translate(x,y);g.scale(1,flat);
+    g.globalAlpha=(1-phase)*fade;
+    for(let m=0;m<3;m++){
+      const d=phase-m*.1;if(d<=0)break;
+      const rad=1+Math.sqrt(d)*r;
+      g.strokeStyle=m===0?'#d1efeea8':'#b0dfeb75';g.lineWidth=(1.5-d)*max(1,r/87);
+      g.beginPath();g.arc(0,0,rad,0,tau);g.stroke();
+      g.strokeStyle='#122934ba';g.beginPath();g.arc(0,0,rad+2,.45,2.8);g.stroke();
+    }
+    g.restore();
+  }
+  function rain(g,key,t,w,h){
+    const foot=key==='footfall',distant=key==='approach';
+    const n=foot?178:distant||key==='wayfarer'?255:100;
+    g.save();
+    g.strokeStyle='#d4ebed';
+    for(let i=0;i<n;i++){
+      const [u,v,z,a]=motes[i];
+      const k=.45+z*.9;
+      const y=fract(v+t*(.71+k*.46))*(h+70)-35;
+      const x=fract(u-t*.165*k)*(w+130)-75;
+      const dy=(23+z*20)*k;
+      if(foot&&x>w*.52&&y<.66*h)continue;
+      g.globalAlpha=(.052+a*.17)*(foot?1.04:.73);
+      g.lineWidth=.37+z*1.13;
+      g.beginPath();g.moveTo(x,y);g.lineTo(x-.201*dy,y+dy);g.stroke();
+    }
+    g.restore();
+    for(let j=0;j<(foot?22:13);j++){
+      const [u,v,z,a]=motes[80+j];
+      const phase=fract(t*(.44+.55*a)+z);
+      ripple(g,w*(foot?.18+u*.46:.16+.62*u),h*(foot?.57+v*.4:.78+v*.24),10+z*(foot?59:28),phase,.24,foot?.72:.48);
+    }
+    if(foot){
+      for(const [x,y,end,dt] of [[573,309,646,.21],[797,412,724,1.33]]){
+        const p=fract((t+dt)/2.44)*2.44;
+        if(p<.48){
+          const ay=y+(end-y)*(p/.48)**2;
+          glow(g,x,ay,6,'#cff4fc',.91,1.65);
+          g.fillStyle='#e5f7ff';g.beginPath();g.ellipse(x,ay,2.4,4+p*5,0,0,tau);g.fill();
+        }
+        ripple(g,x,end,181,(p-.48)/1.65,.285,.93);
+        if(p>.48&&p<.78){
+          const s=(p-.48)/.3;
+          for(let i=0;i<7;i++){
+            const [u,v]=motes[i];
+            glow(g,x+(u-.5)*79*s,end-(12+v*26)*sin(PI*s),4,'#f4fcff',(1-s)*.97);
+          }
+        }
+      }
+    }
+  }
+  function water(g,key,t,w,h){
+    if(key==='mirrorlight'){
+      for(let k=0;k<4;k++){
+        const p=fract(t*.36+k*.25);
+        ripple(g,836,468,773,p,.83,.61);
+      }
+      glow(g,749+sin(t*1.4)*142,500+cos(t*1.4)*169,277,'#80dedb',.13);
+      return;
+    }
+    if(key.startsWith('courtyard')){
+      const tall=w<h;
+      for(let j=0;j<18;j++){
+        const [u,v,z]=motes[j];
+        ripple(g,w*(.29+u*.4),h*((tall?.59:.65)+v*.28),22+36*z,fract(t*(.3+u*.49)+z),.21,.65);
+      }
+      // Wisps rise independently through the well mouth.
+      const x=w*(tall?.20:.25),y=h*(tall?.54:.639);
+      g.save();
+      for(let j=0;j<16;j++){
+        const [u,v,z]=motes[j+33];
+        const a=fract(t*(.18+.14*z)+v);
+        g.globalAlpha=sin(a*PI)*.125;
+        g.drawImage(fogMap(),x+123*(u-.5)+sin(t+v*4)*31-112,y-175*a-50,218,100);
+      }
+      g.restore();
+    }
+    if(key==='poplars'){
+      g.save();g.globalCompositeOperation='screen';
+      glow(g,1096,265,264,'#ffdea0',.19+.13*sin(.98*t),.65);
+      for(let i=0;i<86;i++){
+        const [u,v,z,k]=motes[i];
+        g.globalAlpha=pow(.5+.5*sin(5*t+z*16),3)*k*.79;
+        g.fillStyle='#ffde9b';
+        g.fillRect(1095+(u-.5)*(55+v*51)+sin(2.5*t+k*5)*4,437+v*119+sin(t+z*20)*2,3+z*17,1+z*.63);
+      }
+      g.restore();
+    }
+    if(key==='dawn'||key==='bridge'||key==='confession'){
+      const sunrise=key==='dawn';
+      g.save();
+      for(let i=0;i<117;i++){
+        const [u,v,z,k]=motes[i];
+        const x=key==='confession'?.22+(.5-u)*.29:sunrise?.64+(.5-u)*.65:.43+(.5-u)*.35;
+        const y=key==='confession'?.67+v*.22:sunrise?.75+v*.23:.5+v*.17;
+        g.globalAlpha=pow(max(0,sin(5*t+z*16)),3)*k*.78;
+        g.fillStyle=sunrise?'#ffe19f':'#cbebf2';
+        g.fillRect(x*w+sin(2.5*t+k*5)*5,y*h+3*sin(t*2.17+9*v),2+v*17,1+z*.83);
+      }
+      g.restore();
+    }
+  }
+  function bird(g,x,y,size,beat,heading,opacity){
+    g.save();g.translate(x,y);g.rotate(heading);g.scale(size,size);
+    g.globalAlpha=opacity;g.fillStyle='#081119';
+    const k=sin(beat),bend=sin(beat-.85);
+    g.beginPath();
+    g.moveTo(-5,0);g.quadraticCurveTo(1,-2,4,-1);g.lineTo(6,.3);g.lineTo(3,.6);
+    g.quadraticCurveTo(0,2,-4,.65);g.lineTo(-7,1);g.lineTo(-5,0);g.fill();
+    for(const n of [-1,1]){
+      g.beginPath();g.moveTo(1,-.4);
+      g.quadraticCurveTo(1+n*4,-1+n*2+k*6,-4+n*6,n*3+bend*11);
+      g.quadraticCurveTo(-1+n*2,n*1.8+k*4,-3,.7);g.fill();
+    }
+    g.restore();
+  }
+  function flock(g,key,t,w,h){
+    const crows=key.startsWith('grave'),dawn=key==='bridge'||key==='dawn'||key==='poplars';
+    if(!crows&&!dawn&&key!=='approach')return;
+    const clock=fract(t/(crows?10.5:14))*(crows?10.5:14);
+    for(let i=0;i<9;i++){
+      const [u,v,z]=motes[i];
+      const p=clock-i*.137;
+      if(p<=0)continue;
+      const x=crows?w*(.56+p*(.084+.07*z)):(-.07+p*.121)*w;
+      const y=crows?h*((w<h?.37:.18)-p*(.051+u*.041)+.033*sin(p*3+u*1.23)):h*(.15+.071*v+.052*sin(p*.72+v));
+      bird(g,x,y,(crows?1.24:1)*(.5+v*.83),i+14*p,-.2+.21*cos(p*4+v),smooth(5*p)*.85);
+    }
+  }
+  const leaf=new Path2D('M0 4L-9 6 -7 3 -16 -1 -10 -2 -12 -7 -4 -4 -5 -10 -2 -8 0 -17 3 -8 6 -10 4 -3 11 -7 10 -2 16 -1 7 3 9 6Z');
+  function air(g,key,t,w,h,intensity=1){
+    const fire=key==='shadow'||key==='ning';
+    const inside=key==='hall'||key==='yan'||key==='doors'||key==='dream'||key==='vortex'||key==='banish';
+    const afloat=key==='bridge'||key==='dawn'||key==='grave'||key==='poplars';
+    const strength=fire?2.3:inside?.5:1;
+    g.save();
+    for(let i=0;i<(fire?154:50)*intensity;i++){
+      const [u,v,z,k]=motes[i];
+      const x=fract(u-t*(.007+z*.018)*strength)*(w+50)-25+12*cos(t+v*12);
+      const y=fract(v-t*(.007+.014*z)*(fire?5:1))*(h+50)-25+13*sin(t*1.1+u*16);
+      const a=.48+.46*sin(t*(.7+z*2)+8*k);
+      const r=.67+z*1.53;
+      g.globalAlpha=a*.21;g.fillStyle=fire?'#f84716':'#ffc55a';
+      g.beginPath();g.arc(x,y,r*2.7,0,tau);g.fill();
+      g.globalAlpha=a;g.fillStyle=fire?'#ff9d38':'#ffe6a3';
+      g.beginPath();g.ellipse(x,y,fire?r*2.55:r,r,-.44,0,tau);g.fill();
+    }
+    if(!inside&&key!=='mirrorlight'&&key!=='ribbon'&&key!=='footfall'){
+      const n=(fire?48:key==='title'?10:15)*intensity;
+      for(let i=0;i<n;i++){
+        const [u,v,z,phase]=motes[173+i];
+        const speed=fire?4.1:1;
+        const x=(fract(u-t*(.036+.044*z)*speed)*1.18-.09)*w;
+        const y=(fract(v+t*(.031+z*.033)*(fire?-.7:1))*1.3-.15)*h+28*cos(t*1.7+z*11);
+        const s=.35+z*z*1.05;
+        g.save();g.translate(x,y);g.rotate(t*(.7+z*1.9)+phase*7);
+        g.scale(s,s*(.12+.77*cos(t*2+u*9)));
+        g.globalAlpha=.3+.5*v;
+        g.fillStyle=afloat?'#ffe4b8':v>.55?'#bd3721':'#902317';
+        if(afloat){g.beginPath();g.ellipse(0,0,4,11,.79,0,tau);g.fill();}
+        else{
+          g.fill(leaf);g.strokeStyle='#e16e42';g.beginPath();g.moveTo(-4,14);g.quadraticCurveTo(0,9,0,-8);g.stroke();
+        }
+        g.restore();
+      }
+    }
+    g.restore();
+  }
+  function epilogue(g,key,t){
+    if(key==='haunted'){
+      g.save();g.globalCompositeOperation='screen';
+      glow(g,1245,422,194,'#8de9ff',.09+.06*sin(t*1.65),1.63);
+      glow(g,1334,363,50,'#baedff',.16+.13*cos(t*1.65));
+      for(let i=0;i<32;i++){
+        const [u,v,z,k]=motes[50+i];
+        const p=fract(t*(.23+.18*u)+z);
+        const x=1224-300*p+62*sin(2*p+6*u),y=625+167*v-267*p*p+30*cos(t+k*5);
+        glow(g,x,y,4+6*k,'#b8f1ff',sin(p*PI)*.58);
+      }
+      g.restore();
+    }
+    if(key==='dream'){
+      // A few tumbling cash coins catch the lantern's light.
+      for(let i=0;i<8;i++){
+        const [u,v,z,k]=motes[i+24];
+        const p=fract(t*(.16+.17*u)+k),a=p*11+v*6;
+        const r=7+z*12;
+        g.save();g.translate(800+u*820+sin(a*.62)*52,1010*p*p-40);
+        g.globalAlpha=.83*sin(p*PI);
+        g.rotate(a*.42);g.scale(r,r*(.12+.88*abs(cos(a*2))));
+        const shine=g.createLinearGradient(-1,0,1,1);
+        shine.addColorStop(0,'#7d5028');shine.addColorStop(.44,'#e4bc6f');
+        shine.addColorStop(1,'#643813');
+        g.fillStyle=shine;
+        g.beginPath();g.arc(0,0,1,0,tau);g.rect(-.29,-.29,.58,.58);g.fill('evenodd');
+        g.strokeStyle='#563418';g.lineWidth=.11;
+        g.beginPath();g.arc(0,0,.82,0,tau);g.stroke();g.restore();
+      }
+    }
+  }
+  // Motion follows the red silk knot, then the actual bends in the path.
+  const strand=[
+    [585,611,687,546,771,708,935,602],
+    [935,602,1027,526,1049,526,1156,514],
+    [1156,514,1272,507,1283,470,1194,448],
+    [1194,448,1099,424,1132,402,1223,388],
+    [1223,388,1307,375,1300,355,1228,344],
+    [1228,344,1176,336,1167,332,1213,322]
+  ];
+  function threadPoint(s){
+    const d=(1-pow(1-clamp(s),1.28))*strand.length;
+    const k=min(strand.length-1,Math.floor(d));
+    const [x,y,b,c,e,f,h,i]=strand[k];
+    const p=d-k,q=1-p;
+    return [x*q**3+3*p*q*q*b+3*p*p*q*e+p**3*h,y*q**3+3*p*q*q*c+3*p*p*q*f+p**3*i];
+  }
+  function thread(g,t){
+    const pos=fract(t/4.28);
+    const p=(pos-.05)/.74;
+    g.save();
+    g.globalCompositeOperation='screen';
+    glow(g,586,610,111,'#ff3520',.3+.26*cos(t*7));
+    for(let i=0;i<38;i++){
+      const k=p-i*.0042;if(k<0||k>1)continue;
+      const [x,y]=threadPoint(k);
+      const r=1-k*.63;
+      glow(g,x,y,(i===0?69:21)*r,'#ff4515',1-i/38);
+      glow(g,x,y,12*r,'#ffde87',1-i/38);
+      if(i===0)glow(g,x,y,7*r,'#fffdda',1);
+    }
+    for(let i=0;i<87;i++){
+      const [a,b,c,z]=motes[i];
+      const f=(p-a)*2.48;
+      if(f<0||f>1)continue;
+      const [x,y]=threadPoint(a);
+      glow(g,x+f*(b-.5)*98,y-74*f*(.65+z),3+6*c,'#ffc06a',sin(f*PI));
+    }
+    glow(g,1187,306,178,'#ffdd99',.61*exp(-((pos-.82)**2)*112));
+    g.restore();
+  }
+  // Falling ash and leaves converge just behind the near lip of the pouch.
+  function vortex(g,t,dramatic){
+    g.save();
+    const pull=dramatic?1+smooth((t-1)/2.12):.66;
+    const time=dramatic?t+.52*max(t-1,0)**2:t*.66;
+    for(let i=0;i<196;i++){
+      const [a,b,c,z]=motes[i];
+      const p=fract(time*(.32+.31*c)+a);
+      const angle=tau*(z+(.62+.59*b)*p);
+      const r=(1-p)**.77*(222+831*b);
+      const x=822+r*cos(angle),y=526-(1-p)*691+r*sin(angle)*.35;
+      const s=(1-.68*p)*(.69+1.2*z);
+      const alpha=smooth(p*6)*smooth((1-p)*8);
+      if(i%6===0){
+        g.save();g.translate(x,y);g.rotate(angle*3.2+7*b);
+        g.scale(s*.9,s*cos(angle*1.4));g.globalAlpha=alpha*.86;
+        g.fillStyle=c<.34?'#370b0b':c<.75?'#891d13':'#d03218';g.fill(leaf);g.restore();
+      }else{
+        g.strokeStyle=b>.55?'#fb6c31':'#070a12';
+        g.lineWidth=.52+1.4*z;
+        g.globalAlpha=.61*alpha;
+        g.beginPath();g.moveTo(x,y);
+        g.lineTo(x+sin(angle)*r*.053*pull,y-(19+cos(angle)*r*.017)*pull);
+        g.stroke();
+      }
+    }
+    g.globalAlpha=1;
+    glow(g,822,514,149,'#ff370f',.2+.13*sin(10*t),.28);
+    if(dramatic)glow(g,822,514,397,'#ffc680',.69*exp(-105*(t-2.81)**2),.62);
+    g.restore();
+  }
+  function silver(g,t,params){
+    const sky=params.reflection;
+    const sweep=params.shot?smooth((t-.72)/1.64):1;
+    g.save();
+    g.translate(830,336);
+    g.save();
+    g.beginPath();g.ellipse(0,0,292,281,0,0,tau);g.clip();
+    glow(g,62,-10,119,'#fa1c0a',.24+.19*cos(7*t));
+    if(sky?.naturalWidth&&sweep>0){
+      g.save();g.rotate(-.32);
+      g.beginPath();g.rect(-340,-345,664*sweep,690);g.clip();
+      g.rotate(.32);
+      g.drawImage(sky,741+14*sin(t*.68),66,856,833,-309,-301,620,605);
+      g.fillStyle='#8eeaff25';g.fillRect(-310,-310,620,620);g.restore();
+    }
+    const x=-340+664*sweep;
+    if(sweep>0&&sweep<1){
+      g.save();g.rotate(-.32);g.globalCompositeOperation='screen';
+      glow(g,x,0,133,'#93faff',.94,6.5);
+      glow(g,x,0,18,'#e0ffff',.93,37);g.restore();
+    }
+    g.restore();
+    g.globalCompositeOperation='screen';
+    const hit=exp(-((t-1.63)**2)*11);
+    if(params.shot)glow(g,0,0,788,'#b8ffff',.57*hit);
+    for(let i=0;i<109;i++){
+      const [u,v,z,k]=motes[i];
+      const theta=t*(.64+.61*k)+tau*u;
+      const r=315+z*19+sin(theta*4+4*v)*12;
+      const px=r*cos(theta),py=r*.96*sin(theta);
+      const a=(.57+.41*sin(3*t+22*v))*(.86+.14*cos(theta));
+      glow(g,px,py,2+z*8,'#bffaff',a);
+      if(i%33===0)glow(g,px,py,69,'#9fffff',.76*a);
+    }
+    g.restore();
+  }
+  function paint(g,art,t,portrait,params={}){
+    const key=art+(portrait?'-tall':''),w=portrait?941:1672,h=portrait?1672:941;
+    mist(g,key,t,w,h);flock(g,key,t,w,h);
+    water(g,key,t,w,h);
+    if(['gate','approach','footfall','wayfarer'].includes(art))rain(g,key,t,w,h);
+    flicker(g,key,t);
+    if(key==='threadway')thread(g,t);
+    if(key==='vortex')vortex(g,t,params.shot);
+    if(key==='banish')silver(g,t,params);
+    epilogue(g,key,t);
+    if(!portrait)Portrait.draw(g,art,t,glow);
+  }
+  return {paint,air,glow,smooth,hash};
+})();
+
+</script>
+<script>
+/* The same camera, lighting, door rig and motion layers run in the trailer. */
+const LanruoFilm=(()=>{
+  const {min,max,cos,sin,pow,PI}=Math;
+  const {smooth,glow,paint,air}=InkMotion;
+  const portraits=['gate','hall','grave','courtyard'];
+  const assets=new Map();
+  function image(key){
+    if(!assets.has(key)){
+      const im=new Image();
+      im.src=artwork(key);
+      assets.set(key,im);
+    }
+    return assets.get(key);
+  }
+  function prepare(...names){
+    return Promise.all(names.map(name=>image(name).decode()));
+  }
+  function fit(w,h,key,portrait=false,camera=[1,.5,.5]){
+    const [zoom,x,y]=camera;
+    const wide=!portrait;
+    const rw=wide?1672:941,rh=wide?941:1672;
+    const scale=max(w/rw,h/rh)*max(1,zoom);
+    const width=rw*scale,height=rh*scale;
+    const anchors={title:[w<h?.74:w/h<1.4?.54:.59,.36],qian:[.58,.35],confession:[.535,.33],
+      yan:[.657,.36],ning:[.495,.37],bridge:[.73,.40],dawn:[.69,.43],
+      approach:[.53,.41],footfall:[.43,.47],ribbon:[.52,.45],shadow:[.635,.38],
+      dream:[.81,.4],wayfarer:[.833,.45],haunted:[.88,.39],poplars:[.735,.44],
+      vortex:[.49,.47],banish:[.50,.37],threadway:[.608,.45]};
+    const [ax,ay]=anchors[key]||[.5,.45];
+    const sx=(w-width)*ax+(ax-x)*width*(1-1/zoom)+(key==='title'?0:(.5-ax)*width*(1-1/zoom));
+    const sy=(h-height)*ay+(.5-y)*height*(1-1/zoom);
+    return {x:min(0,max(w-width,sx)),y:min(0,max(h-height,sy)),width,height,scale};
+  }
+  // Map the two hinged panels to perspective-projected vertical strips.
+  // The handles and light move on the planes, the courtyard stays behind.
+  function doors(g,t,open,w,h){
+    const img=image('doors');
+    if(!img.naturalWidth)return;
+    const s=max(w/1672,h/941);
+    const angle=smooth(open)*1.66;
+    const size=836, half=w/2;
+    const a=cos(angle),b=sin(angle);
+    g.save();
+    g.translate(half,h/2);g.scale(s,s);
+    const proj=u=>1/(1-u*b/1950);
+    const X=u=>size+(a*u-size)*proj(u);
+    const strips=open>0?175:1;
+    const m=proj(size),gap=size-X(size);
+    for(const sign of [-1,1]){
+      if(gap*s>half+15)break;
+      g.save();g.scale(sign,1);
+      for(let i=0;i<strips;i++){
+        const u=size*i/strips,v=size*(i+1)/strips;
+        const shift=size-X(u),ratio=proj((u+v)/2);
+        const px=size-X(v),dx=shift-px;
+        if(px*s>half)break;
+        g.save();
+        if(sign<0)g.scale(-1,1);
+        g.drawImage(img,sign<0?u:1672-v,0,v-u,941,sign<0?-shift:px,-470.5*ratio,dx+.76,941*ratio);
+        g.restore();
+      }
+      g.fillStyle='rgba(6,13,14,'+(.36*smooth(open))+')';
+      g.fillRect(gap,-471*m,size-gap,942*m);
+      g.fillStyle='#221310';g.fillRect(gap-10*b,-471*m,10*b,942*m);
+      if(open<.67)glow(g,gap+(size-gap)*.54,-158,356,'#fa521a',.1+.048*sin(t*6.2));
+      if(open>.01&&open<.75)glow(g,gap,0,23,'#ffd78a',.75*sin(PI*open),25);
+      g.restore();
+    }
+    g.restore();
+  }
+  function frame(g,key,t,cam,params={}){
+    const w=g.canvas.width,h=g.canvas.height;
+    const portrait=w<=h&&portraits.includes(key);
+    const im=image(key+(portrait?'-tall':''));
+    if(!im.naturalWidth)return false;
+    const f=fit(w,h,key,portrait,cam);
+    g.save();
+    g.translate(f.x,f.y);g.scale(f.scale,f.scale);
+    const aw=portrait?941:1672,ah=portrait?1672:941;
+    g.drawImage(im,0,0,aw,ah);
+    if(!params.still){
+      if(key==='banish')params.reflection=image('bridge');
+      paint(g,key,t,portrait,params);
+    }
+    g.restore();
+    if(params.door!==undefined && params.door<1)doors(g,t,params.door,w,h);
+    if(!params.still){
+      const scale=max(w/1672,h/941);
+      g.save();g.scale(scale,scale);air(g,params.door<.7?'doors':key,t,w/scale,h/scale,params.energy||1);g.restore();
+    }
+    if(params.flash>0){
+      g.save();g.fillStyle='#f7eac9';g.globalAlpha=params.flash;g.fillRect(0,0,w,h);g.restore();
+    }
+    return true;
+  }
+  function fade(g,a){
+    if(a<=0)return;
+    g.save();g.globalAlpha=min(1,a);g.fillStyle='#030809';g.fillRect(0,0,g.canvas.width,g.canvas.height);g.restore();
+  }
+  const move=(from,to,f)=>from.map((p,i)=>p+(to[i]-p)*f);
+  // Key poses are [magnification, horizontal aim, vertical aim].
+  const shots={
+    start:[
+      {art:'footfall',duration:3,from:[1.39,.31,.73],to:[1.07,.5,.55],line:'金华城外，暮雨潇潇。',fx:'rain'},
+      {art:'approach',duration:3.6,from:[1,.5,.5],to:[1.27,.68,.39],line:'今夜，只能借宿山寺了。',fx:'footsteps'},
+      {art:'gate',duration:2.1,from:[1.16,.51,.28],to:[1.01,.5,.5],line:'兰 若 寺',fx:'bell'}
+    ],
+    knock:[
+      {art:'hall',duration:1.86,from:[1.02,.5,.5],to:[1.57,.21,.32],fx:'knock'},
+      {art:'yan',duration:1.96,from:[1.27,.68,.19],to:[1.06,.61,.32],line:'嘘。听。',fx:'hush'}
+    ],
+    reveal:[
+      {art:'qian',requires:'doors',duration:3.45,from:[1.25,.56,.4],to:[1.015,.54,.48],door:true,fx:'door'}
+    ],
+    knot:[
+      {art:'ribbon',duration:3.04,from:[1.12,.58,.59],to:[1.54,.53,.48],line:'这双钱结……是娘编的。',fx:'light'}
+    ],
+    accept:[
+      {art:'confession',duration:2.5,from:[1.35,.54,.27],to:[1,.5,.5],line:'我等了七年。',fx:'reveal'},
+      {art:'courtyard',duration:2.24,from:[1.2,.54,.54],to:[1,.5,.5],line:'三更，风起。',fx:'transition'}
+    ],
+    glass:[
+      {art:'mirrorlight',duration:2.41,from:[1.38,.48,.41],to:[1,.5,.52],line:'水中月，镜中人。',fx:'water'}
+    ],
+    tomb:[
+      {art:'courtyard',duration:1.92,from:[1.07,.5,.58],to:[2.12,.5,.47],fx:'footsteps'},
+      {art:'grave',duration:2.76,from:[1.21,.58,.32],to:[1,.5,.5],line:'「宁公子，我在这里。」',fx:'wing'}
+    ],
+    demon:[
+      {art:'ning',duration:2.06,from:[1.23,.38,.48],to:[1.51,.44,.27],line:'「宁郎……」',fx:'pulse'},
+      {art:'shadow',duration:2.96,from:[1.74,.735,.24],to:[1,.54,.5],line:'「回头看看我。」',fx:'roar'}
+    ],
+    vortex:[
+      {art:'vortex',duration:3.42,from:[1.06,.55,.42],to:[1.54,.495,.455],fx:'suction'}
+    ],
+    banish:[
+      {art:'banish',requires:'bridge',duration:3.68,from:[1.05,.53,.48],to:[1.49,.49,.18],fx:'silver'}
+    ],
+    threadway:[
+      {art:'threadway',duration:4.16,from:[1.59,.15,.82],to:[1.4,.97,.18],line:'「跟着我。」',fx:'thread'}
+    ],
+    release:[
+      {art:'bridge',duration:3.13,from:[1.31,.76,.38],to:[1,.5,.5],line:'长夜将尽。',fx:'dawn'}
+    ],
+    towards:[
+      {art:'dawn',duration:3.66,from:[1.58,.79,.46],to:[1,.5,.5],line:'身后，忽然多了一串脚步声。',fx:'good'}
+    ],
+    greed:[
+      {art:'qian',duration:1.86,from:[1.29,.56,.38],to:[2.14,.49,.61],fx:'pulse'},
+      {art:'dream',duration:3.76,from:[1.97,.916,.80],to:[1.08,.71,.25],line:'「公子，这点盘缠……」',fx:'gold'}
+    ],
+    shelter:[
+      {art:'wayfarer',duration:4.33,from:[1.76,.95,.44],to:[1,.51,.4],line:'十年后，又是一场夜雨。',fx:'rain'}
+    ],
+    rest:[
+      {art:'poplars',duration:4.52,from:[1.97,.975,.47],to:[1.01,.69,.43],line:'又到清明。',fx:'wing'}
+    ],
+    dark:[
+      {art:'shadow',duration:1.93,from:[1,.5,.5],to:[2.07,.817,.22],line:'四下忽然静了。',fx:'pulse'},
+      {art:'haunted',duration:3.79,from:[1.12,.55,.48],to:[1.77,.982,.30],line:'「窗外是谁？」',fx:'knock'}
+    ]
+  };
+  const poses={
+    stone:[1.43,.02,.44],lion:[1.49,.99,.57],lionDone:[1.23,1,.62],
+    page:[1.68,.02,.84],yan:[1.09,.69,.31],yan2:[1.34,.91,.28],
+    visitor:[1.04,.58,.18],name:[1.12,.54,.17],ask:[1.32,.53,.26],ribbon:[1.26,.52,.59],
+    takeGold:[1.41,.5,.74],mist:[1.38,.47,.42],rung:[1.58,.99,.22],
+    pine:[1.55,.06,.48],flowers:[1.55,.99,.57],poplar:[1.31,.55,.27],
+    illusion:[1.34,.56,.54],cord:[1.17,.81,.25],bag:[1.19,.54,.32],reflect:[1.13,.5,.26],
+    blind:[1.55,.15,.64],danger:[1.08,.62,.36],bridge:[1.06,.68,.41]
+  };
+  function camera(id,t,wide){
+    if(id==='title')return [1+.016*(1-cos(t*.43)),.5+.15*sin(.6*t),.52];
+    const pose=poses[id];
+    const z=pose?pose[0]:1.027;
+    const push=1-pow(1-min(1,t/(pose?3:5)),3);
+    return [1+(z-1)*(.15+.85*push)*(wide?1:.57)+.012*(1-cos(t*.72)),(pose?pose[1]:.5)+.043*sin(t*.5),(pose?pose[2]:.45)+.033*sin(t*.37)];
+  }
+  function stage(canvas){
+    const g=canvas.getContext('2d',{alpha:false});
+    const buffer=document.createElement('canvas'),freeze=buffer.getContext('2d');
+    let key='title',id='title',enabled=true,paused=false,last=0,age=0,raf=0,blend=1;
+    let current=null,sequenceId=0,wide=true,needsPaint=true,resizePending=false;
+    let driftX=0,driftY=0,dx=0,dy=0;
+    const wait=()=>{if(!raf && !document.hidden && !paused)raf=requestAnimationFrame(tick);};
+    function wake(){last=0;needsPaint=true;wait();}
+    function resize(){
+      if(paused){resizePending=true;return;}
+      resizePending=false;
+      const w=canvas.clientWidth,h=canvas.clientHeight;
+      if(w<1||h<1)return;
+      wide=w>h;
+      const dpr=min(devicePixelRatio,2,2048/max(w,h));
+      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);blend=1;wake();
+    }
+    function snapshot(){
+      buffer.width=canvas.width;buffer.height=canvas.height;
+      freeze.drawImage(canvas,0,0);blend=0;
+    }
+    function tick(now){
+      raf=0;
+      if(paused||document.hidden)return;
+      if(last&&now-last<31&&!needsPaint){wait();return;}
+      const dt=last?min(.1,(now-last)/1000):0;
+      last=now;needsPaint=false;
+      if(current?.playing){
+        // A rotated phone can require a different illustration mid-shot.
+        // Keep the clock still until the matching frame is available.
+        const pending=current.steps[current.index];
+        const nextImage=image(pending.art+(!wide&&portraits.includes(pending.art)?'-tall':''));
+        if(!nextImage.naturalWidth){
+          if(nextImage.complete)skip();else wait();
+          return;
+        }
+        current.t+=dt;
+        let shot=current.steps[current.index];
+        if(current.t>=shot.duration){
+          if(++current.index>=current.steps.length){skip();return;}
+          current.t-=shot.duration;
+          current.elapsed+=shot.duration;
+          shot=current.steps[current.index];
+          LiaoSound.play(shot.fx);
+        }
+        const t=current.t,p=t/shot.duration;
+        const config={energy:1.46,shot:true};
+        if(shot.door)config.door=(p-.22)/.52;
+        if(shot.fx==='roar')config.flash=.36*expFade(t);
+        if(!frame(g,shot.art,t,move(shot.from,shot.to,p*.35+smooth(p)*.65),config)){
+          wait();return;
+        }
+        const fadeIn=current.index===0?.32:.22;
+        const fadeOut=current.index===current.steps.length-1?.21:.17;
+        fade(g,1-min(1,t/fadeIn,(shot.duration-t)/fadeOut));
+        const text=document.getElementById('cineline');
+        if(text){
+          if(text.textContent!==(shot.line||''))text.textContent=shot.line||'';
+          text.style.opacity=min(smooth(t/.38),smooth((shot.duration-t)/.26));
+        }
+        const progress=document.getElementById('cineprogress');
+        if(progress)progress.style.transform='scaleX('+((current.elapsed+t)/current.duration)+')';
+        wait();return;
+      }
+      age+=dt;
+      const c=enabled?camera(id,age,wide):[1,.5,.5];
+      dx+=(driftX-dx)*.045;dy+=(driftY-dy)*.045;
+      if(enabled&&!portraits.includes(id)){
+        c[1]+=dx*.08;c[2]+=dy*.08;
+      }
+      if(frame(g,key,age,c,{still:!enabled})){
+        if(enabled&&blend<1){
+          blend=min(1,blend+dt*1.96);
+          g.save();g.globalAlpha=1-smooth(blend);
+          g.drawImage(buffer,0,0,canvas.width,canvas.height);g.restore();
+        }
+      }
+      if(enabled)wait();
+    }
+    function expFade(t){return Math.exp(-t*9);}
+    function loadKey(){
+      const im=image(key+(!wide&&portraits.includes(key)?'-tall':''));
+      if(!im.complete)im.addEventListener('load',wake,{once:true});
+    }
+    function change(next,node){
+      if(current) {sequenceId++;current=null;}
+      if(key!==next||id!==node){
+        if(enabled)snapshot();
+        key=next;id=node;age=0;
+      }
+      loadKey();wake();
+    }
+    function skip(){
+      if(!current)return;
+      const done=current.done;
+      sequenceId++;current=null;
+      if(paused)paused=false;
+      if(resizePending)resize();
+      done();
+      blend=1;wake();
+    }
+    function play(name,done){
+      const steps=shots[name];
+      if(!steps)return done();
+      const token=++sequenceId;
+      current={steps,done,t:0,index:0,playing:false,elapsed:0,duration:steps.reduce((d,s)=>d+s.duration,0)};
+      const required=steps.flatMap(s=>[s.art+(!wide&&portraits.includes(s.art)?'-tall':''),s.requires].filter(Boolean));
+      prepare(...required).then(()=>{
+        if(sequenceId!==token)return;
+        current.playing=true;
+        LiaoSound.play(steps[0].fx);
+        wake();
+      }).catch(e=>{console.warn('过场资源未能读取',e);if(sequenceId===token)skip();});
+    }
+    addEventListener('resize',()=>{resize();loadKey();});
+    addEventListener('pointermove',e=>{driftX=e.clientX/innerWidth-.5;driftY=e.clientY/innerHeight-.5;});
+    document.addEventListener('visibilitychange',wake);
+    resize();
+    function pause(on){
+      paused=on;
+      if(!on){
+        if(resizePending){resize();loadKey();}
+        wake();
+      }
+    }
+    return {change,play,skip,pause,animate(on){enabled=on;wake();},
+      get cinematic(){return current!==null;}};
+  }
+  return {frame,move,fit,prepare,stage,fade,image,shots};
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const game = $('game'), screen = $('screen'), toolbar = $('toolbar'), dialog = $('overlay');
+  const {decorated,icon} = Art;
+  const audio = window.LiaoSound;
+  const film=LanruoFilm.stage($('landscape'));
+  const {read,notes,chapters,endings} = Story;
+  const saveKey='lanruo.story.v1';
+  const ids = Object.keys(endings);
+  const tall = matchMedia('(max-aspect-ratio: 1/1)');
+  const anchors = {
+    gate:[[17,49],[50,46],[82,54]],
+    hall:[[21,55],[47,43],[79,51]],
+    courtyard:[[21,54],[50,48],[83,46]],
+    grave:[[19,56],[50,56],[78,56]]
+  };
+  const cn = ['一','二','三','四','五'];
+  const empty = () => ({id:'gate',items:[],rings:null,strikes:[]});
+  let prefs = {music:true, motion:!matchMedia('(prefers-reduced-motion:reduce)').matches, clips:true};
+  let history=[], unlocked=[], opening=true, state=null, popup='', toastTimer, lastArt='title';
+  let writable=true, bellHint=0, seenFilms=[], clipPaused=false, solving=null;
+  const reels={
+    start:['夜入兰若','gate'],knock:['客舍叩门','hall'],reveal:['红灯夜访','hall'],
+    knot:['故人红绳','hall'],accept:['迁骨之约','courtyard'],glass:['水中月','courtyard'],
+    tomb:['北去荒冢','grave'],demon:['身后的声音','shadow'],vortex:['囊吞黑风','shadow'],
+    banish:['镜破妖相','shadow'],threadway:['一线生机','ending'],release:['长夜将尽','ending'],
+    greed:['一枕黄金','ending'],shelter:['山外过客','ending'],dark:['兰若新魂','shadow'],
+    rest:['一诺千里','dawn'],towards:['人间灯火','dawn']
+  };
+  const finalReels={gold:'greed',leave:'shelter',lost:'dark',peace:'rest',home:'towards'};
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const terminal = s => s.id.startsWith('end:');
+  const currentEnd = s => s.id.slice(4);
+  const valid = s => {
+    if(typeof s?.id!=='string' || !Array.isArray(s.items) || !s.items.every(k=>Object.hasOwn(notes,k))) return false;
+    if(!Array.isArray(s.strikes)||s.strikes.length>4||s.strikes.some(k=>!['bird','water','moon','mountain'].includes(k)))return false;
+    if(terminal(s)) return ids.includes(currentEnd(s));
+    try {return !!read(s.id,s.items);} catch {return false;}
+  };
+  try {
+    const data=JSON.parse(localStorage.getItem(saveKey));
+    if(data){
+      if(typeof data.music==='boolean') prefs.music=data.music;
+      if(typeof data.motion==='boolean') prefs.motion=data.motion;
+      if(typeof data.clips==='boolean') prefs.clips=data.clips;
+      unlocked=ids.filter(id=>data.ends?.includes(id));
+      seenFilms=Object.keys(reels).filter(id=>data.films?.includes(id)||unlocked.some(end=>finalReels[end]===id));
+      if(valid(data.state)){
+        state=data.state;
+        if(Array.isArray(data.history)) history=data.history.filter(valid).slice(-70);
+      }
+    }
+  } catch {writable=false;}
+  function save(){
+    try {
+      localStorage.setItem(saveKey,JSON.stringify({state,history,ends:unlocked,films:seenFilms,...prefs}));
+      writable=true;
+    }catch{
+      if(writable) tell('浏览器禁止存档，本局仅临时保留');
+      writable=false;
+    }
+  }
+  function settings(){
+    document.body.classList.toggle('still',!prefs.motion);
+    audio.setEnabled(prefs.music);
+    film.animate(prefs.motion);
+  }
+  function tell(text){
+    const el=$('toast');
+    clearTimeout(toastTimer);
+    el.textContent=text;
+    el.classList.add('live');
+    toastTimer=setTimeout(()=>el.classList.remove('live'),2000);
+  }
+  const scoring={yan:'hall',confession:'hall',ribbon:'hall',qian:'hall',bridge:'ending',mirrorlight:'courtyard',
+    ning:'shadow',vortex:'shadow',banish:'shadow',threadway:'ending'};
+  const inserts={yan:'yan',yan2:'yan',ribbon:'ribbon',name:'confession',ask:'confession',
+    glint:'mirrorlight',illusion:'mirrorlight',cord:'threadway',reflect:'banish',bag:'vortex'};
+  function showArt(key,score=scoring[key]||key){
+    audio.scene(score);
+    film.change(key,opening?'title':state.id);
+    if(lastArt===key) return;
+    lastArt=key;
+    audio.play('transition');
+  }
+  const sequences={hall:'knock',visitor:'reveal',ribbon:'knot',glint:'glass',
+    grave:'tomb',danger:'demon',bridge:'release',bag:'vortex',reflect:'banish',cord:'threadway'};
+  function cinemaTools(){
+    const label=clipPaused?'继续播放':'暂停过场';
+    toolbar.innerHTML=round('pause',clipPaused?'play':'pause',label)+btn('skip','跳过'+icon('next'),'skip');
+  }
+  function toggleClip(){
+    clipPaused=!clipPaused;
+    film.pause(clipPaused);
+    audio.setEnabled(prefs.music&&!clipPaused);
+    cinemaTools();
+  }
+  function project(clip,done){
+    clipPaused=false;
+    $('toast').classList.remove('live');
+    game.className='cinematic';
+    cinemaTools();
+    screen.innerHTML='<div class="letterbox"><div id="cineline" aria-live="polite"></div><i id="cineprogress"></i></div>';
+    audio.scene(reels[clip][1]);
+    film.play(clip,()=>{
+      if(clipPaused)audio.setEnabled(prefs.music);
+      clipPaused=false;
+      done();
+    });
+  }
+  function arrive(clip,give){
+    const ready=()=>{
+      render();
+      if(give){
+        audio.play('reveal');
+        tell('手记新增 · '+notes[give][0]);
+      }
+    };
+    if(clip&&!seenFilms.includes(clip)){seenFilms.push(clip);save();}
+    if(!clip||!prefs.clips||!prefs.motion)return ready();
+    project(clip,ready);
+  }
+  function btn(action,label,style='btn'){
+    return '<button type="button" data-act="'+action+'" class="'+style+'">'+label+'</button>';
+  }
+  function round(action,symbol,name){
+    return '<button type="button" data-act="'+action+'" class="round" title="'+name+'" aria-label="'+name+'">'+icon(symbol)+'</button>';
+  }
+  const canFull = document.fullscreenEnabled || document.webkitFullscreenEnabled;
+  const full = () => !!(document.fullscreenElement||document.webkitFullscreenElement);
+  function drawTools(){
+    if(film.cinematic)return;
+    const music=round('music',prefs.music?'music':'mute',prefs.music?'关闭声音':'开启声音');
+    const fullscreen=canFull?round('full',full()?'shrink':'expand',full()?'退出全屏':'全屏'):'';
+    const settings=round('settings','settings','游戏设置');
+    if(opening) {
+      toolbar.innerHTML=music+settings+fullscreen;
+    }else{
+      const hand=btn('journal',icon('book')+'<span>手记</span>','journal');
+      toolbar.innerHTML=hand+music+settings+round('home','home','返回主菜单');
+    }
+  }
+  function cover(){
+    opening=true;
+    game.className='title';
+    showArt('title');
+    drawTools();
+    const choice=(key,title,cl='')=>btn(key,decorated(title),cl);
+    screen.innerHTML=`<div class="cover ${state?'resume':''}">
+      <h1><img src="${artwork("logo")}" alt="聊斋志异" draggable="false"></h1>
+      <h2 class="subtitle">${decorated('聂小倩')}</h2>
+      <nav class="main-nav" aria-label="主菜单">
+        ${state?choice('continue',terminal(state)?'回看结局':'继续游戏','start')+choice('new','重新开始'):choice('new','开始游戏','start')}
+        ${choice('gallery','结局图鉴')}
+        ${choice('help','玩法说明')}
+      </nav></div>
+      ${btn('trailer','<i></i>观看预告','trailer-link')}`;
+    if(!writable) tell('无法使用本地存档');
+  }
+  function step(action, transition){
+    const {to,give}=action;
+    if(to==='@bell') return bell();
+    if(to==='@mirror') return mirror();
+    history.push(clone(state));
+    if(history.length>70) history.shift();
+    state.id=to;
+    const found=give&&!state.items.includes(give);
+    if(found) state.items.push(give);
+    if(give==='bell')state.strikes=[];
+    if(give==='mirror')state.rings=[0,0,0];
+    if(terminal(state)){
+      const id=currentEnd(state);
+      if(!unlocked.includes(id)) unlocked.push(id);
+    }
+    save();
+    const prev=history.at(-1).id;
+    const clip=terminal(state)?finalReels[currentEnd(state)]:found&&give==='vow'?'accept':
+      to==='hall'&&prev!=='gate'?null:sequences[to];
+    const next=()=>arrive(clip,found?give:null);
+    if(transition)transition(next);else next();
+  }
+  function undo(){
+    if(!history.length) return;
+    state=history.pop();
+    save(); render();
+    audio.play('close');
+  }
+  function start(){
+    history=[];
+    state=empty();
+    opening=false;
+    save();arrive('start');
+  }
+  function render(){
+    $('toast').classList.remove('live');
+    opening=false;
+    drawTools();
+    if(terminal(state)) return finish(currentEnd(state));
+    const {art,text,goal,points,who,options}=read(state.id,state.items);
+    const [time,place]=chapters[state.id]||chapters[art];
+    game.className=points?'explore':'talk';
+    showArt(inserts[state.id]||art);
+    const header=`<header class="location"><div>${time}</div><h2>${place}</h2></header>`;
+    const rewind=history.length?btn('undo',icon('undo')+'<span>回溯</span>','rewind'):'';
+    const scene=points?`<div class="hotspots">${points.map(({x,y,label,path,mark},i)=>{
+      const visited=mark&&state.items.includes(mark);
+      return `<button type="button" data-act="point-${i}" class="point ${visited?'seen':''} ${path?'way':''}" style="left:${x}%;top:${y}%" aria-label="${label}">
+        <span class="marker">${visited?icon('check'):path?icon('next'):'<i></i>'}</span><span class="tag">${label}</span></button>`;
+    }).join('')}</div>`:'';
+    const choices=options?`<div class="choices ${options.length===1?'one':''}">${options.map((a,i)=>btn('opt-'+i,'<span>'+a.label+'</span>'+icon('next'),'choice')).join('')}</div>`:'';
+    const speaker=goal?icon('lantern')+goal:who;
+    screen.innerHTML=header+scene+`<section class="story">
+      <div class="story-wrap">
+        <div class="line"><h3>${speaker}</h3><i></i>${rewind}</div>
+        <p aria-live="polite">${text}</p>${choices}
+      </div></section>`;
+    if(points) positionPoints();
+  }
+  // Account for the picture crop and the alternate composition in portrait mode.
+  function positionPoints(){
+    const spots=document.querySelector('.hotspots');
+    if(!spots) return;
+    const bounds=$('landscape').getBoundingClientRect();
+    const {width:w,height:h,x,y}=LanruoFilm.fit(bounds.width,bounds.height,state.id,tall.matches);
+    const ratio=bounds.width/w;
+    Object.assign(spots.style,{width:w+'px',height:h+'px',left:x+'px',top:y+'px'});
+    const points=read(state.id,state.items).points;
+    const limit=document.querySelector('.line').getBoundingClientRect().top;
+    const top=parseFloat(spots.style.top);
+    spots.querySelectorAll('.point').forEach((el,i)=>{
+      const [x,y]=tall.matches?anchors[state.id][i]:[points[i].x,points[i].y];
+      const margin=Math.max(.096*ratio,el.offsetWidth/(2*w));
+      const edge=.5*(1-ratio)+margin;
+      el.style.left=100*Math.max(edge,Math.min(x/100,1-edge))+'%';
+      el.style.top=Math.min(h*y/100,limit-top-el.offsetHeight+18)+'px';
+    });
+  }
+  function finish(key){
+    const end=endings[key];
+    game.className='ending';
+    showArt(end.art,end.good?'dawn':'ending');
+    audio.play(end.good?'good':'bad');
+    screen.innerHTML=`<article class="result">
+      <div class="ornament">${decorated('结局之'+cn[ids.indexOf(key)])}</div>
+      <h2>${end.name}</h2>
+      ${end.lines.map(t=>'<p>'+t+'</p>').join('')}
+      <div class="actions">${history.length?btn('undo','回溯选择','btn red'):''}${btn('gallery','结局图鉴')}${btn('home','主菜单')}</div>
+    </article>`;
+  }
+  function modal(key,title,html,wide=false){
+    popup=key;
+    dialog.className=wide?'wide':'';
+    dialog.innerHTML=`<div class="panel">
+      ${btn('close',icon('close')+'<span class="sr">关闭</span>','dismiss')}
+      <h2 class="ornament" id="modal-title">${decorated(title)}</h2>
+      ${html}</div>`;
+    if(!dialog.open) dialog.showModal();
+    film.pause(true);
+    dialog.querySelector('.dismiss').focus({preventScroll:true});
+    audio.play('open');
+  }
+  function close(){
+    if(solving)return solving();
+    if(!dialog.open)return;
+    if(popup==='trailer'){
+      dialog.querySelector('video')?.pause();
+      audio.setEnabled(prefs.music);
+    }
+    popup='';
+    dialog.close();
+    dialog.innerHTML='';
+    film.pause(false);
+    audio.play('close');
+  }
+  function trailer(){
+    modal('trailer','宣发预告','<video playsinline controls autoplay preload="metadata" aria-label="聊斋志异·聂小倩，60 秒预告片"></video>',true);
+    audio.setEnabled(false);
+    const media=dialog.querySelector('video');
+    media.muted=!prefs.music;
+    media.poster=artwork('title');
+    media.src=lanruoTrailer();
+    media.addEventListener('error',()=>{
+      media.outerHTML='<p class="note">暂时无法播放预告。请重试或换用支持 MP4 的浏览器。</p>';
+    });
+  }
+  function help(){
+    modal('help','玩法说明',`
+    <section><h3>壹　循光探查</h3><p>你是书生宁采臣，因雨夜宿兰若寺。点选画面中发光的菱形，调查物件、询问人物。箭头会带你前往下一段故事。</p></section>
+    <section><h3>贰　读解机关</h3><p>收集的线索会写入「手记」。留意沿途的钟铭，听一听旅人的忠告。机关旁有提示可用。</p></section>
+    <section><h3>叁　落子有悔</h3><p>不同的选择通往五个结局。轻点「回溯」重选，已收集的结局仍会保留。进度自动保存在本机浏览器中。</p></section>
+    <p class="note attribution">数字键 1–3 选择　空格推进单项对话<br>过场中按空格暂停或继续，按 Esc 跳过<br>按 J 查阅手记　退格键回溯<br>据清代蒲松龄《聊斋志异·聂小倩》改编</p>`);
+  }
+  function gallery(){
+    modal('gallery','结局图鉴',`
+    <p class="note">已收录　${unlocked.length} / ${ids.length}</p>
+    <div class="shelf">${ids.map((key,i)=>{
+      const end=endings[key],known=unlocked.includes(key);
+      return `<button class="entry ${known?'known':''}" data-act="end-${key}">
+        <span class="thumb" ${known?'style="background-image:url('+artwork(end.art)+')"':''}>${known?'':icon('lock')}</span>
+        <span><small>其${cn[i]}</small>${known?end.name:'未解锁'}</span>${icon('next')}
+      </button>`;
+    }).join('')}</div>
+    <p class="note">点选卷页，重温结局或查看线索</p>
+    ${seenFilms.length?'<div class="actions">'+btn('films','过场回放')+'</div>':''}`);
+  }
+  function films(){
+    const collection=Object.keys(reels).filter(key=>seenFilms.includes(key));
+    modal('films','过场回放',`
+      <p class="note">已收录　${collection.length} / ${Object.keys(reels).length}　·　回放不会改变进度</p>
+      <div class="film-shelf">${collection.map(key=>{
+        const shots=LanruoFilm.shots[key];
+        const seconds=Math.round(shots.reduce((s,c)=>s+c.duration,0));
+        const art=shots[shots.length-1].art;
+        return btn('watch-'+key,'<span class="preview" style="background-image:url('+artwork(art)+')">'+icon('play')+'</span><span>'+reels[key][0]+'</span><small>'+seconds+' 秒</small>','reel');
+      }).join('')}</div>
+      <div class="actions">${btn('gallery','返回图鉴')}</div>`);
+  }
+  function replay(clip){
+    if(!seenFilms.includes(clip))return;
+    const offset=dialog.querySelector('.panel').scrollTop;
+    close();
+    project(clip,()=>{
+      if(opening)cover();else render();
+      films();
+      const link=dialog.querySelector('[data-act="watch-'+clip+'"]');
+      dialog.querySelector('.panel').scrollTop=offset;
+      link?.focus({preventScroll:true});
+    });
+  }
+  function endDetail(key){
+    const end=endings[key];
+    const known=unlocked.includes(key);
+    modal('ending',known?end.name:'卷中线索',`${known?'<img class="memory" alt="" src="'+artwork(end.art)+'">'+end.lines.map(t=>'<p>'+t+'</p>').join(''):'<p class="hint-text">'+end.hint+'</p>'}
+    <div class="actions">${btn('gallery','返回图鉴')}</div>`);
+  }
+  function journal(){
+    const rows=state.items.map(k=>`<section><h3>${notes[k][0]}</h3><p>${notes[k][1]}</p></section>`).reverse();
+    modal('journal','夜游手记',rows.length?rows.join(''):'<p class="note">纸上尚空。探查沿途物件，与人交谈，<br>所得线索都会记在这里。</p>');
+  }
+  function options(){
+    const row=(flag,name)=>`<div class="setting">${name}<button class="toggle" role="switch" data-act="${flag}" aria-label="${name}" aria-checked="${prefs[flag]}"></button></div>`;
+    modal('settings','游戏设置',row('music','配乐与音效')+row('motion','场景动效')+row('clips','剧情过场')+
+      (canFull?`<div class="setting">全屏显示<button class="toggle" role="switch" data-act="full" aria-label="全屏显示" aria-checked="${full()}"></button></div>`:'')+
+      `<p class="note attribution">${writable?'进度与结局自动保存在本机浏览器':'当前浏览器无法保存进度'}</p>
+      <div class="actions">${btn('help','玩法说明')}${btn('close','完成','btn red')}</div>`);
+  }
+  // The winning move is already saved. Closing the panel early only skips
+  // the glow, never the reward or the next scene.
+  function showSolution(next){
+    if(!prefs.motion){close();next();return;}
+    dialog.classList.add('solved');
+    for(const button of dialog.querySelectorAll('button:not(.dismiss)'))button.disabled=true;
+    dialog.querySelector('.dismiss').focus({preventScroll:true});
+    const timer=setTimeout(()=>solving?.(),930);
+    solving=()=>{
+      clearTimeout(timer);
+      solving=null;
+      close();
+      next();
+    };
+  }
+  function mirror(){
+    modal('mirror','井中照影','<div id="mirror"></div>');
+    window.mountMirror($('mirror'),{
+      initial:state.rings,play:audio.play,
+      onChange:rings=>{
+        // Preserve the turn before the last move for a later rewind.
+        if(rings.some(Boolean)){state.rings=rings;save();}
+      },
+      onSolve:()=>step({to:state.id==='blind'?'reflect':'glint',give:'mirror'},showSolution)
+    });
+  }
+  const symbols={moon:'月',water:'水',bird:'雁',mountain:'山'};
+  const answer=['bird','mountain','moon','water'];
+  function bell(){
+    bellHint=0;
+    modal('bell','四象古钟',`
+      <p class="note">依钟铭所示，按顺序轻叩四道图纹。</p>
+      <div class="inscription">
+        <p>${state.items.includes('stone')?'孤雁先飞，越过青山。':'上篇散佚于山门残碑'}</p>
+        <p>${state.items.includes('page')?'山巅月出，照入寒水。':'下篇藏于客舍旧书'}</p>
+      </div>
+      <div class="patterns">${Object.keys(symbols).map(k=>btn('strike-'+k,icon(k)+'<span>'+symbols[k]+'</span>','tile')).join('')}</div>
+      <div class="sequence"></div><p class="note" id="advice" role="status"></p>
+      <div class="actions">${btn('clear','重置')}${btn('hint','提示')}</div>`);
+    paintBell();
+  }
+  function paintBell(solved=false){
+    const run=state.strikes;
+    const fail=run.length===4&&!solved;
+    const seq=dialog.querySelector('.sequence');
+    seq.classList.toggle('failed',fail);
+    seq.innerHTML=answer.map((_,i)=>'<span>'+(symbols[run[i]]||'·')+'</span>').join('');
+    dialog.querySelectorAll('.tile').forEach(b=>b.disabled=!fail&&run.includes(b.dataset.act.slice(7)));
+    const tips=['','钟身上还有一行小字。雁在山前，月在水先。','孤雁飞过青山，月亮从山巅升起，映在水里。','按「雁、山、月、水」的顺序敲钟。'];
+    $('advice').textContent=solved?'四声相和，雾散门开。':tips[bellHint]||(fail?'余音散乱，轻叩任一图纹再试。':'每道图纹只敲一次');
+  }
+  function strike(key){
+    const run=state.strikes;
+    if(run.length===4) run.length=0;
+    if(run.includes(key)) return;
+    run.push(key);
+    audio.play('bell-'+key);
+    if(answer.every((k,i)=>run[i]===k)){
+      paintBell(true);
+      run.pop();
+      step({to:'courtyard',give:'bell'},showSolution);
+    }else{
+      if(run.length===4) {audio.play('bad');bellHint=0;}
+      save(); paintBell();
+    }
+  }
+  async function toggleFull(){
+    try{
+      if(full()) await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+      else await (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement);
+    }catch {tell('请在浏览器窗口中开启全屏');}
+  }
+  function act(action){
+    if(action==='close') return close();
+    if(action==='trailer')return trailer();
+    if(film.cinematic){
+      if(action==='skip')film.skip();
+      if(action==='pause')toggleClip();
+      return;
+    }
+    if(action==='music'||action==='motion'||action==='clips'){
+      prefs[action]=!prefs[action]; settings();save();drawTools();
+      dialog.querySelector('[data-act="'+action+'"]')?.setAttribute('aria-checked',prefs[action]);
+      if(prefs[action])audio.play('light');
+      return;
+    }
+    switch(action){
+      case 'new':
+        if(state && !terminal(state))return modal('restart','重启故事','<p class="note">将从山门重新开始，替换本次进度。<br>已经收录的结局不会丢失。</p><div class="actions">'+btn('close','取消')+btn('restart','重新开始','btn red')+'</div>');
+        return start();
+      case 'restart':close();return start();
+      case 'continue':return render();
+      case 'home':save();return cover();
+      case 'journal':return journal();
+      case 'undo':return undo();
+      case 'gallery':return gallery();
+      case 'films':return films();
+      case 'help':return help();
+      case 'settings':return options();
+      case 'full':return toggleFull();
+      case 'hint':bellHint=Math.min(3,bellHint+1);audio.play('light');return paintBell();
+      case 'clear':state.strikes=[];save();audio.play('click');return paintBell();
+    }
+    const [kind,key]=action.split('-');
+    if(kind==='watch')return replay(key);
+    if(kind==='end')return endDetail(key);
+    if(kind==='strike')return strike(key);
+    if(opening||terminal(state))return;
+    const node=read(state.id,state.items);
+    const chosen=(kind==='opt'?node.options:node.points)?.[key];
+    if(chosen){
+      audio.play(kind==='opt'?'choice':'click');
+      step(chosen);
+    }
+  }
+  document.addEventListener('pointerdown',audio.unlock);
+  document.addEventListener('pointerover',e=>{
+    if(e.pointerType==='mouse'&&e.target.closest('button[data-act]:not(:disabled)'))audio.play('hover');
+  });
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-act]');
+    if(b&&!b.disabled)act(b.dataset.act);
+    if(e.target===dialog){
+      const r=dialog.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();
+    }
+  });
+  dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
+  document.addEventListener('keydown',e=>{
+    audio.unlock();
+    if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||dialog.open) return;
+    if(film.cinematic){
+      if(e.key===' '){e.preventDefault();toggleClip();}
+      if(e.key==='Escape'||(e.key==='Enter'&&!e.target.closest('button'))){e.preventDefault();film.skip();}
+      return;
+    }
+    if(e.key==='Escape')return options();
+    if(opening)return;
+    if(e.key.toLowerCase()==='j')return journal();
+    if(e.key==='Backspace'){e.preventDefault();return undo();}
+    if(terminal(state))return;
+    const keys=screen.querySelectorAll('.point,.choice');
+    if(/^[1-3]$/.test(e.key)) keys[Number(e.key)-1]?.click();
+    if((e.key===' '||e.key==='Enter')&&keys.length===1&&!e.target.closest('button')){
+      e.preventDefault();keys[0].click();
+    }
+  });
+  function onFull(){
+    drawTools();
+    if(popup==='settings')dialog.querySelector('[data-act="full"]')?.setAttribute('aria-checked',full());
+  }
+  window.addEventListener('resize',positionPoints);
+  document.addEventListener('fullscreenchange',onFull);
+  document.addEventListener('webkitfullscreenchange',onFull);
+  settings();cover();
+  window.addEventListener('load',()=>{
+    const preload=new Image();preload.src=artwork(tall.matches?'gate-tall':'gate');
+  });
+})();
+
+</script>
+</body>
+</html>

@@ -176,7 +176,7 @@
       button.onclick = () => openViewer(button, button.dataset.scenes.split('|').map((caption, i) => ({
         src: new URL(files[i] + '.webp', link.href).href,
         title: name + ' · ' + caption,
-        alt: i ? caption : card.querySelector('img').alt
+        alt: i || card.id === 'game-lanruo' ? caption : card.querySelector('img').alt
       })));
     }
     for (const figure of document.querySelectorAll('.capture')) {
@@ -191,10 +191,36 @@
       button.addEventListener('click', enlarge);
     }
     document.querySelector('#close-viewer').addEventListener('click', () => viewer.close());
-    viewer.addEventListener('click', event => {
-      if (event.target !== viewer) return;
-      const box = viewer.getBoundingClientRect();
-      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) viewer.close();
+  }
+
+  const trailer = document.querySelector('#trailer');
+  if (typeof trailer?.showModal === 'function') {
+    const trigger = document.querySelector('.game-trailer');
+    const video = trailer.querySelector('video');
+    const failure = trailer.querySelector('[role="status"]');
+    trigger.hidden = false;
+    trigger.addEventListener('click', () => {
+      failure.hidden = true;
+      trailer.showModal();
+      video.poster = trigger.closest('article').querySelector('img').src;
+      video.src = failure.querySelector('a').href;
+      // Some mobile browsers require a second tap on the native controls.
+      video.play().catch(() => {});
+    });
+    video.addEventListener('error', () => { if (trailer.open) failure.hidden = false; });
+    document.querySelector('#close-trailer').onclick = () => trailer.close();
+    trailer.addEventListener('close', () => {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      trigger.focus({preventScroll: true});
+    });
+  }
+  for (const dialog of [viewer, trailer]) {
+    dialog?.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
     });
   }
 

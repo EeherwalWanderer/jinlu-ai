@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#22211f">
   <title>漫游者的作品手记 · EeherwalWanderer</title>
-  <meta name="description" content="EeherwalWanderer 的个人作品集。在浏览器里玩照夜、拾风海、星见市、凡尘问道，或试试帮你规划学习和工作的近路 AI。">
+  <meta name="description" content="EeherwalWanderer 的个人作品集。在浏览器里玩聂小倩、照夜、拾风海、星见市、凡尘问道，或试试帮你规划学习和工作的近路 AI。">
   <meta property="og:title" content="漫游者的作品手记 · EeherwalWanderer">
-  <meta property="og:description" content="从像素工作室出发，试玩四款独立游戏，探索近路 AI。">
+  <meta property="og:description" content="从像素工作室出发，试玩五款独立游戏，探索近路 AI。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://eeherwalwanderer.github.io/jinlu-ai/portfolio/assets/workroom.png">
   <link rel="canonical" href="https://eeherwalwanderer.github.io/jinlu-ai/portfolio/">
   <link rel="icon" href="./assets/mark.png" type="image/png">
-  <link rel="stylesheet" href="./portfolio.css?v=3">
-  <script src="./portfolio.js?v=3" defer></script>
-  <script src="./atelier.js?v=3" defer></script>
+  <link rel="stylesheet" href="./portfolio.css?v=4">
+  <script src="./portfolio.js?v=4" defer></script>
+  <script src="./atelier.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#games">跳到作品</a>
@@ -61,6 +61,20 @@
           <span class="section-aside">浏览器直接玩 <span>/</span> 可下载离线版</span>
         </header>
         <div class="game-grid">
+          <article class="game-card" id="game-lanruo" aria-labelledby="title-lanruo">
+            <div class="game-art"><img src="./games/lanruo/thumb.webp" loading="lazy" width="1088" height="612" alt="兰若寺外，聂小倩提着一盏红灯，回望月下山门"></div>
+            <div class="game-info">
+              <p class="genre"><b>05</b> 国风互动叙事</p>
+              <h3 id="title-lanruo">聂小倩 <small>聊斋志异</small></h3>
+              <p>雨夜借宿兰若寺。二更时，门外的白衣女子递来一锭金子。你会收下，还是先问她的来意？</p>
+              <p class="game-details">九则线索<span>·</span>五种结局<span>·</span>可回溯选择</p>
+              <div class="game-actions">
+                <a class="game-start" href="./games/lanruo/index.html" aria-label="开始游戏，聂小倩"><i class="play" aria-hidden="true"></i>开始游戏</a>
+                <button class="game-trailer" type="button" hidden aria-haspopup="dialog" aria-controls="trailer">看预告 <span>01:00</span></button>
+                <button class="game-shots" type="button" hidden data-scenes="兰若山门|红灯夜访|月下空庭">实机图</button>
+              </div>
+            </div>
+          </article>
           <article class="game-card" id="game-zhaoye" aria-labelledby="title-zhaoye">
             <div class="game-art"><img src="./games/zhaoye/thumb.webp" loading="lazy" width="864" height="486" alt="月照镜湖，沈照影披着白袍持剑回望"></div>
             <div class="game-info">
@@ -165,6 +179,14 @@
       </div>
     </div>
     <div class="viewer-scroll" tabindex="0" aria-label="截图，可滚动查看"><img id="viewer-img" alt=""></div>
+  </dialog>
+  <dialog id="trailer" aria-labelledby="trailer-title">
+    <div class="viewer-head">
+      <strong id="trailer-title">聊斋志异 · 聂小倩　预告片</strong>
+      <button type="button" id="close-trailer" aria-label="关闭预告片">关闭 ×</button>
+    </div>
+    <video playsinline controls preload="none" aria-label="聂小倩，一分钟游戏预告片"></video>
+    <p role="status" hidden>预告片暂时无法播放。<a href="./games/lanruo/trailer.mp4">单独打开视频 ↗</a></p>
   </dialog>
   <div id="message" role="status" aria-live="polite"></div>
 </body>

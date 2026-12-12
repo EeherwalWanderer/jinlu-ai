@@ -409,7 +409,7 @@
     const scene = canvas.dataset.scene;
     const captions = {
       plan: "PLAN", decision: "DECIDE", reading: "READ",
-      zhaoye: "DUEL", sea: "SAIL", hoshimi: "DRIVE", fanchen: "DAO"
+      lanruo: "TALE", zhaoye: "DUEL", sea: "SAIL", hoshimi: "DRIVE", fanchen: "DAO"
     };
     bevel(71,96,70,40,3,"#516b61");
     rect("#5e7b69",73,98,66,8);
@@ -436,6 +436,20 @@
       for(let i=0;i<4;i++){
         line("#799477",82,113+3*i,99-i,114+3*i); line("#799477",109,114+3*i,127-i,113+3*i);
       }
+    } else if (scene === "lanruo") {
+      rect("#1a373d",74,107,64,26);
+      oval("#f8e4b7",121,116,8,8);
+      poly("#476367",[[74,124],[95,115],[117,126],[134,119],[137,118],[137,132],[74,132]]);
+      for (const [x,y,w] of [[106,115,7],[106,120,11],[106,125,15]]) {
+        rect("#152d31",x-4,y,9,7);
+        poly("#152d31",[[x-w,y-1],[x-4,y-1],[x,y-4],[x+4,y-1],[x+w,y-1],[x+w-3,y+1],[x-w+3,y+1]]);
+        for (const dx of [-3,0,3]) rect("#efb476",x+dx,y+2,1,2);
+      }
+      rect("#13282d",74,107,17,2);
+      line("#e7b677",84,109,84,130);
+      bevel(79,113,11,12,3,"#c34f39");
+      bevel(82,114,5,10,1,"#ff9e4d");
+      rect("#ffda85",84,115,1,8);
     } else if (scene === "zhaoye") {
       rect("#27434a",74,107,64,26);
       oval("#f9dda6",106,116,8,8);
