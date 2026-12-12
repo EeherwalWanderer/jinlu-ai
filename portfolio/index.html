@@ -5,18 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#22211f">
   <title>漫游者的作品手记 · EeherwalWanderer</title>
-  <meta name="description" content="EeherwalWanderer 的个人作品集。走进像素工作室，看近路 AI 如何把学习和工作的目标变成下一步行动。">
+  <meta name="description" content="EeherwalWanderer 的个人作品集。在浏览器里玩照夜、拾风海、星见市、凡尘问道，或试试帮你规划学习和工作的近路 AI。">
   <meta property="og:title" content="漫游者的作品手记 · EeherwalWanderer">
-  <meta property="og:description" content="从像素工作室出发，翻看近路 AI 的作品档案与真实界面。">
+  <meta property="og:description" content="从像素工作室出发，试玩四款独立游戏，探索近路 AI。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://eeherwalwanderer.github.io/jinlu-ai/portfolio/assets/workroom.png">
+  <link rel="canonical" href="https://eeherwalwanderer.github.io/jinlu-ai/portfolio/">
   <link rel="icon" href="./assets/mark.png" type="image/png">
-  <link rel="stylesheet" href="./portfolio.css">
-  <script src="./atelier.js?v=jinlu" defer></script>
-  <script src="./portfolio.js?v=jinlu" defer></script>
+  <link rel="stylesheet" href="./portfolio.css?v=3">
+  <script src="./portfolio.js?v=3" defer></script>
+  <script src="./atelier.js?v=3" defer></script>
 </head>
 <body>
-  <a class="skip" href="#works">跳到作品</a>
+  <a class="skip" href="#games">跳到作品</a>
   <header class="mast">
     <div class="wrap mast-inner">
       <a class="brand" href="#top" aria-label="EeherwalWanderer，回到封面">
@@ -24,7 +25,7 @@
         <span>WANDERER<span class="brand-period">.</span></span>
       </a>
       <nav aria-label="主导航">
-        <a href="#works">作品</a><a href="#notes">关于</a>
+        <a href="#games">游戏</a><a href="#works">近路 AI</a><a href="#notes">关于</a>
         <a class="github" href="https://github.com/EeherwalWanderer" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -34,8 +35,8 @@
       <div class="intro">
         <p class="overline"><span class="signal" aria-hidden="true"></span> EEHERWALWANDERER <span class="slash">/</span> PORTFOLIO</p>
         <h1 id="cover-title">漫游者的<br><em>作品手记</em><span class="spark" aria-hidden="true"></span></h1>
-        <p class="intro-text">你好，我是 <strong>EeherwalWanderer</strong>。<br>我做了「近路 AI」，帮你从一个目标找到下一步行动。</p>
-        <div class="hero-actions"><a class="btn primary" href="#works"><span class="play" aria-hidden="true"></span> 浏览作品</a><a class="quiet-link" href="#notes">关于我 <span aria-hidden="true">↘</span></a></div>
+        <p class="intro-text">你好，我是 <strong>EeherwalWanderer</strong>。<br>我做帮人走近路的工具，也做让人想绕远路的游戏。</p>
+        <div class="hero-actions"><a class="btn primary" href="#games"><span class="play" aria-hidden="true"></span> 进入游戏厅</a><a class="quiet-link" href="#works">看看近路 AI <span aria-hidden="true">↘</span></a></div>
       </div>
       <div class="machine">
         <div class="machine-bar"><div><i class="window-icon" aria-hidden="true"></i> WANDERER.STUDIO</div><span class="status-lights" aria-hidden="true"><i></i><i></i><i></i></span></div>
@@ -43,31 +44,101 @@
           <img src="./assets/workroom.png?v=jinlu" width="704" height="480" alt="" fetchpriority="high">
           <canvas id="atelier" width="704" height="480" aria-hidden="true"></canvas>
         </div>
-        <div class="machine-controls"><a id="scene-link" class="scene-name" href="#case-plan"><i aria-hidden="true"></i><span id="scene-name" aria-live="polite">近路 AI · 路径规划</span><span aria-hidden="true">↗</span></a>
-          <div class="scene-switch" hidden><button type="button" id="scene-prev" aria-label="切换到上一个工作台画面">←</button><span id="scene-count" aria-hidden="true">1 / 3</span><button type="button" id="scene-next" aria-label="切换到下一个工作台画面">→</button></div>
+        <div class="machine-controls">
+          <a id="scene-link" class="scene-name" href="#works"><i aria-hidden="true"></i><span id="scene-name" aria-live="polite">查看作品</span><span aria-hidden="true">↘</span></a>
+          <div class="scene-switch" hidden>
+            <button type="button" id="scene-prev" aria-label="切换到上一个工作台画面">←</button>
+            <span id="scene-count" aria-hidden="true"></span>
+            <button type="button" id="scene-next" aria-label="切换到下一个工作台画面">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="work-section" id="games" aria-labelledby="games-title">
+      <div class="wrap">
+        <header class="section-heading">
+          <div><p class="overline"><span class="pad-icon" aria-hidden="true"></span> WANDERER ARCADE</p><h2 id="games-title">游戏厅</h2></div>
+          <span class="section-aside">浏览器直接玩 <span>/</span> 可下载离线版</span>
+        </header>
+        <div class="game-grid">
+          <article class="game-card" id="game-zhaoye" aria-labelledby="title-zhaoye">
+            <div class="game-art"><img src="./games/zhaoye/thumb.webp" loading="lazy" width="864" height="486" alt="月照镜湖，沈照影披着白袍持剑回望"></div>
+            <div class="game-info">
+              <p class="genre"><b>01</b> 武侠动作</p>
+              <h3 id="title-zhaoye">照夜 <small>镜湖问剑</small></h3>
+              <p>与殷长鹤相约镜湖。你刚挥过的三剑，水中的倒影还记得。</p>
+              <div class="game-actions">
+                <a class="game-start" href="./games/zhaoye/index.html" aria-label="开始游戏，照夜"><i class="play" aria-hidden="true"></i>开始游戏</a>
+                <button class="game-shots" type="button" hidden data-scenes="月下赴约|化解来剑|血月剑阵">查看实机图</button>
+              </div>
+            </div>
+          </article>
+          <article class="game-card" id="game-sea" aria-labelledby="title-sea">
+            <div class="game-art"><img src="./games/sea/thumb.webp" loading="lazy" width="864" height="486" alt="红帆小船驶向蓝天下的灯塔与风车"></div>
+            <div class="game-info">
+              <p class="genre"><b>02</b> 海岛探索</p>
+              <h3 id="title-sea">拾风海 <small>Sea of Echoes</small></h3>
+              <p>和一只猫扬帆去六座小岛。拾起三枚风音，摇响风铃，收下一封信。</p>
+              <div class="game-actions">
+                <a class="game-start" href="./games/sea/index.html" aria-label="开始游戏，拾风海"><i class="play" aria-hidden="true"></i>开始游戏</a>
+                <button class="game-shots" type="button" hidden data-scenes="驶向灯塔屿|落日下的风车|星夜航行">查看实机图</button>
+              </div>
+            </div>
+          </article>
+          <article class="game-card" id="game-hoshimi" aria-labelledby="title-hoshimi">
+            <div class="game-art"><img src="./games/hoshimi/thumb.webp" loading="lazy" width="864" height="486" alt="红色跑车沿星见市的海滨大道驶向摩天轮"></div>
+            <div class="game-info">
+              <p class="genre"><b>03</b> 城市驾驶</p>
+              <h3 id="title-hoshimi">星见市 <small>Hoshimi Drive</small></h3>
+              <p>电台就要开播了。穿过霓虹街区，把失而复得的母带送回东岬。</p>
+              <div class="game-actions">
+                <a class="game-start" href="./games/hoshimi/index.html" aria-label="开始游戏，星见市"><i class="play" aria-hidden="true"></i>开始游戏</a>
+                <button class="game-shots" type="button" hidden data-scenes="海滨大道|下车步行|夜色中的商业街">查看实机图</button>
+              </div>
+            </div>
+          </article>
+          <article class="game-card" id="game-fanchen" aria-labelledby="title-fanchen">
+            <div class="game-art"><img src="./games/fanchen/thumb.webp" loading="lazy" width="864" height="486" alt="背着药篓的修士俯瞰云雾与飞瀑环绕的青岚谷"></div>
+            <div class="game-info">
+              <p class="genre"><b>04</b> 修仙角色扮演</p>
+              <h3 id="title-fanchen">凡尘问道 <small>青岚谷</small></h3>
+              <p>大旱三年，你沿着干涸的河床入谷。采药、炼丹，最后决定泉水的归处。</p>
+              <div class="game-actions">
+                <a class="game-start" href="./games/fanchen/index.html" aria-label="开始游戏，凡尘问道"><i class="play" aria-hidden="true"></i>开始游戏</a>
+                <button class="game-shots" type="button" hidden data-scenes="青岚谷全景|掌握炼丹火候|月下斗法">查看实机图</button>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
     <section class="work-section" id="works" aria-labelledby="work-title">
       <div class="wrap">
-        <header class="section-heading"><div><p class="overline"><span class="folder-icon" aria-hidden="true"></span> PROJECT ARCHIVE</p><h2 id="work-title">代表作品</h2></div><span class="section-aside">个人作品集 <span>/</span> 2026</span></header>
+        <header class="section-heading"><div><p class="overline"><span class="folder-icon" aria-hidden="true"></span> PROJECT ARCHIVE</p><h2 id="work-title">应用作品</h2></div><span class="section-aside">个人作品集 <span>/</span> 2026</span></header>
         <article class="case-file" aria-labelledby="jinlu-title">
           <div class="case-intro">
             <div><p class="case-kicker"><i aria-hidden="true"></i> AI 应用 <span>·</span> 网页 / Windows</p><h3 id="jinlu-title">近路 <span>AI</span></h3><p>从「我想做什么」出发，找到合适的工具、执行指令和验收方法。</p></div>
-            <a class="btn light" href="../#new" data-product="new">打开近路 AI <span aria-hidden="true">↗</span></a>
+            <a class="btn light" href="../#new" id="open-project" data-product>打开近路 AI <span aria-hidden="true">↗</span></a>
           </div>
           <div class="case-body">
-            <div class="tabstrip" aria-label="作品界面"><a id="tab-plan" href="#case-plan">路径规划</a><a id="tab-decision" href="#case-decision">决策推演</a><a id="tab-reading" href="#case-reading">读懂原文</a></div>
+            <div class="case-nav">
+              <div class="tabstrip" aria-label="作品界面">
+                <a id="tab-plan" href="#case-plan">路径规划</a>
+                <a id="tab-decision" href="#case-decision">决策推演</a>
+                <a id="tab-reading" href="#case-reading">读懂原文</a>
+              </div>
+              <button id="share-case" type="button" hidden>复制<span>本节</span>链接</button>
+            </div>
             <section class="case-panel" id="case-plan" aria-labelledby="tab-plan">
-              <div class="case-note"><p class="overline">PATH PLANNER</p><h4>把目标交给<br>合适的工具。</h4><p>比如，明早要交一张卧室 CAD 图。近路会整理出能交给本机 Codex 的制图指令，并列出图纸格式、保存路径和关键尺寸等验收项。在网页版选择「免密钥体验」，就能看到这份交接单。</p><a class="text-action" href="../#new" data-product="new">进入规划台 <span aria-hidden="true">↗</span></a></div>
+              <div class="case-note"><p class="overline">PATH PLANNER</p><h4>把目标交给<br>合适的工具。</h4><p>比如，明早要交一张卧室 CAD 图。近路会整理出能交给本机 Codex 的制图指令，并列出图纸格式、保存路径和关键尺寸等验收项。在网页版选择「免密钥体验」，就能看到这份交接单。</p><a class="text-action" href="../#new" data-product>进入规划台 <span aria-hidden="true">↗</span></a></div>
               <figure class="capture"><img src="./assets/plan.webp" width="1280" height="810" loading="lazy" alt="卧室 CAD 制图的交接结果，含复制给本机 Codex 的按钮与图纸验收标准"><figcaption><span>交付示例 / 卧室 CAD 图的指令与验收标准</span><button type="button" class="enlarge" hidden aria-label="放大路径规划截图">放大 <span aria-hidden="true">⛶</span></button></figcaption></figure>
             </section>
             <section class="case-panel" id="case-decision" aria-labelledby="tab-decision">
-              <div class="case-note"><p class="overline">DECISION MAP</p><h4>看见选择之后<br>的连锁反应。</h4><p>写下正在犹豫的决定，沿着不同分支查看可能的后果、条件和应对建议。点选事件时，关系图跟着聚焦，方便逐项衡量。概率用于比较情景，是模型给出的估计。</p><a class="text-action" href="../#decision" data-product="decision">进入决策推演 <span aria-hidden="true">↗</span></a></div>
+              <div class="case-note"><p class="overline">DECISION MAP</p><h4>看见选择之后<br>的连锁反应。</h4><p>写下正在犹豫的决定，沿着不同分支查看可能的后果、条件和应对建议。点选事件时，关系图跟着聚焦，方便逐项衡量。概率用于比较情景，是模型给出的估计。</p><a class="text-action" href="../#decision" data-product>进入决策推演 <span aria-hidden="true">↗</span></a></div>
               <figure class="capture"><img src="./assets/decision.webp" width="1280" height="810" loading="lazy" alt="推演台中填入了把团队周会改为异步更新的决定"><figcaption><span>推演示例 / 把团队周会改成异步更新</span><button type="button" class="enlarge" hidden aria-label="放大决策推演截图">放大 <span aria-hidden="true">⛶</span></button></figcaption></figure>
             </section>
             <section class="case-panel" id="case-reading" aria-labelledby="tab-reading">
-              <div class="case-note"><p class="overline">READING DESK</p><h4>先读懂词，<br>再读懂整段话。</h4><p>遇到每个字都认识、连起来却看不懂的材料，可以粘贴原文或上传照片。近路会摘出术语，列出定义和白话解释，再回到上下文，梳理整段话想表达什么。</p><a class="text-action" href="../#reading" data-product="reading">进入读懂原文 <span aria-hidden="true">↗</span></a></div>
+              <div class="case-note"><p class="overline">READING DESK</p><h4>先读懂词，<br>再读懂整段话。</h4><p>遇到每个字都认识、连起来却看不懂的材料，可以粘贴原文或上传照片。近路会摘出术语，列出定义和白话解释，再回到上下文，梳理整段话想表达什么。</p><a class="text-action" href="../#reading" data-product>进入读懂原文 <span aria-hidden="true">↗</span></a></div>
               <figure class="capture"><img src="./assets/reading.webp" width="1280" height="810" loading="lazy" alt="读懂原文中填入了一段关于居民消费价格指数的材料"><figcaption><span>阅读示例 / 理解居民消费价格指数</span><button type="button" class="enlarge" hidden aria-label="放大读懂原文截图">放大 <span aria-hidden="true">⛶</span></button></figcaption></figure>
             </section>
           </div>
@@ -76,11 +147,25 @@
     </section>
     <section id="notes" class="about wrap" aria-labelledby="about-title">
       <div class="about-heading"><p class="overline"><span class="pencil-icon" aria-hidden="true">✎</span> FIELD NOTES</p><h2 id="about-title">关于我</h2></div>
-      <div class="about-copy"><p class="signature">EeherwalWanderer</p><p>做近路时，我反复追问一件事。如果一个人只需要一张图，为什么要先学会一整套软件？这个问题，也成了我选择功能的起点。</p><p>这本手记记录了我的尝试。你可以打开作品亲自试一遍，也可以在 GitHub 找到我。</p><a class="text-action" href="https://github.com/EeherwalWanderer" target="_blank" rel="noopener">访问我的 GitHub <span aria-hidden="true">↗</span></a></div>
+      <div class="about-copy"><p class="signature">EeherwalWanderer</p><p>做近路时，我反复追问一件事。如果一个人只需要一张图，为什么要先学会一整套软件？</p><p>做游戏时，我更喜欢给人一点闲逛的余地。比如在《拾风海》里，你可以暂时忘了下一座岛，停下船，在海面上弹一首曲子。</p><a class="text-action" href="https://github.com/EeherwalWanderer" target="_blank" rel="noopener">访问我的 GitHub <span aria-hidden="true">↗</span></a></div>
     </section>
   </main>
   <footer><div class="wrap foot-inner"><span>© 2026 EeherwalWanderer</span><div><button type="button" id="share" hidden>复制作品集链接</button><a href="#top">回到顶部 ↑</a></div></div></footer>
-  <dialog id="viewer" aria-labelledby="viewer-title"><div class="viewer-head"><strong id="viewer-title"></strong><div class="viewer-tools"><button type="button" id="zoom" aria-pressed="false">原始大小</button><button type="button" id="close-viewer" aria-label="关闭截图">关闭 ×</button></div></div><div class="viewer-scroll" tabindex="0" aria-label="截图，可滚动查看"><img id="viewer-img" alt=""></div></dialog>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-head">
+      <strong id="viewer-title" aria-live="polite"></strong>
+      <div class="viewer-tools">
+        <div id="shot-nav" hidden>
+          <button type="button" aria-label="上一张" id="shot-prev">←</button>
+          <span id="shot-count"></span>
+          <button type="button" aria-label="下一张" id="shot-next">→</button>
+        </div>
+        <button type="button" id="zoom" aria-pressed="false">原始大小</button>
+        <button type="button" id="close-viewer" aria-label="关闭截图">关闭 ×</button>
+      </div>
+    </div>
+    <div class="viewer-scroll" tabindex="0" aria-label="截图，可滚动查看"><img id="viewer-img" alt=""></div>
+  </dialog>
   <div id="message" role="status" aria-live="polite"></div>
 </body>
 </html>

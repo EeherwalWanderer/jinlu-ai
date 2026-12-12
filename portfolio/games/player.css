@@ -1,0 +1,40 @@
+* {box-sizing: border-box}
+:root {color-scheme: dark; font: 14px/1.45 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; color: #fff6dd; background: #191a18}
+body {margin: 0; display: flex; flex-direction: column; width: 100%; height: 100vh; height: 100dvh; overflow: hidden}
+header, nav, a, button {display: flex; align-items: center}
+header {
+  gap: clamp(12px, 2vw, 26px);
+  padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  background: #20201d; border-bottom: 1px solid #ffffff30;
+}
+a, button {color: inherit; font: inherit; text-decoration: none; white-space: nowrap; background: none; border: none; padding: 0; min-height: 46px; cursor: pointer}
+a:hover, button:hover {color: #ffd181}
+:focus-visible {outline: 2px solid #ffd181; outline-offset: -2px}
+[hidden] {display: none !important}
+.back {color: #c2ddab; gap: 8px; font-weight: 700}
+.back span {font-size: 18px}
+h1 {margin: 0; font-size: 15px; padding-inline-start: 1.5em; border-inline-start: 1px solid #756e5e}
+nav {margin-left: auto; gap: clamp(16px, 2.5vw, 32px); font-size: 13px}
+main {flex: 1; position: relative; min-height: 0; background: #131512}
+iframe {display: block; width: 100%; height: 100%; border: 0}
+#loading {position: absolute; inset: 0; overflow: hidden; display: grid; place-items: center; text-align: center; isolation: isolate; background: #191a18}
+#loading img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .24; filter: blur(5px); z-index: -1}
+#loading div {width: min(90%, 460px)}
+#loading strong {font-size: clamp(21px, 4vw, 38px); color: #ffe7b1; font-weight: 850}
+#progress, #loading a {display: block; color: #c2ddab; margin-top: 16px; font-weight: 700}
+#loading a {text-decoration: underline; text-underline-offset: 4px}
+#loading a[hidden] {display: none}
+#loading p {line-height: 1.85; margin: 14px 0}
+#notice:not(:empty) {position: absolute; top: 15%; left: 50%; transform: translateX(-50%); padding: 10px 15px; background: #20201df7; border: 1px solid #eece91; border-radius: 4px}
+#shrink {position: absolute; top: calc(50% - 22px); left: env(safe-area-inset-left); background: #191a18a6; min-height: 44px; padding: 3px 9px; font-size: 17px; border-radius: 0 5px 5px 0}
+body.immersive header {display: none}
+@media (max-width: 570px) {
+  header {gap: 10px; padding-inline: 10px; font-size: 13px}
+  nav a span {display: none}
+  h1 {font-size: 13px; padding-inline-start: 10px}
+  .back {gap: 3px}
+}
+@media (max-width: 350px) {nav {gap: 11px}}
+@media (orientation: landscape) and (max-height: 500px) {
+  header a, header button {min-height: 36px}
+}

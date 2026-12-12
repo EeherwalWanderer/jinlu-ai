@@ -381,10 +381,14 @@
   }
 
   wall(); windowView(); shelf(); desk(); lamp(); computer(); keyboard(); plant(); smallThings();
-  // Keep the static painting in its own layer so animation paints just a few dozen pixels.
-  const base = document.createElement("canvas");
-  base.width=width; base.height=height;
-  base.getContext("2d").drawImage(painting,0,0);
+  // The room stays still. Restore just the wall behind the moving steam.
+  const steam = ctx.getImageData(214, 148, 13, 14);
+  output.imageSmoothingEnabled = false;
+  output.drawImage(painting, 0, 0, canvas.width, canvas.height);
+  const scale = canvas.width / width;
+  function refresh(x, y, w, h) {
+    output.drawImage(painting, x, y, w, h, x * scale, y * scale, w * scale, h * scale);
+  }
   const letters = {
     A:["010","101","111","101","101"], C:["011","100","100","100","011"],
     D:["110","101","101","101","110"], E:["111","100","110","100","111"],
@@ -392,7 +396,8 @@
     L:["100","100","100","100","111"], N:["101","111","111","111","101"],
     O:["010","101","101","101","010"], P:["110","101","110","100","100"],
     R:["110","101","110","101","101"], S:["011","100","010","001","110"],
-    T:["111","010","010","010","010"]
+    T:["111","010","010","010","010"], U:["101","101","101","101","111"],
+    V:["101","101","101","101","010"]
   };
   function label(name,x,y) {
     for (const ch of name) {
@@ -400,11 +405,15 @@
       x+=4;
     }
   }
-  let scene="plan";
-  function screen(tick) {
+  function screen() {
+    const scene = canvas.dataset.scene;
+    const captions = {
+      plan: "PLAN", decision: "DECIDE", reading: "READ",
+      zhaoye: "DUEL", sea: "SAIL", hoshimi: "DRIVE", fanchen: "DAO"
+    };
     bevel(71,96,70,40,3,"#516b61");
     rect("#5e7b69",73,98,66,8);
-    rect("#a4ba91",75,100,3,3); label(({plan:"PLAN",decision:"DECIDE",reading:"READ"})[scene],81,99);
+    rect("#a4ba91",75,100,3,3); label(captions[scene] || "FILE",81,99);
     rect("#90a581",129,102,3); rect("#aabd96",134,100,3,3); dot("#657d69",135,101);
     if (scene==="plan") {
       for(let i=0;i<3;i++) {
@@ -421,28 +430,71 @@
       [[77,116,15,8],[112,109,21,8],[112,122,21,8]].forEach(([x,y,w,h])=>{
         bevel(x,y,w,h,1,"#adc194"); bevel(x+1,y+1,w-2,h-2,1,"#607d69"); rect("#9bb489",x+3,y+3,w-6);
       });
-    } else {
+    } else if (scene === "reading") {
       poly("#adc49a",[[79,110],[91,109],[104,112],[116,109],[133,110],[133,129],[117,128],[104,131],[92,128],[79,129]]);
       line("#637f6c",104,113,104,130);
       for(let i=0;i<4;i++){
         line("#799477",82,113+3*i,99-i,114+3*i); line("#799477",109,114+3*i,127-i,113+3*i);
       }
+    } else if (scene === "zhaoye") {
+      rect("#27434a",74,107,64,26);
+      oval("#f9dda6",106,116,8,8);
+      poly("#486164",[[74,114],[88,119],[96,117],[108,124],[126,116],[137,113],[137,132],[74,132]]);
+      rect("#1d424a",74,124,64,9);
+      for (let y=125; y<132; y+=2) rect("#c3cc9b",99+(y%3),y,134-y);
+      for (const [x,side,color] of [[89,1,"#e6e5c5"],[122,-1,"#ff9978"]]) {
+        rect(color,x,115,3,3);
+        line(color,x+1,118,x-2*side,123,2);
+        line(color,x+1,119,x+11*side,117);
+        line(color,x+1,119,x+4*side,123);
+      }
+    } else if (scene === "sea") {
+      rect("#9ed0d0",74,107,64,26);
+      oval("#ffe5a0",122,113,4,4);
+      rect("#3c8391",74,123,64,10);
+      poly("#e47f50",[[105,108],[105,123],[120,123]]);
+      poly("#fff1c3",[[103,112],[95,123],[103,123]]);
+      line("#634949",104,108,104,124);
+      poly("#643e3b",[[91,124],[122,124],[117,128],[96,128]]);
+      rect("#b9e2d9",87,129,15); rect("#b9e2d9",114,130,10);
+    } else if (scene === "hoshimi") {
+      rect("#f7ac75",74,107,64,26);
+      oval("#fee29a",106,115,6,6);
+      for (let x=74; x<138; x+=4) {
+        const h=Math.abs(106-x)>10 ? (x%5)+5 : 2;
+        rect("#765063",x,120-h,4,h); rect("#ffdc9a",x+1,121-h,1);
+      }
+      rect("#453d57",74,120,64,13);
+      line("#d7a2a5",81,132,100,120); line("#d7a2a5",131,132,112,120);
+      bevel(99,122,14,8,2,"#ff7256"); rect("#412f49",101,123,10,2);
+      rect("#ffdd87",99,127,4,2); rect("#ffdd87",109,127,4,2);
+    } else if (scene === "fanchen") {
+      rect("#f0d9a5",74,107,64,26);
+      oval("#ef8c68",92,113,4,4);
+      poly("#92b9a5",[[74,117],[82,111],[96,120],[111,109],[125,121],[137,112],[137,132],[74,132]]);
+      poly("#48776b",[[74,113],[87,119],[98,126],[115,118],[124,112],[137,114],[137,132],[74,132]]);
+      rect("#e0e5cb",115,120,3,10);
+      rect("#9bccc5",91,130,34,3);
+      line("#f8efd1",85,119,100,119); line("#f8efd1",92,121,108,121);
     }
-    if (tick % 12 < 8) rect("#d1dfac",132,132,4);
     // A restrained phosphor texture.
-    ctx.globalAlpha=.09;
-    for(let y=99;y<135;y+=3) rect("#354544",73,y,65);
-    ctx.globalAlpha=1;
+    ctx.globalAlpha = .09;
+    for (let y = 99; y < 135; y += 3) rect("#354544", 73, y, 65);
+    ctx.globalAlpha = 1;
+    refresh(71, 96, 70, 40);
   }
   function render(tick) {
-    ctx.drawImage(base,0,0);
-    screen(tick);
+    rect(tick % 12 < 8 ? "#d1dfac" : "#516b61",132,132,4);
+    ctx.globalAlpha=.09;
+    rect("#354544",132,132,4);
+    ctx.globalAlpha=1;
+    refresh(132, 132, 4, 1);
+    ctx.putImageData(steam, 214, 148);
     const drift=[0,0,1,1,1,0,0,-1,-1,0][tick%10];
     line("#eac3a1",217,160,216,157); line("#eac3a1",216,157,219+drift,153);
     line("#eed0ae",219+drift,152,218+drift,149);
     line("#eed0ae",223,159,224-drift,156);
-    output.imageSmoothingEnabled=false;
-    output.drawImage(painting,0,0,canvas.width,canvas.height);
+    refresh(214, 148, steam.width, steam.height);
   }
   const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
   let visible=false, timer, tick=0;
@@ -453,11 +505,11 @@
       timer=setInterval(()=>render(++tick),190);
     }
   }
-  window.addEventListener("atelier:scene",event=>{
-    if (["plan","decision","reading"].includes(event.detail)) {
-      scene=event.detail; render(motion.matches ? 0 : tick);
-    }
+  canvas.addEventListener("atelier:scene", () => {
+    screen();
+    render(motion.matches ? 0 : tick);
   });
+  screen();
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(entries=>{
       visible=entries[0].isIntersecting;
